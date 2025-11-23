@@ -1148,3 +1148,8 @@ body {
     background: var(--btn-gradient);
     border-color: var(--border-main);
 }
+
+/* Masquer le bouton Couleur en dur */
+#colorModeBtn {
+    display: none !important;
+}

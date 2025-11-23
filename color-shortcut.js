@@ -7,8 +7,15 @@ class ColorModeManager {
             blue: '🔵 Bleu',
             green: '🟢 Vert'
         };
+        this.modeColors = {
+            light: ['#c81717', '#ff8888'],
+            dark: ['#c800a1', '#232d3b'],
+            blue: ['#1e78ff', '#0a1a30'],
+            green: ['#2ecc71', '#E8F4E5']
+        };
         this.currentMode = this.loadMode();
         this.modeMenu = null;
+        this.isMenuOpen = false;
         this.init();
     }
 
@@ -97,45 +104,66 @@ class ColorModeManager {
         box.appendChild(title);
 
         this.modes.forEach(mode => {
-            const btn = document.createElement('button');
+            const btnContainer = document.createElement('div');
+            btnContainer.style.display = 'flex';
+            btnContainer.style.alignItems = 'center';
+            btnContainer.style.justifyContent = 'flex-start';
+            btnContainer.style.marginBottom = '0.7rem';
+            btnContainer.style.padding = '0.9rem 1.2rem';
+            btnContainer.style.border = '2px solid #ccc';
+            btnContainer.style.borderRadius = '8px';
+            btnContainer.style.backgroundColor = '#f5f5f5';
+            btnContainer.style.cursor = 'pointer';
+            btnContainer.style.transition = 'all 0.2s ease';
+
+            // Aperçu de couleur avec dégradé
+            const colorPreview = document.createElement('div');
+            colorPreview.style.width = '24px';
+            colorPreview.style.height = '24px';
+            colorPreview.style.borderRadius = '50%';
+            colorPreview.style.marginRight = '12px';
+            colorPreview.style.border = '2px solid #999';
+            colorPreview.style.flexShrink = '0';
+            colorPreview.style.background = `linear-gradient(135deg, ${this.modeColors[mode][0]} 0%, ${this.modeColors[mode][1]} 100%)`;
+
+            // Texte du bouton
+            const btn = document.createElement('span');
             btn.textContent = this.modeNames[mode];
             btn.setAttribute('data-mode', mode);
-            btn.style.display = 'block';
-            btn.style.width = '100%';
-            btn.style.padding = '0.9rem 1.2rem';
-            btn.style.marginBottom = '0.7rem';
-            btn.style.border = '2px solid #ccc';
-            btn.style.borderRadius = '8px';
-            btn.style.backgroundColor = '#f5f5f5';
-            btn.style.cursor = 'pointer';
             btn.style.fontSize = '1rem';
             btn.style.fontWeight = 'bold';
-            btn.style.transition = 'all 0.2s ease';
+            btn.style.flex = '1';
+            btn.style.textAlign = 'left';
 
+            btnContainer.appendChild(colorPreview);
+            btnContainer.appendChild(btn);
+
+            // Surligner le mode actif
             if (mode === this.currentMode) {
-                btn.style.backgroundColor = '#c81717';
+                btnContainer.style.backgroundColor = '#c81717';
+                btnContainer.style.color = '#fff';
+                btnContainer.style.borderColor = '#c81717';
                 btn.style.color = '#fff';
-                btn.style.borderColor = '#c81717';
             }
 
-            btn.addEventListener('mouseover', () => {
+            btnContainer.addEventListener('mouseover', () => {
                 if (mode !== this.currentMode) {
-                    btn.style.backgroundColor = '#e0e0e0';
+                    btnContainer.style.backgroundColor = '#e0e0e0';
                 }
             });
 
-            btn.addEventListener('mouseout', () => {
+            btnContainer.addEventListener('mouseout', () => {
                 if (mode !== this.currentMode) {
-                    btn.style.backgroundColor = '#f5f5f5';
+                    btnContainer.style.backgroundColor = '#f5f5f5';
                 }
             });
 
-            btn.addEventListener('click', () => {
+            btnContainer.addEventListener('click', () => {
                 this.setMode(mode);
                 this.hideKeyboardMenu();
             });
 
-            box.appendChild(btn);
+            box.appendChild(btnContainer);
         });
 
         const closeBtn = document.createElement('button');
@@ -158,7 +186,6 @@ class ColorModeManager {
         box.appendChild(closeBtn);
         
         modal.appendChild(box);
-        modal.style.display = 'flex';
         document.body.appendChild(modal);
 
         modal.addEventListener('click', (e) => {
@@ -172,6 +199,7 @@ class ColorModeManager {
         const modal = document.getElementById('mode-menu-modal');
         if (modal) {
             modal.style.display = 'flex';
+            this.isMenuOpen = true;
             this.updateMenuState();
         }
     }
@@ -180,21 +208,34 @@ class ColorModeManager {
         const modal = document.getElementById('mode-menu-modal');
         if (modal) {
             modal.style.display = 'none';
+            this.isMenuOpen = false;
+        }
+    }
+
+    toggleKeyboardMenu() {
+        if (this.isMenuOpen) {
+            this.hideKeyboardMenu();
+        } else {
+            this.showKeyboardMenu();
         }
     }
 
     updateMenuState() {
-        const buttons = document.querySelectorAll('#mode-menu-modal button[data-mode]');
-        buttons.forEach(btn => {
+        const buttons = document.querySelectorAll('#mode-menu-modal span[data-mode]');
+        const containers = document.querySelectorAll('#mode-menu-modal div[style*="flex"]');
+        
+        buttons.forEach((btn, index) => {
             const mode = btn.getAttribute('data-mode');
+            const container = containers[index];
+            
             if (mode === this.currentMode) {
-                btn.style.backgroundColor = '#c81717';
+                container.style.backgroundColor = '#c81717';
                 btn.style.color = '#fff';
-                btn.style.borderColor = '#c81717';
+                container.style.borderColor = '#c81717';
             } else {
-                btn.style.backgroundColor = '#f5f5f5';
+                container.style.backgroundColor = '#f5f5f5';
                 btn.style.color = '#333';
-                btn.style.borderColor = '#ccc';
+                container.style.borderColor = '#ccc';
             }
         });
     }
@@ -220,7 +261,7 @@ class ColorModeManager {
 
         button.addEventListener('click', (e) => {
             e.stopPropagation();
-            this.showKeyboardMenu();
+            this.toggleKeyboardMenu();
         });
 
         topBar.appendChild(button);
@@ -230,7 +271,7 @@ class ColorModeManager {
         document.addEventListener('keydown', (e) => {
             if (e.key === 'm' || e.key === 'M') {
                 e.preventDefault();
-                this.showKeyboardMenu();
+                this.toggleKeyboardMenu();
             }
             
             if (e.key === 'Escape') {

@@ -1,13 +1,16 @@
 class BlurToggle {
     constructor() {
         this.isBlurActive = localStorage.getItem('wns-blur-mode') === 'true';
-        this.revealedSections = new Set();
+        this.revealedLines = new Set();
         this.init();
     }
 
     init() {
         const button = document.getElementById('blurToggleBtn');
         if (!button) return;
+
+        // Collecter tous les éléments de dialogue
+        this.collectDialogueElements();
 
         // Appliquer le blur au chargement s'il était actif
         if (this.isBlurActive) {
@@ -19,8 +22,22 @@ class BlurToggle {
             this.isBlurActive ? this.disableBlur() : this.enableBlur();
         });
 
-        // Écouter les événements de scroll et hover
-        this.setupAutoReveal();
+        // Écouter les événements de scroll
+        this.setupScrollTracking();
+    }
+
+    collectDialogueElements() {
+        this.dialogueLines = [];
+        const dialogues = document.querySelectorAll('.dialogue');
+        
+        dialogues.forEach(dialogue => {
+            const children = dialogue.querySelectorAll('span, br');
+            children.forEach(el => {
+                if (el.tagName === 'SPAN' || el.tagName === 'BR') {
+                    this.dialogueLines.push(el);
+                }
+            });
+        });
     }
 
     enableBlur() {
@@ -28,7 +45,8 @@ class BlurToggle {
         document.body.classList.add('blur-active');
         document.getElementById('blurToggleBtn').textContent = '👁️ Flou ✓';
         localStorage.setItem('wns-blur-mode', 'true');
-        this.setupBlurInteractivity();
+        this.applyBlurToAllLines();
+        this.updateVisibleLines();
     }
 
     disableBlur() {
@@ -36,65 +54,85 @@ class BlurToggle {
         document.body.classList.remove('blur-active');
         document.getElementById('blurToggleBtn').textContent = '👁️ Flou';
         localStorage.setItem('wns-blur-mode', 'false');
-        this.removeBlurInteractivity();
+        this.removeBlurFromAllLines();
     }
 
-    setupBlurInteractivity() {
-        const scenes = document.querySelectorAll('.scene');
-        scenes.forEach((scene, index) => {
-            scene.addEventListener('mouseenter', () => {
-                this.revealSection(index);
-            });
-
-            scene.addEventListener('mouseleave', () => {
-                this.unrevealsection(index);
-            });
+    applyBlurToAllLines() {
+        this.dialogueLines.forEach(line => {
+            if (line.tagName === 'SPAN') {
+                line.style.filter = 'blur(4px)';
+                line.style.transition = 'filter 0.3s ease';
+                line.style.userSelect = 'none';
+            }
         });
     }
 
-    removeBlurInteractivity() {
-        const scenes = document.querySelectorAll('.scene');
-        scenes.forEach(scene => {
-            scene.style.filter = 'none';
+    removeBlurFromAllLines() {
+        this.dialogueLines.forEach(line => {
+            line.style.filter = 'none';
         });
     }
 
-    revealSection(index) {
-        const scenes = document.querySelectorAll('.scene');
-        if (scenes[index]) {
-            scenes[index].style.filter = 'blur(0px)';
-            this.revealedSections.add(index);
-        }
-    }
-
-    unrevealsection(index) {
-        const scenes = document.querySelectorAll('.scene');
-        if (scenes[index] && !this.isScrollingNearby(scenes[index])) {
-            scenes[index].style.filter = 'blur(5px)';
-            this.revealedSections.delete(index);
-        }
-    }
-
-    isScrollingNearby(element) {
-        const rect = element.getBoundingClientRect();
-        return rect.top < window.innerHeight * 0.7 && rect.bottom > window.innerHeight * 0.3;
-    }
-
-    setupAutoReveal() {
+    setupScrollTracking() {
         window.addEventListener('scroll', () => {
             if (!this.isBlurActive) return;
+            this.updateVisibleLines();
+        }, { passive: true });
+    }
 
-            const scenes = document.querySelectorAll('.scene');
-            scenes.forEach((scene, index) => {
-                if (this.isScrollingNearby(scene)) {
-                    this.revealSection(index);
-                } else if (!scene.matches(':hover')) {
-                    this.unrevealsection(index);
+    updateVisibleLines() {
+        const viewportCenter = window.innerHeight / 2;
+        let centerLineIndex = -1;
+
+        // Trouver la ligne la plus proche du centre de l'écran
+        this.dialogueLines.forEach((line, index) => {
+            if (line.tagName !== 'SPAN') return;
+
+            const rect = line.getBoundingClientRect();
+            const lineCenter = rect.top + rect.height / 2;
+            const distance = Math.abs(lineCenter - viewportCenter);
+
+            if (centerLineIndex === -1 || distance < Math.abs(this.dialogueLines[centerLineIndex].getBoundingClientRect().top + this.dialogueLines[centerLineIndex].getBoundingClientRect().height / 2 - viewportCenter)) {
+                centerLineIndex = index;
+            }
+        });
+
+        // Réinitialiser tous les flous SAUF ceux déjà révélés
+        this.dialogueLines.forEach((line, index) => {
+            if (line.tagName === 'SPAN') {
+                // Si la ligne n'a pas été révélée, appliquer le flou
+                if (!this.revealedLines.has(index)) {
+                    line.style.filter = 'blur(4px)';
+                    line.style.opacity = '0.3';
+                }
+            }
+        });
+
+        // Révéler les 5 lignes pertinentes (précédentes, actuelle, suivantes)
+        if (centerLineIndex !== -1) {
+            const revealIndices = [
+                centerLineIndex - 2,
+                centerLineIndex - 1,
+                centerLineIndex,
+                centerLineIndex + 1,
+                centerLineIndex + 2
+            ];
+
+            revealIndices.forEach(idx => {
+                if (idx >= 0 && idx < this.dialogueLines.length && this.dialogueLines[idx].tagName === 'SPAN') {
+                    this.dialogueLines[idx].style.filter = 'blur(0px)';
+                    this.dialogueLines[idx].style.opacity = '1';
+                    // Marquer cette ligne comme révélée
+                    this.revealedLines.add(idx);
                 }
             });
-        }, { passive: true });
+        }
     }
 }
 
 // Initialiser le blur toggle
-const blurToggle = new BlurToggle();
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        const blurToggle = new BlurToggle();
+    }, 100);
+});
