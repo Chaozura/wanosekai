@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur de Musique - WNS</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="clair.css" id="clair-css">
+  <link rel="stylesheet" href="darkmode.css" id="darkmode-css" disabled>
+  <link rel="stylesheet" href="bluemode.css" id="bluemode-css" disabled>
+  <link rel="stylesheet" href="greenmode.css" id="greenmode-css" disabled>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+    }
+    .player-container {
+      text-align: center;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .playlist-container {
+      background: #fff;
+      border: 2px solid #e74c3c;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      min-width: 250px;
+      max-width: 300px;
+    }
+    .playlist-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #e74c3c;
+      margin-bottom: 1rem;
+      text-align: center;
+      border-bottom: 1px solid #e74c3c;
+      padding-bottom: 0.5rem;
+    }
+    .playlist-item {
+      padding: 0.8rem;
+      margin: 0.3rem 0;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+      border-left: 3px solid transparent;
+      font-size: 0.9rem;
+    }
+    .playlist-item:hover {
+      background: rgba(231, 76, 60, 0.1);
+      border-left-color: #e74c3c;
+    }
+    .playlist-item.active {
+      background: rgba(231, 76, 60, 0.2);
+      border-left-color: #e74c3c;
+      font-weight: bold;
+    }
+    .main-player-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #musicPlayer {
+      position: relative !important;
+      bottom: auto !important;
+      right: auto !important;
+      margin: 0 auto;
+      max-width: 400px;
+      width: 100%;
+    }
+    .home-link {
+      margin-top: 2rem;
+    }
+    .player-title {
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      text-align: center;
+    }
+    .status-message {
+      margin: 0.5rem 0;
+      padding: 0.5rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+    .error { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+    .success { background: #e8f5e8; color: #2e7d32; border: 1px solid #c8e6c8; }
+    .info { background: #e3f2fd; color: #1565c0; border: 1px solid #bbdefb; }
+    
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    
+    .control-btn {
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 50%;
+      transition: background-color 0.2s;
+    }
+    
+    .control-btn:hover {
+      background: rgba(0,0,0,0.1);
+    }
+    
+    .progress-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background: #ddd;
+      outline: none;
+      cursor: pointer;
+      -webkit-appearance: none;
+    }
+
+    .progress-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #e74c3c;
+      cursor: pointer;
+    }
+    
+    .volume-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    
+    .volume-bar {
+      width: 100px;
+      height: 4px;
+      border-radius: 2px;
+      background: #ddd;
+      outline: none;
+      cursor: pointer;
+      -webkit-appearance: none;
+    }
+    
+    .volume-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #e74c3c;
+      cursor: pointer;
+    }
+    
+    .track-info {
+      text-align: center;
+      margin: 1rem 0;
+    }
+    
+    .track-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    
+    .track-number {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .time-display {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    @media (max-width: 768px) {
+      .player-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .playlist-container {
+        width: 100%;
+        max-width: 400px;
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-player-container">
+    <h1 class="player-title">🎵 Lecteur de Musique WNS</h1>
+    
+    <div class="player-container">
+      <div class="playlist-container">
+        <div class="playlist-title">🎵 Playlist</div>
+        <div id="playlistItems">
+          <!-- Les éléments de la playlist seront ajoutés ici par JavaScript -->
+        </div>
+      </div>
+
+      <div id="musicPlayer" style="background:#fff;border:2px solid #e74c3c;border-radius:12px;padding:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,0.15);min-width:300px;">
+        <div id="statusMessage" class="status-message info" style="text-align:center;margin:0 0 1rem 0;">
+          🎵 Lecteur prêt
+        </div>
+        
+        <div class="track-info">
+          <div id="trackTitle" class="track-title">♪ Sakuya</div>
+          <div id="trackNumber" class="track-number">1/3</div>
+        </div>
+        
+        <div class="player-controls">
+          <button id="prevBtn" class="control-btn">⏮️</button>
+          <button id="playBtn" class="control-btn">▶️</button>
+          <button id="nextBtn" class="control-btn">⏭️</button>
+        </div>
+        
+        <div class="progress-container">
+          <span id="currentTime" class="time-display">0:00</span>
+          <input type="range" id="progressBar" class="progress-bar" min="0" max="100" value="0">
+          <span id="totalTime" class="time-display">0:00</span>
+        </div>
+        
+        <div class="volume-container">
+          <span>🔊</span>
+          <input type="range" id="volumeBar" class="volume-bar" min="0" max="100" value="50">
+          <span id="volumePercent">50%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;">
+    <button id="colorModeBtn" title="Choisir le mode de couleur">🎨 Mode</button>
+    <div id="colorModeList">
+      <div class="color-mode-option" data-mode="light">🌞 Mode Clair</div>
+      <div class="color-mode-option" data-mode="dark">🌙 Mode Sombre</div>
+      <div class="color-mode-option" data-mode="blue">💙 Mode Bleu foncé</div>
+      <div class="color-mode-option" data-mode="green">🌿 Mode Vert</div>
+      <div class="color-mode-option" data-mode="auto">🖥️ Mode Auto</div>
+    </div>
+  </div>
+
+  <div class="home-link">
+    <a href="index.html" class="home-btn" title="Retour à l'accueil">
+      🏠 Retour à l'accueil
+    </a>
+  </div>
+
+  <script>
+  const MusicPlayer = {
+    tracks: [
+      { title: '♪ Sakuya', file: 'sakuya.mp3' },
+      { title: '♪ Rainy Day', file: 'rainy.mp3' },
+      { title: '♪ Kimi e Okuru Koe', file: 'Kimi e Okuru koe.mp3' }
+    ],
+    currentIndex: 0,
+    audio: null,
+    isPlaying: false,
+
+    init() {
+      console.log('🎵 Initialisation du lecteur musical');
+      
+      // Créer l'élément audio
+      this.audio = new Audio();
+      this.audio.volume = 0.5;
+      this.audio.preload = 'metadata';
+      
+      // Récupérer les éléments DOM
+      this.playBtn = document.getElementById('playBtn');
+      this.prevBtn = document.getElementById('prevBtn');
+      this.nextBtn = document.getElementById('nextBtn');
+      this.trackTitle = document.getElementById('trackTitle');
+      this.trackNumber = document.getElementById('trackNumber');
+      this.progressBar = document.getElementById('progressBar');
+      this.volumeBar = document.getElementById('volumeBar');
+      this.volumePercent = document.getElementById('volumePercent');
+      this.currentTime = document.getElementById('currentTime');
+      this.totalTime = document.getElementById('totalTime');
+      this.player = document.getElementById('musicPlayer');
+      this.statusMessage = document.getElementById('statusMessage');
+      this.playlistContainer = document.getElementById('playlistItems');
+      
+      // Vérifier que tous les éléments existent
+      if (!this.playBtn || !this.audio) {
+        console.error('❌ Éléments du lecteur manquants');
+        return;
+      }
+      
+      // Configurer les événements
+      this.setupEvents();
+      
+      // Créer la playlist
+      this.createPlaylist();
+      
+      // Charger la première piste
+      this.loadTrack();
+      
+      // Charger l'état précédent
+      setTimeout(() => {
+        this.loadMusicState();
+      }, 500);
+      
+      console.log('✅ Lecteur musical initialisé');
+    },
+    
+    createPlaylist() {
+      this.playlistContainer.innerHTML = '';
+      
+      this.tracks.forEach((track, index) => {
+        const playlistItem = document.createElement('div');
+        playlistItem.className = 'playlist-item';
+        playlistItem.textContent = track.title;
+        playlistItem.dataset.index = index;
+        
+        // Marquer l'élément actuel
+        if (index === this.currentIndex) {
+          playlistItem.classList.add('active');
+        }
+        
+        // Ajouter l'événement de clic
+        playlistItem.addEventListener('click', () => {
+          this.selectTrack(index);
+        });
+        
+        this.playlistContainer.appendChild(playlistItem);
+      });
+    },
+    
+    selectTrack(index) {
+      if (index >= 0 && index < this.tracks.length && index !== this.currentIndex) {
+        const wasPlaying = this.isPlaying;
+        this.currentIndex = index;
+        this.loadTrack();
+        this.updatePlaylistDisplay();
+        
+        if (wasPlaying) {
+          setTimeout(() => this.togglePlay(), 300);
+        }
+        this.saveMusicState();
+      }
+    },
+    
+    updatePlaylistDisplay() {
+      const playlistItems = this.playlistContainer.querySelectorAll('.playlist-item');
+      playlistItems.forEach((item, index) => {
+        if (index === this.currentIndex) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+    },
+    
+    setupEvents() {
+      // Boutons de contrôle
+      this.playBtn.addEventListener('click', () => this.togglePlay());
+      this.prevBtn.addEventListener('click', () => this.previousTrack());
+      this.nextBtn.addEventListener('click', () => this.nextTrack());
+      
+      // Barres de progression et volume
+      this.progressBar.addEventListener('input', (e) => this.seek(e.target.value));
+      this.progressBar.addEventListener('change', (e) => this.seek(e.target.value));
+      this.volumeBar.addEventListener('input', (e) => this.setVolume(e.target.value));
+      
+      // Événements audio
+      this.audio.addEventListener('loadedmetadata', () => {
+        if (this.audio.duration && !isNaN(this.audio.duration)) {
+          this.totalTime.textContent = this.formatTime(this.audio.duration);
+          console.log(`📊 Piste chargée: ${this.formatTime(this.audio.duration)}`);
+          this.showStatus('✅ Piste chargée et prête', 'success');
+        }
+      });
+      
+      this.audio.addEventListener('timeupdate', () => {
+        if (this.audio.duration && !isNaN(this.audio.duration)) {
+          const progress = (this.audio.currentTime / this.audio.duration) * 100;
+          this.progressBar.value = progress;
+          this.currentTime.textContent = this.formatTime(this.audio.currentTime);
+          
+          // Sauvegarder l'état périodiquement
+          if (Math.floor(this.audio.currentTime) % 10 === 0) {
+            this.saveMusicState();
+          }
+        }
+      });
+      
+      this.audio.addEventListener('ended', () => {
+        console.log('🔚 Fin de piste - passage automatique à la suivante');
+        this.isPlaying = false;
+        this.playBtn.textContent = '▶️';
+        this.nextTrack();
+        
+        // Démarrer automatiquement la piste suivante
+        setTimeout(() => {
+          if (!this.isPlaying) {
+            this.togglePlay();
+          }
+        }, 500);
+      });
+      
+      this.audio.addEventListener('error', (e) => {
+        console.error('❌ Erreur audio:', e);
+        const track = this.tracks[this.currentIndex];
+        if (track) {
+          this.showStatus(`❌ Impossible de lire: ${track.title}`, 'error');
+          this.trackTitle.textContent = `❌ ${track.title}`;
+        }
+        this.playBtn.textContent = '▶️';
+        this.isPlaying = false;
+      });
+      
+      this.audio.addEventListener('canplay', () => {
+        console.log('✅ Piste prête à jouer');
+      });
+      
+      this.audio.addEventListener('loadstart', () => {
+        this.showStatus('🔄 Chargement...', 'info');
+      });
+      
+      // Sauvegarder l'état avant de quitter
+      window.addEventListener('beforeunload', () => {
+        this.saveMusicState();
+      });
+    },
+    
+    loadTrack() {
+      if (this.tracks.length === 0) {
+        this.trackTitle.textContent = '❌ Aucune piste disponible';
+        this.showStatus('❌ Aucune piste disponible', 'error');
+        return;
+      }
+      
+      const track = this.tracks[this.currentIndex];
+      console.log(`🔄 Chargement: ${track.title}`);
+      
+      // Arrêter la lecture actuelle
+      if (this.isPlaying) {
+        this.audio.pause();
+        this.isPlaying = false;
+      }
+      
+      // Mettre à jour l'interface
+      this.trackTitle.textContent = track.title;
+      this.trackNumber.textContent = `${this.currentIndex + 1}/${this.tracks.length}`;
+      this.currentTime.textContent = '0:00';
+      this.totalTime.textContent = '0:00';
+      this.progressBar.value = 0;
+      this.playBtn.textContent = '▶️';
+      
+      // Mettre à jour l'affichage de la playlist
+      this.updatePlaylistDisplay();
+      
+      // Charger la nouvelle piste
+      this.audio.src = track.file;
+      this.audio.load();
+    },
+    
+    async togglePlay() {
+      try {
+        if (this.isPlaying) {
+          // Pause
+          this.audio.pause();
+          this.playBtn.textContent = '▶️';
+          this.isPlaying = false;
+          this.showStatus('⏸️ Pause', 'info');
+          console.log('⏸️ Pause');
+        } else {
+          // Play
+          await this.audio.play();
+          this.playBtn.textContent = '⏸️';
+          this.isPlaying = true;
+          this.showStatus('▶️ Lecture en cours', 'success');
+          console.log('▶️ Lecture');
+        }
+        this.saveMusicState();
+      } catch (error) {
+        console.error('❌ Erreur de lecture:', error);
+        this.playBtn.textContent = '❌';
+        this.showStatus('❌ Erreur de lecture. Vérifiez que le fichier existe.', 'error');
+        
+        // Essayer de passer à la piste suivante si c'est un fichier local qui pose problème
+        if (!this.tracks[this.currentIndex].isUserFile) {
+          setTimeout(() => {
+            this.nextTrack();
+          }, 2000);
+        }
+      }
+    },
+    
+    nextTrack() {
+      this.currentIndex = (this.currentIndex + 1) % this.tracks.length;
+      const wasPlaying = this.isPlaying;
+      this.isPlaying = false;
+      this.loadTrack();
+      this.saveMusicState();
+      console.log(`⏭️ Piste suivante: ${this.tracks[this.currentIndex].title}`);
+      
+      // Si la musique était en cours, démarrer automatiquement la nouvelle piste
+      if (wasPlaying) {
+        setTimeout(() => {
+          this.togglePlay();
+        }, 300);
+      }
+    },
+    
+    previousTrack() {
+      this.currentIndex = this.currentIndex > 0 ? this.currentIndex - 1 : this.tracks.length - 1;
+      const wasPlaying = this.isPlaying;
+      this.isPlaying = false;
+      this.loadTrack();
+      this.saveMusicState();
+      console.log(`⏮️ Piste précédente: ${this.tracks[this.currentIndex].title}`);
+      
+      // Si la musique était en cours, démarrer automatiquement la nouvelle piste
+      if (wasPlaying) {
+        setTimeout(() => {
+          this.togglePlay();
+        }, 300);
+      }
+    },
+    
+    seek(value) {
+      if (this.audio.duration && !isNaN(this.audio.duration)) {
+        this.audio.currentTime = (value / 100) * this.audio.duration;
+        this.saveMusicState();
+      }
+    },
+    
+    setVolume(value) {
+      this.audio.volume = value / 100;
+      this.volumePercent.textContent = `${Math.round(value)}%`;
+      this.saveMusicState();
+    },
+    
+    formatTime(seconds) {
+      if (!seconds || isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    },
+    
+    showStatus(message, type = 'info') {
+      if (!this.statusMessage) return;
+      
+      this.statusMessage.textContent = message;
+      this.statusMessage.className = `status-message ${type}`;
+      
+      // Masquer automatiquement les messages de succès et d'erreur après 3 secondes
+      if (type === 'success' || type === 'error') {
+        setTimeout(() => {
+          if (this.statusMessage.className.includes(type)) {
+            this.statusMessage.textContent = '🎵 Lecteur prêt';
+            this.statusMessage.className = 'status-message info';
+          }
+        }, 3000);
+      }
+    },
+    
+    updateTheme(mode) {
+      if (!this.player) return;
+      
+      const styles = {
+        dark: {
+          bg: '#232d3b',
+          border: '#c800a1',
+          text: '#e0d8f6',
+          accent: '#c800a1'
+        },
+        blue: {
+          bg: '#11235a',
+          border: '#185adb',
+          text: '#eaf6fb',
+          accent: '#185adb'
+        },
+        green: {
+          bg: '#E8F4E5',
+          border: '#2ecc71',
+          text: '#046307',
+          accent: '#2ecc71'
+        },
+        light: {
+          bg: '#fff',
+          border: '#e74c3c',
+          text: '#333',
+          accent: '#e74c3c'
+        }
+      };
+      
+      const theme = styles[mode] || styles.light;
+      
+      this.player.style.background = theme.bg;
+      this.player.style.borderColor = theme.border;
+      this.player.style.color = theme.text;
+      
+      // Mettre à jour la playlist aussi
+      const playlistContainer = document.querySelector('.playlist-container');
+      if (playlistContainer) {
+        playlistContainer.style.background = theme.bg;
+        playlistContainer.style.borderColor = theme.border;
+        playlistContainer.style.color = theme.text;
+        
+        const playlistTitle = document.querySelector('.playlist-title');
+        if (playlistTitle) {
+          playlistTitle.style.color = theme.accent;
+          playlistTitle.style.borderBottomColor = theme.accent;
+        }
+      }
+      
+      // Mettre à jour les couleurs des contrôles
+      this.trackTitle.style.color = theme.accent;
+      this.volumeBar.style.accentColor = theme.accent;
+      this.progressBar.style.accentColor = theme.accent;
+      this.prevBtn.style.color = theme.accent;
+      this.nextBtn.style.color = theme.accent;
+      this.playBtn.style.color = theme.accent;
+    },
+    
+    saveMusicState() {
+      const state = {
+        currentTrackIndex: this.currentIndex,
+        currentTime: this.audio.currentTime || 0,
+        volume: this.audio.volume || 0.5,
+        isPlaying: this.isPlaying,
+        timestamp: Date.now()
+      };
+      localStorage.setItem('wns-music-state', JSON.stringify(state));
+    },
+    
+    loadMusicState() {
+      const savedState = localStorage.getItem('wns-music-state');
+      if (!savedState) return;
+      
+      try {
+        const state = JSON.parse(savedState);
+        const timeDiff = (Date.now() - state.timestamp) / 1000;
+        
+        // Charger le volume
+        if (typeof state.volume === 'number') {
+          this.audio.volume = Math.max(0, Math.min(1, state.volume));
+          this.volumeBar.value = this.audio.volume * 100;
+          this.volumePercent.textContent = `${Math.round(this.audio.volume * 100)}%`;
+        }
+        
+        // Charger la piste si elle existe encore
+        if (typeof state.currentTrackIndex === 'number' && 
+            state.currentTrackIndex >= 0 && 
+            state.currentTrackIndex < this.tracks.length) {
+          this.currentIndex = state.currentTrackIndex;
+          this.loadTrack();
+          
+          // Charger la position si moins de 30 minutes se sont écoulées
+          if (typeof state.currentTime === 'number' && 
+              state.currentTime > 0 && 
+              timeDiff < 1800) {
+            
+            const restorePosition = () => {
+              if (this.audio.duration && !isNaN(this.audio.duration)) {
+                this.audio.currentTime = Math.min(state.currentTime, this.audio.duration);
+                console.log(`🔄 Position restaurée: ${this.formatTime(this.audio.currentTime)}`);
+              }
+            };
+            
+            // Attendre que les métadonnées soient chargées
+            if (this.audio.duration) {
+              restorePosition();
+            } else {
+              this.audio.addEventListener('loadedmetadata', restorePosition, { once: true });
+            }
+          }
+        }
+        
+        console.log('✅ État musical restauré');
+      } catch (e) {
+        console.error('❌ Erreur lors du chargement de l\'état musical:', e);
+      }
+    }
+  };
+
+  // Color mode selector
+  const clairModeCss = document.getElementById('clair-css');
+  const darkModeCss = document.getElementById('darkmode-css');
+  const blueModeCss = document.getElementById('bluemode-css');
+  const greenModeCss = document.getElementById('greenmode-css');
+  const colorModeBtn = document.getElementById('colorModeBtn');
+  const colorModeList = document.getElementById('colorModeList');
+  
+  function setColorMode(mode) {
+    if (mode === 'dark') {
+      clairModeCss && clairModeCss.setAttribute('disabled', 'disabled');
+      darkModeCss && darkModeCss.removeAttribute('disabled');
+      blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+      greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+      document.body.classList.add('dark-mode');
+      document.body.classList.remove('bluemode', 'greenmode');
+      localStorage.setItem('wns-colormode', 'dark');
+      if (MusicPlayer && MusicPlayer.player) {
+        MusicPlayer.updateTheme('dark');
+      }
+    } else if (mode === 'blue') {
+      clairModeCss && clairModeCss.setAttribute('disabled', 'disabled');
+      blueModeCss && blueModeCss.removeAttribute('disabled');
+      darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+      greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+      document.body.classList.remove('dark-mode', 'greenmode');
+      document.body.classList.add('bluemode');
+      localStorage.setItem('wns-colormode', 'blue');
+      if (MusicPlayer && MusicPlayer.player) {
+        MusicPlayer.updateTheme('blue');
+      }
+    } else if (mode === 'green') {
+      clairModeCss && clairModeCss.setAttribute('disabled', 'disabled');
+      greenModeCss && greenModeCss.removeAttribute('disabled');
+      darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+      blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+      document.body.classList.remove('dark-mode', 'bluemode');
+      document.body.classList.add('greenmode');
+      localStorage.setItem('wns-colormode', 'green');
+      if (MusicPlayer && MusicPlayer.player) {
+        MusicPlayer.updateTheme('green');
+      }
+    } else if (mode === 'light') {
+      clairModeCss && clairModeCss.removeAttribute('disabled');
+      darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+      blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+      greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+      document.body.classList.remove('dark-mode', 'bluemode', 'greenmode');
+      localStorage.setItem('wns-colormode', 'light');
+      if (MusicPlayer && MusicPlayer.player) {
+        MusicPlayer.updateTheme('light');
+      }
+    } else if (mode === 'auto') {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        setColorMode('dark');
+      } else {
+        setColorMode('light');
+      }
+      localStorage.setItem('wns-colormode', 'auto');
+    }
+  }
+  
+  if (colorModeBtn) {
+    colorModeBtn.addEventListener('click', function() {
+      if (colorModeList) {
+        colorModeList.style.display = colorModeList.style.display === 'block' ? 'none' : 'block';
+      }
+    });
+  }
+  document.addEventListener('click', function(e) {
+    if (colorModeBtn && colorModeList && !colorModeBtn.contains(e.target) && !colorModeList.contains(e.target)) {
+      colorModeList.style.display = 'none';
+    }
+  });
+  if (colorModeList) {
+    colorModeList.querySelectorAll('.color-mode-option').forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        setColorMode(this.getAttribute('data-mode'));
+        colorModeList.style.display = 'none';
+      });
+    });
+  }
+  (function() {
+    let mode = localStorage.getItem('wns-colormode');
+    if (!mode || mode === 'auto') {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        setColorMode('dark');
+      } else {
+        setColorMode('light');
+      }
+    } else {
+      setColorMode(mode);
+    }
+  })();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+    if (localStorage.getItem('wns-colormode') === 'auto') {
+      setColorMode('auto');
+    }
+  });
+
+  // Initialiser le lecteur musical
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      MusicPlayer.init();
+      
+      // Appliquer le thème après l'initialisation
+      setTimeout(() => {
+        const mode = localStorage.getItem('wns-colormode') || 'light';
+        MusicPlayer.updateTheme(mode);
+      }, 100);
+    }, 200);
+  });
+  </script>
+</body>
+</html>

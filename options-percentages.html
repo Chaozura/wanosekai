@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Pourcentages</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body {
+            background: #111;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(30,30,30,0.92);
+            border: 2.5px solid #f39c12;
+            border-radius: 18px;
+            padding: 2rem;
+        }
+        
+        .title {
+            color: #f39c12;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .option-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(30,30,30,0.5);
+            border-radius: 10px;
+            border: 1px solid #666;
+        }
+        
+        .option-label {
+            flex: 1;
+            color: #ffe4e4;
+            font-weight: bold;
+        }
+        
+        .percentage-input {
+            width: 80px;
+            padding: 0.5rem;
+            background: rgba(30, 30, 30, 0.7);
+            border: 2px solid #f39c12;
+            border-radius: 8px;
+            color: #ffe4e4;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .add-button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+        
+        .add-button:hover {
+            background: #229954;
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: linear-gradient(90deg, #fff6f0 0%, #ffe4e4 60%, #fff6f0 100%);
+            border: 2.5px solid #e74c3c;
+            border-radius: 18px;
+            color: #e74c3c;
+            font-weight: bold;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: all 0.2s;
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(90deg, #ffe4e4 0%, #fff6f0 100%);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">🎯 Gestion des Pourcentages</div>
+        <div id="react-root"></div>
+        <a href="bam.html" class="back-link">← Retour à BAM</a>
+    </div>
+
+    <script type="text/babel" src="OptionsPercentages.jsx"></script>
+    <script type="text/babel">
+        const { useState } = React;
+
+        function distributePercentages(options, changedIdx, newValue) {
+            let total = 100;
+            let others = options.length - 1;
+            let remaining = total - newValue;
+            let newOptions = options.map((opt, idx) => {
+                if (idx === changedIdx) return { ...opt, percentage: newValue };
+                return { ...opt, percentage: others > 0 ? Math.round(remaining / others) : 0 };
+            });
+            // Ajustement pour éviter les arrondis qui dépassent 100
+            let sum = newOptions.reduce((acc, o) => acc + o.percentage, 0);
+            if (sum !== 100 && newOptions.length > 1) {
+                newOptions[newOptions.length - 1].percentage += 100 - sum;
+            }
+            return newOptions;
+        }
+
+        function OptionsPercentages() {
+            const [options, setOptions] = useState([
+                { label: "Option 1", percentage: 50 },
+                { label: "Option 2", percentage: 50 }
+            ]);
+
+            const handleChange = (idx, value) => {
+                let val = Math.max(0, Math.min(100, Number(value)));
+                setOptions(distributePercentages(options, idx, val));
+            };
+
+            const addOption = () => {
+                let newOptions = [...options, { label: `Option ${options.length + 1}`, percentage: 0 }];
+                // Redistribuer les pourcentages équitablement
+                const equalPercent = Math.floor(100 / newOptions.length);
+                const remainder = 100 - (equalPercent * newOptions.length);
+                
+                newOptions = newOptions.map((opt, idx) => ({
+                    ...opt,
+                    percentage: equalPercent + (idx < remainder ? 1 : 0)
+                }));
+                
+                setOptions(newOptions);
+            };
+
+            const removeOption = (idx) => {
+                if (options.length <= 2) return; // Garder au moins 2 options
+                
+                let newOptions = options.filter((_, i) => i !== idx);
+                // Redistribuer équitablement après suppression
+                const equalPercent = Math.floor(100 / newOptions.length);
+                const remainder = 100 - (equalPercent * newOptions.length);
+                
+                newOptions = newOptions.map((opt, i) => ({
+                    ...opt,
+                    percentage: equalPercent + (i < remainder ? 1 : 0)
+                }));
+                
+                setOptions(newOptions);
+            };
+
+            return (
+                <div>
+                    <button className="add-button" onClick={addOption}>
+                        ➕ Ajouter une option
+                    </button>
+                    
+                    {options.map((opt, idx) => (
+                        <div key={idx} className="option-row">
+                            <span className="option-label">{opt.label} :</span>
+                            <input
+                                type="number"
+                                value={opt.percentage}
+                                min={0}
+                                max={100}
+                                onChange={e => handleChange(idx, e.target.value)}
+                                className="percentage-input"
+                            />
+                            <span style={{color: '#f39c12'}}>%</span>
+                            {options.length > 2 && (
+                                <button 
+                                    onClick={() => removeOption(idx)}
+                                    style={{
+                                        background: '#e74c3c',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '6px',
+                                        padding: '0.5rem',
+                                        cursor: 'pointer'
+                                    }}
+                                >
+                                    🗑️
+                                </button>
+                            )}
+                        </div>
+                    ))}
+                    
+                    <div style={{
+                        marginTop: '2rem',
+                        padding: '1rem',
+                        background: 'rgba(0,0,0,0.3)',
+                        borderRadius: '10px',
+                        textAlign: 'center',
+                        color: '#f39c12',
+                        fontWeight: 'bold'
+                    }}>
+                        Total: {options.reduce((sum, opt) => sum + opt.percentage, 0)}%
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<OptionsPercentages />, document.getElementById('react-root'));
+    </script>
+</body>
+</html>

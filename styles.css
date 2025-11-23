@@ -1,0 +1,1150 @@
+/* =======================
+   Palette principale (Mode Clair)
+   ======================= */
+:root {
+    /* Couleurs principales */
+    --primary-color: #c71818;
+    --accent-color: #ff3434;
+    --bg-color: #ffc9c9;
+    --text-color: #2c3e50;
+    --dialog-bg: #ffffff;
+
+    /* Warning spoiler */
+    --warning-bg: #fff6f0;
+
+    /* Dropdown */
+    --dropdown-bg: #eb9494;
+    --dropdown-border: #ccc;
+    --option-color: #b23a48;
+
+    /* Boutons et titres */
+    --title-color: #b23a48;
+    --chapter-title-color: #d684b6;
+    --btn-gradient: linear-gradient(90deg, #e74c3c 60%, #f39c12 100%);
+    --btn-gradient-hover: linear-gradient(90deg, #f39c12 60%, #e74c3c 100%);
+    --home-btn-gradient: linear-gradient(90deg, #fff6f0 0%, #ffcece 60%, #fff6f0 100%);
+    --home-btn-gradient-hover: linear-gradient(90deg, #ffe4e4 0%, #fff6f0 100%);
+    --discord-gradient: linear-gradient(90deg,#116cb5 0%,#4dafff 100%);
+    --discord-border: #0d47a1;
+
+    /* Colonnes */
+    --col-gradient: linear-gradient(to bottom, #c81717 0%, #e75e85 100%);
+
+    /* Divers */
+    --border-main: #e74c3c;
+    --shadow-main: rgba(231,76,60,0.10);
+    --shadow-main-2: rgba(231,76,60,0.18);
+    --shadow-inset: #f39c12;
+    --italic-main: #881515;
+    --search-bg: #fff;
+    --autocomplete-bg: #fff;
+    --autocomplete-bg-hover: #ffe4e4;
+}
+
+/* =======================
+   Mode sombre
+   ======================= */
+.dark-mode {
+    --primary-color: #c800a1;
+    --accent-color: #c800a1;
+    --bg-color: #232d3b;
+    --text-color: #e0d8f6;
+    --dialog-bg: #232d3b;
+
+    /* Warning spoiler */
+    --warning-bg: #1e2836;
+
+    /* Dropdown */
+    --dropdown-bg: #2d3748;
+    --dropdown-border: #4a5568;
+    --option-color: #c800a1;
+
+    --title-color: #e0d8f6;
+    --chapter-title-color: #c800a1;
+    --btn-gradient: linear-gradient(90deg, #c800a1 60%, #7d1e6a 100%);
+    --btn-gradient-hover: linear-gradient(90deg, #7d1e6a 60%, #c800a1 100%);
+    --home-btn-gradient: linear-gradient(90deg, #232d3b 0%, #3a235a 60%, #c800a1 100%);
+    --home-btn-gradient-hover: linear-gradient(90deg, #3a235a 0%, #c800a1 100%);
+    --discord-gradient: linear-gradient(90deg,#116cb5 0%,#4dafff 100%);
+    --discord-border: #0d47a1;
+
+    --col-gradient: linear-gradient(to bottom, #c800a1 0%, #ff6ec7 100%);
+
+    --border-main: #c800a1;
+    --shadow-main: rgba(200,0,161,0.10);
+    --shadow-main-2: rgba(200,0,161,0.18);
+    --shadow-inset: #7d1e6a;
+    --italic-main: #7d1e6a;
+    --search-bg: #232d3b;
+    --autocomplete-bg: #232d3b;
+    --autocomplete-bg-hover: #3a235a;
+}
+
+/* =======================
+   Mode bleu
+   ======================= */
+.bluemode {
+    --primary-color: #185adb;
+    --accent-color: #185adb;
+    --bg-color: #0c1a45;
+    --text-color: #eaf6fb;
+    --dialog-bg: #11235a;
+
+    /* Warning spoiler */
+    --warning-bg: #0c1a45;
+
+    /* Dropdown */
+    --dropdown-bg: #1a365d;
+    --dropdown-border: #2c5282;
+    --option-color: #185adb;
+
+    --title-color: #eaf6fb;
+    --chapter-title-color: #185adb;
+    --btn-gradient: linear-gradient(90deg, #185adb 60%, #0a1931 100%);
+    --btn-gradient-hover: linear-gradient(90deg, #0a1931 60%, #185adb 100%);
+    --home-btn-gradient: linear-gradient(90deg, #11235a 0%, #185adb 60%, #0a1931 100%);
+    --home-btn-gradient-hover: linear-gradient(90deg, #185adb 0%, #0a1931 100%);
+    --discord-gradient: linear-gradient(90deg,#116cb5 0%,#4dafff 100%);
+    --discord-border: #0d47a1;
+
+    --col-gradient: linear-gradient(to bottom, #185adb 0%, #0a1931 100%);
+
+    --border-main: #185adb;
+    --shadow-main: rgba(24,90,219,0.10);
+    --shadow-main-2: rgba(24,90,219,0.18);
+    --shadow-inset: #0a1931;
+    --italic-main: #0a1931;
+    --search-bg: #11235a;
+    --autocomplete-bg: #11235a;
+    --autocomplete-bg-hover: #185adb;
+}
+
+/* =======================
+   Mode vert
+   ======================= */
+.greenmode {
+    --primary-color: #2ecc71;
+    --accent-color: #2ecc71;
+    --bg-color: #E8F4E5;
+    --text-color: #046307;
+    --dialog-bg: #B8D8BE;
+
+    /* Warning spoiler */
+    --warning-bg: #E8F4E5;
+
+    /* Dropdown */
+    --dropdown-bg: #f0fff4;
+    --dropdown-border: #38a169;
+    --option-color: #2ecc71;
+
+    --title-color: #046307;
+    --chapter-title-color: #2ecc71;
+    --btn-gradient: linear-gradient(90deg, #2ecc71 60%, #27ae60 100%);
+    --btn-gradient-hover: linear-gradient(90deg, #27ae60 60%, #2ecc71 100%);
+    --home-btn-gradient: linear-gradient(90deg, #E8F4E5 0%, #B8D8BE 60%, #2ecc71 100%);
+    --home-btn-gradient-hover: linear-gradient(90deg, #B8D8BE 0%, #2ecc71 100%);
+    --discord-gradient: linear-gradient(90deg,#116cb5 0%,#4dafff 100%);
+    --discord-border: #0d47a1;
+
+    --col-gradient: linear-gradient(to bottom, #27ae60 0%, #A0DAA9 100%);
+
+    --border-main: #2ecc71;
+    --shadow-main: rgba(46,204,113,0.15);
+    --shadow-main-2: rgba(46,204,113,0.25);
+    --shadow-inset: #27ae60;
+    --italic-main: #046307;
+    --search-bg: #E8F4E5;
+    --autocomplete-bg: #E8F4E5;
+    --autocomplete-bg-hover: #B8D8BE;
+}
+
+/* =======================
+   Structure générale
+   ======================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+/* Ajustement global pour les colonnes et la navigation */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    width: 40px;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--col-gradient);
+}
+body::before { left: 0; }
+body::after { right: 0; }
+
+/* Conteneur principal pour s'assurer qu'il est bien centré */
+.novel-container, 
+.chapter-list-container,
+.perso-list-container,
+.abilities-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--dialog-bg);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px var(--shadow-main);
+    position: relative;
+    z-index: 1;
+}
+
+/* Correction des boutons de navigation pour toutes les pages */
+.chapter-top-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem auto 0;
+    padding: 0;
+    width: calc(100% - 100px);
+    max-width: 1000px;
+    position: relative;
+    z-index: 2;
+    gap: 0.3rem;
+}
+
+.navigation-group {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+    margin: 0;
+    justify-content: center;
+}
+
+.controls-group {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+    margin: 0;
+    justify-content: center;
+}
+
+/* Bouton d'accueil */
+.home-text-btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .chapter-top-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        justify-content: center;
+    }
+    
+    .navigation-group, .controls-group {
+        width: auto;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+    }
+}
+
+/* =======================
+   Containers et titres
+   ======================= */
+.novel-title {
+    font-size: 2.5rem;
+    color: var(--title-color);
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    padding: 1.2rem 1rem;
+    background: var(--home-btn-gradient);
+    border: 2.5px solid var(--border-main);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px 0 var(--shadow-main), 0 1.5px 0 var(--shadow-inset) inset;
+    position: relative;
+    z-index: 2;
+    font-family: inherit;
+    transition: box-shadow 0.2s;
+}
+.novel-title:hover {
+    box-shadow: 0 6px 24px 0 var(--shadow-main-2), 0 2px 0 var(--shadow-inset) inset;
+}
+.chapter-title {
+    font-size: 2.5rem;
+    color: var(--chapter-title-color);
+    text-align: center;
+    margin-bottom: 3rem;
+    letter-spacing: 1px;
+}
+
+/* =======================
+   Scènes et dialogues
+   ======================= */
+.scene {
+    margin-bottom: 3rem;
+    background-color: var(--dialog-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.07);
+}
+.scene-header {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+}
+.dialogue {
+    margin-left: 1rem;
+    font-size: 1.08rem;
+}
+.narration {
+    color: #888;
+    font-style: italic;
+    margin: 0.5rem 0 0.5rem 1.5rem;
+    display: block;
+}
+.asterisk {
+    color: #b2bec3;
+    font-style: italic;
+    margin-left: 2rem;
+    display: block;
+}
+
+/* =======================
+   Personnages (couleurs) - Mode Clair par défaut
+   ======================= */
+.akuen { color: #1f30b2; font-weight: 500; }
+.ainia { color: #c06da4; font-weight: 500; }
+.chyuuji { color: #21aa5a; font-weight: 500; }
+.directeur { color: #f39c12; font-weight: 500; }
+.imperatrice { color: #a094e6; font-weight: 500; }
+.professeure { color: #8b4513; font-weight: 500; }
+.infirmiere { color: #663d4a; font-weight: 500; }
+.sbire { color: #2c6093; font-weight: 500; }
+.monstre { color: #110425; font-weight: 600; }
+.kutai { color: #6d15f1; font-weight: 500; }
+.ataki { color: #85a47b; font-weight: 500; }
+.haruto { color: #453219; font-weight: 500; }
+.zanko { color: #9b4e8b; font-weight: 600; }
+.generic { color: var(--primary-color); }
+.docteur { color: #d4c300; font-weight: 600; }
+.myst1 { color: #7b68ee; font-weight: 500; }
+.myst2 { color: #ff6347; font-weight: 500; }
+.chimei { color: #dc143c; font-weight: 550; }
+.chimeimera { color: #dc143c; font-weight: 600; font-family: "Tempus Sans ITC", serif; }
+.rin { color: #cf121b; font-weight: 500; }
+.chizuru { color: #ea3636; font-weight: 500; }
+.saito { color: #33251b; font-weight: 500; }
+.konjido { color: #2c5f2d; font-weight: 500; }
+.mayuki { color: #d2691e; font-weight: 500; } /* Orange-brun pour Mayuki */
+
+/* =======================
+   Boutons principaux
+   ======================= */
+.back-index-btn {
+    display: inline-block;
+    background: var(--btn-gradient);
+    color: #fff;
+    font-weight: bold;
+    padding: 0.7em 1.5em;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+    border: 2px solid var(--border-main);
+    transition: background 0.2s, transform 0.2s;
+}
+.back-index-btn:hover {
+    background: var(--btn-gradient-hover);
+    transform: translateY(-2px) scale(1.04);
+}
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--home-btn-gradient);
+    border: 2.5px solid var(--border-main);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px 0 var(--shadow-main), 0 1.5px 0 var(--shadow-inset) inset;
+    padding: 0.5em 1em;
+    margin: 0;
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--accent-color);
+    transition: all 0.2s ease;
+    min-width: 40px;
+    height: 40px;
+}
+.home-btn:hover {
+    box-shadow: 0 6px 24px 0 var(--shadow-main-2), 0 2px 0 var(--shadow-inset) inset;
+    background: var(--home-btn-gradient-hover);
+    transform: translateY(-2px);
+}
+.home-btn svg {
+    display: block;
+    margin: 0 auto;
+}
+
+/* =======================
+   Discord bouton
+   ======================= */
+.discord-btn {
+    background: var(--discord-gradient) !important;
+    color: #fff;
+    border: 2.5px solid var(--discord-border);
+    font-weight: bold;
+    font-size: 1.25rem;
+    padding: 0.9em 2.2em;
+    border-radius: 16px;
+    text-decoration: none;
+    box-shadow: 0 2px 12px 0 rgba(25,118,210,0.12);
+    transition: background 0.18s,transform 0.18s;
+    letter-spacing: 1px;
+}
+
+/* =======================
+   Barre de recherche
+   ======================= */
+#searchInput, #autocomplete-list {
+    background: var(--search-bg) !important;
+    border-color: var(--border-main) !important;
+    color: inherit !important;
+}
+#autocomplete-list div {
+    background: var(--autocomplete-bg) !important;
+    color: inherit !important;
+}
+#autocomplete-list div:hover {
+    background: var(--autocomplete-bg-hover) !important;
+}
+
+/* =======================
+   Mode sombre (spécifique)
+   ======================= */
+.dark-mode body {
+    background: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+.dark-mode .novel-container {
+    background: var(--dialog-bg) !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
+}
+.dark-mode .scene {
+    background-color: var(--dialog-bg) !important;
+    box-shadow: 0 2px 4px var(--shadow-main) !important;
+}
+.dark-mode .novel-title,
+.dark-mode .dark-novel-title {
+    color: var(--title-color) !important;
+    background: var(--home-btn-gradient) !important;
+    border: 2.5px solid var(--border-main) !important;
+    box-shadow: 0 4px 18px 0 var(--shadow-main), 0 1.5px 0 var(--shadow-inset) inset !important;
+}
+.dark-mode .chapter-title {
+    color: var(--chapter-title-color) !important;
+}
+.dark-mode .scene-header {
+    color: var(--primary-color) !important;
+    border-bottom: 2px solid var(--accent-color) !important;
+}
+.dark-mode .dialogue,
+.dark-mode .narration {
+    color: var(--text-color) !important;
+}
+.dark-mode .asterisk {
+    color: #7d7e8a !important;
+}
+.dark-mode .back-index-btn,
+.dark-mode .home-btn {
+    background: var(--btn-gradient) !important;
+    color: #fff !important;
+    border: 2px solid var(--border-main) !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
+}
+.dark-mode .back-index-btn:hover,
+.dark-mode .home-btn:hover {
+    background: var(--btn-gradient-hover) !important;
+}
+.dark-mode .discord-btn {
+    background: var(--discord-gradient) !important;
+    border: 2.5px solid var(--discord-border) !important;
+    color: #fff !important;
+}
+.dark-mode #searchInput,
+.dark-mode #autocomplete-list {
+    background: var(--search-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-main) !important;
+}
+.dark-mode #autocomplete-list div {
+    background: var(--autocomplete-bg) !important;
+    color: var(--text-color) !important;
+}
+.dark-mode #autocomplete-list div:hover {
+    background: var(--autocomplete-bg-hover) !important;
+}
+
+/* =======================
+   Top bar et navigation
+   ======================= */
+#top-bar {
+    text-align: center;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    height: 56px;
+}
+
+#top-bar > div {
+    position: relative;
+}
+
+.home-btn {
+    border-radius: 18px;
+    padding: 0.5em 1.2em;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-width: 2.5px;
+    border-style: solid;
+    text-decoration: none;
+    background: var(--home-btn-gradient);
+    color: var(--title-color);
+    border-color: var(--border-main);
+}
+
+.home-btn:hover {
+    background: var(--home-btn-gradient-hover);
+}
+
+.home-btn svg rect {
+    fill: #fff6f0;
+    stroke: var(--border-main);
+}
+
+.home-btn svg path {
+    stroke: var(--border-main);
+}
+
+#colorModeBtn {
+    border-radius: 12px;
+    padding: 0.5em 1.2em;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    align-self: center;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    background: var(--home-btn-gradient);
+    border: 2px solid var(--border-main);
+    color: var(--text-color);
+}
+
+#colorModeBtn:hover {
+    background: var(--home-btn-gradient-hover);
+}
+
+#colorModeList {
+    display: none;
+    position: absolute;
+    top: 110%;
+    right: 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    z-index: 100;
+    min-width: 180px;
+    font-size: 1.08rem;
+    font-weight: bold;
+    overflow: hidden;
+    background: var(--dialog-bg);
+    border: 2px solid var(--border-main);
+}
+
+.color-mode-option {
+    padding: 0.6em 1em;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-main);
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+    color: var(--text-color);
+}
+
+.color-mode-option:last-child {
+    border-bottom: none;
+}
+
+.color-mode-option:hover {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+/* Mode sombre pour la dropdown */
+.dark-mode #colorModeBtn {
+    background: var(--btn-gradient);
+    border-color: var(--border-main);
+    color: #fff;
+}
+
+.dark-mode #colorModeList {
+    background: var(--dialog-bg);
+    border-color: var(--border-main);
+}
+
+.dark-mode .color-mode-option {
+    color: var(--text-color);
+}
+
+.dark-mode .color-mode-option:hover {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+/* Mode bleu pour la dropdown */
+.bluemode #colorModeBtn {
+    background: var(--btn-gradient);
+    border-color: var(--border-main);
+    color: #fff;
+}
+
+.bluemode #colorModeList {
+    background: var(--dialog-bg);
+    border-color: var(--border-main);
+}
+
+.bluemode .color-mode-option {
+    color: var(--text-color);
+}
+
+.bluemode .color-mode-option:hover {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+/* Mode vert pour la dropdown */
+.greenmode #colorModeBtn {
+    background: var(--btn-gradient);
+    border-color: var(--border-main);
+    color: var(--text-color);
+}
+
+.greenmode #colorModeList {
+    background: var(--dialog-bg);
+    border-color: var(--border-main);
+}
+
+.greenmode .color-mode-option {
+    color: var(--text-color);
+}
+
+.greenmode .color-mode-option:hover {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+/* Position relative pour le conteneur de contrôles */
+.controls-group {
+    position: relative;
+}
+
+/* =======================
+   Page des personnages
+   ======================= */
+.perso-list-container {
+    max-width: 540px;
+    margin: 2.5rem auto 2rem 5vw;
+    padding: 2.2rem 2.2rem 2.2rem 2.2rem;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px 0 rgba(44,62,80,0.10);
+    text-align: left;
+    position: relative;
+    z-index: 1;
+    border-left: 6px solid var(--border-main);
+    border-right: 1.5px solid #ffe4e4;
+}
+
+.perso-list-title {
+    font-size: 2.1rem;
+    color: var(--title-color);
+    margin-bottom: 1.7rem;
+    letter-spacing: 1px;
+    font-weight: bold;
+    background: var(--home-btn-gradient);
+    border-radius: 12px;
+    padding: 0.7rem 1.2rem;
+    border: 2px solid var(--border-main);
+    box-shadow: 0 2px 8px 0 var(--shadow-main);
+    text-align: left;
+    display: inline-block;
+}
+
+.perso-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    margin-left: 0.2rem;
+}
+
+.perso-link {
+    display: inline-block;
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.18rem;
+    text-decoration: underline dotted;
+    background: none;
+    border: none;
+    padding: 0.2em 0.7em;
+    margin: 0 0.5em 0 0;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: color 0.18s, background 0.18s;
+}
+
+.perso-link:hover {
+    color: #fff;
+    background: var(--accent-color);
+    text-decoration: underline solid;
+}
+
+.perso-section-title {
+    font-size: 1.25rem;
+    color: var(--accent-color);
+    font-weight: bold;
+    margin-bottom: 0.7rem;
+    margin-top: 1.2rem;
+    letter-spacing: 0.5px;
+}
+
+/* Media queries pour la page des personnages */
+@media (max-width: 700px) {
+    .perso-list-container {
+        padding: 1rem 0.5rem 1.2rem 0.7rem;
+        margin-left: 0.5rem;
+    }
+    .perso-list-title {
+        font-size: 1.2rem;
+        padding: 0.5rem 0.7rem;
+    }
+    .perso-link {
+        font-size: 1rem;
+    }
+}
+
+/* Transitions */
+body {
+    transition: none !important;
+}
+
+/* =======================
+   Responsive
+   ======================= */
+@media (max-width: 768px) {
+    .novel-container {
+        padding: 1rem;
+        margin: 1rem;
+    }
+    .novel-title {
+        font-size: 2rem;
+    }
+    .chapter-title {
+        font-size: 1.5rem;
+    }
+    .scene {
+        padding: 1rem;
+    }
+    .scene-header {
+        font-size: 1.1rem;
+    }
+    .dialogue {
+        font-size: 1rem;
+    }
+}
+
+/* =======================
+   Pages des chapitres
+   ======================= */
+.chapter-top-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem auto 0;
+    padding: 0;
+    width: calc(100% - 100px); /* Ajustement pour éviter les colonnes latérales */
+    max-width: 1000px;
+    position: relative;
+    z-index: 2;
+}
+
+.chapter-nav-btn {
+    margin-left: 0;
+    white-space: nowrap;
+}
+
+.navigation-group, .controls-group {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    margin: 0;
+    justify-content: flex-start;
+    flex: 3;
+}
+
+.controls-group {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    margin: 0;
+    justify-content: flex-end;
+    flex: 1;
+}
+
+/* Bouton d'accueil */
+.home-text-btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+    .chapter-top-bar {
+        padding: 0 50px;
+    }
+}
+
+@media (max-width: 768px) {
+    .chapter-top-bar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0 50px;
+    }
+    
+    .navigation-group, .controls-group {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* S'assurer que le contenu principal est également bien centré */
+.novel-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--dialog-bg);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px var(--shadow-main);
+    position: relative;
+    z-index: 1;
+}
+
+/* =======================
+   Page liste des chapitres
+   ======================= */
+.chapter-list-container {
+    max-width: 700px;
+    margin: 2.5rem auto 2rem auto;
+    padding: 2.5rem 2rem;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(231,76,60,0.10);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.chapter-list-title {
+    font-size: 2.2rem;
+    color: var(--title-color);
+    margin-bottom: 2.2rem;
+    letter-spacing: 1px;
+    font-weight: bold;
+    background: var(--home-btn-gradient);
+    border: 2.5px solid var(--border-main);
+    border-radius: 18px;
+    padding: 1rem 0.5rem;
+    box-shadow: 0 4px 18px 0 var(--shadow-main), 0 1.5px 0 var(--shadow-inset) inset;
+}
+
+.chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.chapter-btn {
+    display: inline-block;
+    width: 100%;
+    max-width: 340px;
+    background: var(--btn-gradient);
+    border: 2px solid var(--border-main);
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.18rem;
+    padding: 0.9em 1.2em;
+    border-radius: 16px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+    transition: background 0.18s, transform 0.18s;
+    text-align: left;
+}
+
+.chapter-btn:hover {
+    background: var(--btn-gradient-hover);
+    transform: translateY(-2px) scale(1.04);
+}
+
+/* Styles pour la recherche */
+.index-search-form, .global-search-form {
+    display: inline-block;
+    position: relative;
+}
+
+.index-search-input, .global-search-input {
+    padding: 0.5em 1em;
+    border: 2px solid var(--border-main);
+    border-radius: 14px;
+    font-size: 1rem;
+    outline: none;
+    background: var(--search-bg);
+    color: var(--text-color);
+    transition: width 0.2s ease;
+}
+
+.index-search-input {
+    width: 150px;
+}
+
+.global-search-input {
+    width: 180px;
+}
+
+.index-search-input:focus {
+    width: 180px;
+    box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+}
+
+.global-search-input:focus {
+    width: 220px;
+    box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+}
+
+/* Autocomplétion */
+.index-autocomplete-list, .global-autocomplete-list {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background: var(--autocomplete-bg);
+    border: 1.5px solid var(--border-main);
+    border-radius: 0 0 12px 12px;
+    z-index: 100;
+    display: none;
+    max-height: 280px;
+    overflow-y: auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.index-autocomplete-list {
+    left: 0;
+    right: 0;
+}
+
+.autocomplete-item, .global-autocomplete-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-main-light, #eee);
+    transition: background-color 0.2s;
+}
+
+.autocomplete-item:last-child, .global-autocomplete-item:last-child {
+    border-bottom: none;
+    border-radius: 0 0 10px 10px;
+}
+
+.autocomplete-item:hover, .global-autocomplete-item:hover {
+    background-color: var(--autocomplete-bg-hover);
+}
+
+.autocomplete-item.active, .global-autocomplete-item.active {
+    background-color: var(--autocomplete-bg-hover);
+}
+
+/* =======================
+   Pages des éléments (feu, glace, etc.)
+   ======================= */
+.perso-list-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border: 3px solid var(--border-main);
+  border-radius: 15px;
+  background-color: var(--dialog-bg);
+  box-shadow: 0 2px 10px var(--shadow-main);
+}
+
+.perso-list-title {
+  font-size: 1.8rem;
+  text-align: center;
+  font-weight: bold;
+  color: var(--accent-color);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.perso-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.perso-link {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(231, 76, 60, 0.3);
+  text-align: center;
+}
+
+.perso-link:hover {
+  background-color: var(--accent-color);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px var(--shadow-main);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  background: var(--dialog-bg);
+  border: 2px solid var(--border-main);
+  border-radius: 12px;
+  color: var(--accent-color);
+  font-weight: bold;
+  text-decoration: none;
+  margin-left: 4rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--accent-color);
+  color: var(--dialog-bg);
+}
+
+/* =======================
+   Blur Toggle Functionality
+   ======================= */
+.blur-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--btn-gradient);
+    border: 2px solid var(--border-main);
+    border-radius: 12px;
+    padding: 0.5em 1em;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-size: 0.9rem;
+    min-width: 80px;
+    height: 40px;
+}
+
+.blur-toggle-btn:hover {
+    background: var(--btn-gradient-hover);
+    transform: translateY(-1px);
+}
+
+/* Blur effects for content */
+.blur-active .scene {
+    filter: blur(5px);
+    transition: filter 0.3s ease;
+}
+
+.blur-active .scene:hover {
+    filter: blur(0px);
+}
+
+.blur-active .dialogue {
+    filter: none !important;
+}
+
+.blur-active .narration {
+    filter: blur(3px);
+    transition: filter 0.3s ease;
+}
+
+.blur-active .narration:hover {
+    filter: blur(0px);
+}
+
+/* Preserve dialogue readability in blur mode */
+.blur-active .character-dialogue {
+    filter: none !important;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.2em 0.5em;
+    border-radius: 4px;
+    backdrop-filter: blur(0px);
+}
+
+/* Dark mode blur adjustments */
+.dark-mode .blur-active .character-dialogue {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Blue mode blur adjustments */
+.bluemode .blur-active .character-dialogue {
+    background: rgba(10, 26, 48, 0.3);
+}
+
+/* Green mode blur adjustments */
+.greenmode .blur-active .character-dialogue {
+    background: rgba(232, 244, 229, 0.3);
+}
+
+/* Blur toggle button specific colors for each mode */
+.dark-mode .blur-toggle-btn {
+    background: var(--btn-gradient);
+    border-color: var(--border-main);
+}
+
+.bluemode .blur-toggle-btn {
+    background: var(--btn-gradient);
+    border-color: var(--border-main);
+}
+
+.greenmode .blur-toggle-btn {
+    background: var(--btn-gradient);
+    border-color: var(--border-main);
+}

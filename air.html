@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Abilités de l'Air - WaNoSekai</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="darkmode.css" id="darkmode-css" disabled>
+  <link rel="stylesheet" href="bluemode.css" id="bluemode-css" disabled>
+  <link rel="stylesheet" href="greenmode.css" id="greenmode-css" disabled>
+  <link rel="stylesheet" href="elements.css">
+  <style>
+    /* Styles pour la barre de recherche */
+    .search-container {
+      position: relative;
+      display: inline-block;
+    }
+    
+    #searchInput {
+      padding: 0.5em 1em;
+      border: 2px solid var(--primary-color, #e74c3c);
+      border-radius: 12px;
+      font-size: 1rem;
+      width: 200px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--search-bg, #fff);
+      color: var(--text-color, #333);
+    }
+    
+    #searchInput:focus {
+      border-color: #c0392b;
+    }
+    
+    #autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--autocomplete-bg, #fff);
+      border: 2px solid var(--primary-color, #e74c3c);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 1000;
+      display: none;
+      color: var(--text-color, #333);
+    }
+    
+    #autocomplete-list div {
+      padding: 0.4em 1em;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    
+    #autocomplete-list div:hover {
+      background-color: var(--autocomplete-bg-hover, #f8f8f8);
+    }
+
+  </style>
+</head>
+<body>
+  <div id="top-bar">
+    <a href="index.html" class="home-btn" title="Accueil" id="homeBtn">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;">
+        <rect x="1" y="1" width="22" height="22" rx="8" fill="#fff6f0" stroke="#e74c3c" stroke-width="2"/>
+        <path d="M7 14V11.5C7 11.2239 7.22386 11 7.5 11H9.5C9.77614 11 10 11.2239 10 11.5V14M14 14V11.5C14 11.2239 14.2239 11 14.5 11H16.5C16.7761 11 17 11.2239 17 11.5V14M5 14L12 8L19 14" stroke="#e74c3c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </a>
+    
+    <!-- Barre de recherche -->
+    <div class="search-container">
+      <form id="searchForm">
+        <input type="text" id="searchInput" placeholder="Rechercher..." autocomplete="off">
+        <div id="autocomplete-list"></div>
+      </form>
+    </div>
+    
+    <div class="color-mode-container">
+      <button id="colorModeBtn" title="Choisir le mode de couleur">
+        🎨 Mode
+      </button>
+      <div id="colorModeList">
+        <div class="color-mode-option" data-mode="light">🌞 Clair</div>
+        <div class="color-mode-option" data-mode="dark">🌙 Sombre</div>
+        <div class="color-mode-option" data-mode="blue">💙 Bleu foncé</div>
+        <div class="color-mode-option" data-mode="green">🌿 Vert</div>
+        <div class="color-mode-option" data-mode="auto">🖥️ Auto</div>
+      </div>
+    </div>
+  </div>
+  
+  <main>
+    <a href="abilities.html" class="back-btn">
+      ← Retour aux éléments
+    </a>
+    
+    <div class="perso-list-container">
+      <div class="perso-list-title">Abilités de l'Air</div>
+      <div class="perso-list">
+        <a href="floating-wind-stream.html" class="perso-link">Floating Wind Stream</a>
+      </div>
+    </div>
+  </main>
+  
+  <!-- Scripts externes -->
+  <script src="search.js"></script>
+  <script>
+    // Color mode selector
+    const darkModeCss = document.getElementById('darkmode-css');
+    const blueModeCss = document.getElementById('bluemode-css');
+    const greenModeCss = document.getElementById('greenmode-css');
+    const colorModeBtn = document.getElementById('colorModeBtn');
+    const colorModeList = document.getElementById('colorModeList');
+    
+    function setColorMode(mode) {
+      if (mode === 'dark') {
+        darkModeCss && darkModeCss.removeAttribute('disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.add('dark-mode');
+        document.body.classList.remove('bluemode', 'greenmode');
+        localStorage.setItem('wns-colormode', 'dark');
+      } else if (mode === 'blue') {
+        blueModeCss && blueModeCss.removeAttribute('disabled');
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode', 'greenmode');
+        document.body.classList.add('bluemode');
+        localStorage.setItem('wns-colormode', 'blue');
+      } else if (mode === 'green') {
+        greenModeCss && greenModeCss.removeAttribute('disabled');
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode', 'bluemode');
+        document.body.classList.add('greenmode');
+        localStorage.setItem('wns-colormode', 'green');
+      } else if (mode === 'light') {
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode', 'bluemode', 'greenmode');
+        localStorage.setItem('wns-colormode', 'light');
+      } else if (mode === 'auto') {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          setColorMode('dark');
+        } else {
+          setColorMode('light');
+        }
+        localStorage.setItem('wns-colormode', 'auto');
+      }
+    }
+    
+    colorModeBtn.addEventListener('click', function() {
+      colorModeList.style.display = colorModeList.style.display === 'block' ? 'none' : 'block';
+    });
+    
+    document.addEventListener('click', function(e) {
+      if (!colorModeBtn.contains(e.target) && !colorModeList.contains(e.target)) {
+        colorModeList.style.display = 'none';
+      }
+    });
+    
+    colorModeList.querySelectorAll('.color-mode-option').forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        setColorMode(this.getAttribute('data-mode'));
+        colorModeList.style.display = 'none';
+      });
+    });
+    
+    (function() {
+      let mode = localStorage.getItem('wns-colormode');
+      if (!mode || mode === 'auto') {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          setColorMode('dark');
+        } else {
+          setColorMode('light');
+        }
+      } else {
+        setColorMode(mode);
+      }
+    })();
+    
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+      if (localStorage.getItem('wns-colormode') === 'auto') {
+        setColorMode('auto');
+      }
+    });
+  </script>
+</body>
+</html>

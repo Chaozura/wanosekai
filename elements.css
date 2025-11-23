@@ -1,0 +1,136 @@
+/* Styles pour les éléments */
+.elements-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.element-btn {
+  background: #fff;
+  border: 2px solid;
+  border-radius: 16px;
+  padding: 1.2rem 0.8rem;
+  text-align: center;
+  transition: all 0.3s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 160px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  text-decoration: none;
+}
+
+.element-btn:hover {
+  transform: translateY(-5px);
+}
+
+.element-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.element-name {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Styles spécifiques pour chaque élément */
+.element-feu {
+  border-color: #ec250f;
+  background: linear-gradient(135deg, #fff 0%, #fff8f6 50%, #fff0ed 100%);
+}
+.element-feu:hover {
+  background: linear-gradient(135deg, #fff0ed 0%, #ffe4e0 50%, #ffcfcb 100%);
+}
+.element-feu .element-icon, .element-feu .element-name {
+  color: #ec250f;
+}
+
+.element-eau {
+  border-color: #0464f5;
+  background: linear-gradient(135deg, #fff 0%, #f6faff 50%, #edf6ff 100%);
+}
+.element-eau:hover {
+  background: linear-gradient(135deg, #edf6ff 0%, #e0f0ff 50%, #cbebff 100%);
+}
+.element-eau .element-icon, .element-eau .element-name {
+  color: #0464f5;
+}
+
+.element-nature {
+  border-color: #2ecc71;
+  background: linear-gradient(135deg, #fff 0%, #f6fff9 50%, #edffef 100%);
+}
+.element-nature:hover {
+  background: linear-gradient(135deg, #edffef 0%, #e0ffe7 50%, #cbffdb 100%);
+}
+.element-nature .element-icon, .element-nature .element-name {
+  color: #2ecc71;
+}
+
+.element-electricite {
+  border-color: #f3e812;
+  background: linear-gradient(135deg, #fff 0%, #fffbf6 50%, #fff7ed 100%);
+}
+.element-electricite:hover {
+  background: linear-gradient(135deg, #fff7ed 0%, #fff0e0 50%, #ffe8cb 100%);
+}
+.element-electricite .element-icon, .element-electricite .element-name {
+  color: #f3e812;
+}
+
+.element-glace {
+  border-color: #3ae8eb;
+  background: linear-gradient(135deg, #fff 0%, #faf6ff 50%, #f6edff 100%);
+}
+.element-glace:hover {
+  background: linear-gradient(135deg, #f6edff 0%, #f0e0ff 50%, #e8cbff 100%);
+}
+.element-glace .element-icon, .element-glace .element-name {
+  color: #3ae8eb;
+}
+
+.element-terre {
+  border-color: #d35400;
+  background: linear-gradient(135deg, #fff 0%, #fff8f6 50%, #fff0ed 100%);
+}
+.element-terre:hover {
+  background: linear-gradient(135deg, #fff0ed 0%, #ffe4e0 50%, #ffcfcb 100%);
+}
+.element-terre .element-icon, .element-terre .element-name {
+  color: #d35400;
+}
+
+.element-air {
+  border-color: #acb4b5;
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 50%, #f1f2f4 100%);
+}
+.element-air:hover {
+  background: linear-gradient(135deg, #f1f2f4 0%, #e8eaed 50%, #dadddf 100%);
+}
+.element-air .element-icon, .element-air .element-name {
+  color: #acb4b5;
+}
+
+.element-tenebres {
+  border-color: #352644;
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 50%, #f1f2f4 100%);
+}
+.element-tenebres:hover {
+  background: linear-gradient(135deg, #f1f2f4 0%, #e8eaed 50%, #dadddf 100%);
+}
+.element-tenebres .element-icon, .element-tenebres .element-name {
+  color: #352644;
+}
+
+@media (max-width: 768px) {
+  .elements-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .element-btn {
+    height: 140px;
+  }
+}

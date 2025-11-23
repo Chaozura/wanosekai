@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éditeur de Chapitres</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="darkmode.css">
+    <link rel="stylesheet" href="bluemode.css">
+    <link rel="stylesheet" href="greenmode.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--bg-color, #f5f5f5);
+            color: var(--text-color, #333);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .editor-container {
+            background: var(--editor-panel-bg, white);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px var(--shadow-main, rgba(0,0,0,0.1));
+            padding: 30px;
+            border: 2px solid var(--editor-border, #ddd);
+        }
+        
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .editor-title {
+            color: var(--title-color, #333);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .mode-selector {
+            position: relative;
+        }
+
+        #colorModeBtn {
+            background: var(--editor-btn-bg, #007bff);
+            color: var(--editor-btn-text, white);
+            border: 2px solid var(--editor-border, #007bff);
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        #colorModeBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow-main, rgba(0,0,0,0.2));
+        }
+
+        #colorModeList {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--editor-panel-bg, white);
+            border: 2px solid var(--editor-border, #ddd);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow-main, rgba(0,0,0,0.15));
+            z-index: 1000;
+            min-width: 150px;
+            overflow: hidden;
+        }
+
+        .color-mode-option {
+            padding: 10px 16px;
+            cursor: pointer;
+            color: var(--editor-text, #333);
+            transition: background-color 0.2s;
+            border-bottom: 1px solid var(--editor-border, #eee);
+        }
+
+        .color-mode-option:last-child {
+            border-bottom: none;
+        }
+
+        .color-mode-option:hover {
+            background: var(--autocomplete-bg-hover, #f8f9fa);
+        }
+        
+        .header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        
+        #chapterTitle {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--editor-border, #ddd);
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            background: var(--editor-input-bg, white);
+            color: var(--editor-text, #333);
+        }
+        
+        .save-status {
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .saved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .saving {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        /* Barre d'outils de formatage */
+        .formatting-toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--editor-header-bg, #f8f9fa);
+            border-radius: 8px;
+            border: 1px solid var(--editor-border, #dee2e6);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .format-group {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .format-btn {
+            padding: 8px 12px;
+            border: 1px solid var(--editor-border, #ccc);
+            background: var(--editor-input-bg, white);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+            color: var(--editor-text, #333);
+        }
+
+        .format-btn:hover {
+            background: var(--autocomplete-bg-hover, #e9ecef);
+        }
+
+        .format-btn.active {
+            background: var(--editor-btn-bg, #007bff);
+            color: var(--editor-btn-text, white);
+        }
+
+        /* Palette de couleurs */
+        .color-palette {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .palette-label {
+            font-weight: bold;
+            margin-right: 10px;
+            color: var(--editor-text, #333);
+        }
+
+        .color-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 8px;
+            border: 1px solid var(--editor-border, #ccc);
+            border-radius: 4px;
+            cursor: pointer;
+            background: var(--editor-input-bg, white);
+            transition: background-color 0.2s;
+            font-size: 12px;
+            color: var(--editor-text, #333);
+        }
+
+        .color-option:hover {
+            background: var(--autocomplete-bg-hover, #f8f9fa);
+        }
+
+        .color-option.active {
+            border-color: var(--editor-btn-bg, #007bff);
+            background: var(--autocomplete-bg-hover, #e7f3ff);
+        }
+
+        .color-sample {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            border: 1px solid var(--editor-text, #000);
+        }
+        
+        #editorContainer {
+            position: relative;
+            width: 100%;
+        }
+
+        #chapterContentEditable {
+            width: 100%;
+            min-height: 500px;
+            padding: 15px;
+            border: 2px solid var(--editor-border, #ddd);
+            border-radius: 5px;
+            font-size: 16px;
+            line-height: 1.6;
+            font-family: 'Georgia', serif;
+            background: var(--editor-input-bg, white);
+            color: var(--editor-text, #333);
+            outline: none;
+            resize: vertical;
+            box-sizing: border-box;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        #chapterContentEditable:focus {
+            border-color: var(--editor-btn-bg, #007bff);
+            background: var(--editor-input-bg-focus, #e9f5ff);
+        }
+
+        /* Indicateur du formatage actuel */
+        .format-indicator {
+            margin-left: 10px;
+            padding: 5px 10px;
+            background: var(--editor-header-bg, #f8f9fa);
+            border: 1px solid var(--editor-border, #ddd);
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--editor-text, #666);
+        }
+
+        @media (max-width: 768px) {
+            .editor-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .header {
+                flex-direction: column;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+
+            .formatting-toolbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .color-palette {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="editor-container">
+        <div class="editor-header">
+            <h1 class="editor-title">Éditeur de Chapitres</h1>
+            <div class="mode-selector">
+                <button id="colorModeBtn">🎨 Mode Couleur</button>
+                <div id="colorModeList">
+                    <div class="color-mode-option" data-mode="light">🌞 Mode Clair</div>
+                    <div class="color-mode-option" data-mode="dark">🌙 Mode Sombre</div>
+                    <div class="color-mode-option" data-mode="blue">🌊 Mode Bleu</div>
+                    <div class="color-mode-option" data-mode="green">🌿 Mode Vert</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header">
+            <input type="text" id="chapterTitle" placeholder="Titre du chapitre..." />
+            <div class="save-status saved" id="saveStatus">Sauvegardé</div>
+        </div>
+
+        <!-- Barre d'outils de formatage -->
+        <div class="formatting-toolbar">
+            <div class="format-group">
+                <button class="format-btn" id="boldBtn" title="Gras"><b>G</b></button>
+                <button class="format-btn" id="italicBtn" title="Italique"><i>I</i></button>
+                <button class="format-btn" id="underlineBtn" title="Souligné"><u>S</u></button>
+            </div>
+
+            <div class="color-palette" id="colorPalette">
+                <span class="palette-label">Personnages:</span>
+                <!-- Les couleurs seront générées dynamiquement par JavaScript -->
+            </div>
+
+            <!-- Indicateur du formatage actuel -->
+            <div class="format-indicator" id="formatIndicator">
+                Formatage: Normal
+            </div>
+        </div>
+        
+        <div id="editorContainer">
+            <div id="chapterContentEditable" contenteditable="true" spellcheck="true" placeholder="Commencez à écrire votre chapitre..."></div>
+        </div>
+        
+        <div class="word-count">
+            Mots: <span id="wordCount">0</span> | Caractères: <span id="charCount">0</span>
+        </div>
+        
+        <div class="actions">
+            <button class="save-btn" onclick="saveChapter()">Sauvegarder</button>
+            <button class="export-btn" onclick="exportChapter()">Exporter</button>
+            <button class="clear-btn" onclick="clearChapter()">Nouveau chapitre</button>
+        </div>
+    </div>
+
+    <script>
+        const titleInput = document.getElementById('chapterTitle');
+        const contentEditable = document.getElementById('chapterContentEditable');
+        const saveStatus = document.getElementById('saveStatus');
+        const wordCountSpan = document.getElementById('wordCount');
+        const charCountSpan = document.getElementById('charCount');
+        const colorModeBtn = document.getElementById('colorModeBtn');
+        const colorModeList = document.getElementById('colorModeList');
+        
+        // Variables pour le formatage
+        let currentColor = null;
+        let isBold = false;
+        let isItalic = false;
+        let isUnderline = false;
+        let currentMode = 'light';
+        let saveTimeout;
+
+        // Définition des palettes de couleurs pour chaque mode
+        const colorPalettes = {
+            light: [
+                { color: '#1f30b2', character: 'akuen', name: 'Akuen' },
+                { color: '#b7a5b9', character: 'ainia', name: 'Ainia' },
+                { color: '#21aa5a', character: 'chyuuji', name: 'Chyuuji' },
+                { color: '#f39c12', character: 'directeur', name: 'Directeur' },
+                { color: '#a094e6', character: 'imperatrice', name: 'Impératrice' },
+                { color: '#8b4513', character: 'professeure', name: 'Professeure' },
+                { color: '#663d4a', character: 'infirmiere', name: 'Infirmière' },
+                { color: '#2c6093', character: 'sbire', name: 'Sbire' },
+                { color: '#110425', character: 'monstre', name: 'Monstre' },
+                { color: '#6d15f1', character: 'kutai', name: 'Kutai' },
+                { color: '#85a47b', character: 'ataki', name: 'Ataki' },
+                { color: '#453219', character: 'haruto', name: 'Haruto' },
+                { color: '#9b4e8b', character: 'zanko', name: 'Zanko' },
+                { color: '#d4c300', character: 'docteur', name: 'Docteur' },
+                { color: '#7b68ee', character: 'myst1', name: 'Myst1' },
+                { color: '#ff6347', character: 'myst2', name: 'Myst2' },
+                { color: '#dc143c', character: 'chimei', name: 'Chimei' }
+            ],
+            dark: [
+                { color: '#4169e1', character: 'akuen', name: 'Akuen Dark' },
+                { color: '#dda0dd', character: 'ainia', name: 'Ainia Dark' },
+                { color: '#32cd32', character: 'chyuuji', name: 'Chyuuji Dark' },
+                { color: '#ffa500', character: 'directeur', name: 'Directeur Dark' },
+                { color: '#c39bd3', character: 'imperatrice', name: 'Impératrice Dark' },
+                { color: '#cd853f', character: 'professeure', name: 'Professeure Dark' },
+                { color: '#bc8f8f', character: 'infirmiere', name: 'Infirmière Dark' },
+                { color: '#4682b4', character: 'sbire', name: 'Sbire Dark' },
+                { color: '#483d8b', character: 'monstre', name: 'Monstre Dark' },
+                { color: '#9370db', character: 'kutai', name: 'Kutai Dark' },
+                { color: '#98fb98', character: 'ataki', name: 'Ataki Dark' },
+                { color: '#daa520', character: 'haruto', name: 'Haruto Dark' },
+                { color: '#da70d6', character: 'zanko', name: 'Zanko Dark' },
+                { color: '#ffff00', character: 'docteur', name: 'Docteur Dark' },
+                { color: '#b19cd9', character: 'myst1', name: 'Myst1 Dark' },
+                { color: '#ff7f50', character: 'myst2', name: 'Myst2 Dark' },
+                { color: '#ff69b4', character: 'chimei', name: 'Chimei Dark' }
+            ],
+            blue: [
+                { color: '#6495ed', character: 'akuen', name: 'Akuen Blue' },
+                { color: '#b0c4de', character: 'ainia', name: 'Ainia Blue' },
+                { color: '#87ceeb', character: 'chyuuji', name: 'Chyuuji Blue' },
+                { color: '#ffd700', character: 'directeur', name: 'Directeur Blue' },
+                { color: '#add8e6', character: 'imperatrice', name: 'Impératrice Blue' },
+                { color: '#deb887', character: 'professeure', name: 'Professeure Blue' },
+                { color: '#d3d3d3', character: 'infirmiere', name: 'Infirmière Blue' },
+                { color: '#4169e1', character: 'sbire', name: 'Sbire Blue' },
+                { color: '#191970', character: 'monstre', name: 'Monstre Blue' },
+                { color: '#7b68ee', character: 'kutai', name: 'Kutai Blue' },
+                { color: '#98fb98', character: 'ataki', name: 'Ataki Blue' },
+                { color: '#f0e68c', character: 'haruto', name: 'Haruto Blue' },
+                { color: '#ba55d3', character: 'zanko', name: 'Zanko Blue' },
+                { color: '#ffff00', character: 'docteur', name: 'Docteur Blue' },
+                { color: '#9370db', character: 'myst1', name: 'Myst1 Blue' },
+                { color: '#ff6347', character: 'myst2', name: 'Myst2 Blue' },
+                { color: '#dc143c', character: 'chimei', name: 'Chimei Blue' }
+            ],
+            green: [
+                { color: '#1a237e', character: 'akuen', name: 'Akuen Green' },
+                { color: '#c06da4', character: 'ainia', name: 'Ainia Green' },
+                { color: '#1b5e20', character: 'chyuuji', name: 'Chyuuji Green' },
+                { color: '#f57f17', character: 'directeur', name: 'Directeur Green' },
+                { color: '#9c27b0', character: 'imperatrice', name: 'Impératrice Green' },
+                { color: '#8b4513', character: 'professeure', name: 'Professeure Green' },
+                { color: '#795548', character: 'infirmiere', name: 'Infirmière Green' },
+                { color: '#2196f3', character: 'sbire', name: 'Sbire Green' },
+                { color: '#424242', character: 'monstre', name: 'Monstre Green' },
+                { color: '#4527a0', character: 'kutai', name: 'Kutai Green' },
+                { color: '#3f2509', character: 'ataki', name: 'Ataki Green' },
+                { color: '#6d4c41', character: 'haruto', name: 'Haruto Green' },
+                { color: '#e91e63', character: 'zanko', name: 'Zanko Green' },
+                { color: '#ff9800', character: 'docteur', name: 'Docteur Green' },
+                { color: '#673ab7', character: 'myst1', name: 'Myst1 Green' },
+                { color: '#f44336', character: 'myst2', name: 'Myst2 Green' },
+                { color: '#e53935', character: 'chimei', name: 'Chimei Green' }
+            ]
+        };
+        
+        // Initialisation
+        loadChapter();
+        initializeFormatting();
+        initializeColorMode();
+        
+        // Sauvegarde automatique
+        titleInput.addEventListener('input', () => {
+            updateSaveStatus('saving');
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(autoSave, 1000);
+        });
+        
+        contentEditable.addEventListener('input', () => {
+            updateWordCount();
+            updateSaveStatus('saving');
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(autoSave, 1000);
+        });
+
+        function initializeFormatting() {
+            document.getElementById('boldBtn').addEventListener('click', () => toggleFormat('bold'));
+            document.getElementById('italicBtn').addEventListener('click', () => toggleFormat('italic'));
+            document.getElementById('underlineBtn').addEventListener('click', () => toggleFormat('underline'));
+            
+            contentEditable.addEventListener('keydown', (e) => {
+                if (e.ctrlKey) {
+                    switch(e.key) {
+                        case 'b': e.preventDefault(); toggleFormat('bold'); break;
+                        case 'i': e.preventDefault(); toggleFormat('italic'); break;
+                        case 'u': e.preventDefault(); toggleFormat('underline'); break;
+                    }
+                }
+            });
+        }
+
+        function toggleFormat(type) {
+            contentEditable.focus();
+            
+            switch(type) {
+                case 'bold':
+                    document.execCommand('bold', false, null);
+                    break;
+                case 'italic':
+                    document.execCommand('italic', false, null);
+                    break;
+                case 'underline':
+                    document.execCommand('underline', false, null);
+                    break;
+            }
+            
+            updateFormattingState();
+        }
+
+        function setColor(color) {
+            currentColor = color;
+            
+            const selection = window.getSelection();
+            
+            // Sauvegarder la position AVANT de faire quoi que ce soit
+            let cursorPosition = null;
+            if (selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                cursorPosition = {
+                    startContainer: range.startContainer,
+                    startOffset: range.startOffset,
+                    endContainer: range.endContainer,
+                    endOffset: range.endOffset,
+                    collapsed: range.collapsed
+                };
+            }
+            
+            // Appliquer la couleur
+            contentEditable.focus();
+            document.execCommand('styleWithCSS', false, true);
+            
+            if (cursorPosition && !cursorPosition.collapsed) {
+                // Du texte est sélectionné
+                document.execCommand('foreColor', false, color);
+            } else {
+                // Pas de sélection - définir la couleur pour le prochain texte
+                document.execCommand('foreColor', false, color);
+            }
+            
+            // Restaurer la position du curseur avec un délai plus long
+            if (cursorPosition && cursorPosition.collapsed) {
+                setTimeout(() => {
+                    try {
+                        // Vérifier que les nœuds existent encore
+                        if (cursorPosition.startContainer && 
+                            cursorPosition.startContainer.parentNode && 
+                            document.contains(cursorPosition.startContainer)) {
+                            
+                            const newRange = document.createRange();
+                            newRange.setStart(cursorPosition.startContainer, cursorPosition.startOffset);
+                            newRange.collapse(true);
+                            
+                            const newSelection = window.getSelection();
+                            newSelection.removeAllRanges();
+                            newSelection.addRange(newRange);
+                        }
+                    } catch (e) {
+                        console.log('Position restauration failed, but that\'s OK');
+                    }
+                }, 50); // Délai plus long
+            }
+            
+            updateFormatIndicator();
+        }
+
+        function updateColorSelection(selectedOption) {
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            if (selectedOption) {
+                selectedOption.classList.add('active');
+            }
+        }
+
+        function initializeColorMode() {
+            const savedMode = localStorage.getItem('editorColorMode') || 'light';
+            setColorMode(savedMode);
+
+            colorModeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                colorModeList.style.display = colorModeList.style.display === 'block' ? 'none' : 'block';
+            });
+
+            document.addEventListener('click', () => {
+                colorModeList.style.display = 'none';
+            });
+
+            document.querySelectorAll('.color-mode-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const mode = option.dataset.mode;
+                    setColorMode(mode);
+                    colorModeList.style.display = 'none';
+                });
+            });
+        }
+
+        function setColorMode(mode) {
+            currentMode = mode;
+            
+            document.body.classList.remove('dark-mode', 'bluemode', 'greenmode');
+            
+            if (mode === 'dark') {
+                document.body.classList.add('dark-mode');
+            } else if (mode === 'blue') {
+                document.body.classList.add('bluemode');
+            } else if (mode === 'green') {
+                document.body.classList.add('greenmode');
+            }
+            
+            updateColorPalette();
+            localStorage.setItem('editorColorMode', mode);
+        }
+
+        function updateColorPalette() {
+            const palette = colorPalettes[currentMode];
+            const colorPaletteContainer = document.getElementById('colorPalette');
+            
+            const label = colorPaletteContainer.querySelector('.palette-label');
+            colorPaletteContainer.innerHTML = '';
+            colorPaletteContainer.appendChild(label);
+            
+            palette.forEach(colorData => {
+                const colorOption = document.createElement('div');
+                colorOption.className = 'color-option';
+                colorOption.dataset.color = colorData.color;
+                colorOption.dataset.character = colorData.character;
+                
+                colorOption.innerHTML = `
+                    <div class="color-sample" style="background-color: ${colorData.color};"></div>
+                    <span>${colorData.name}</span>
+                `;
+                
+                colorOption.addEventListener('click', () => {
+                    setColor(colorData.color);
+                    updateColorSelection(colorOption);
+                });
+                
+                colorPaletteContainer.appendChild(colorOption);
+            });
+        }
+
+        function updateFormatIndicator() {
+            const indicator = document.getElementById('formatIndicator');
+            let formatText = [];
+            
+            if (currentColor) {
+                const colorName = getColorName(currentColor);
+                formatText.push(`Couleur: ${colorName}`);
+            }
+            
+            if (isBold) formatText.push('Gras');
+            if (isItalic) formatText.push('Italique');
+            if (isUnderline) formatText.push('Souligné');
+            
+            indicator.textContent = formatText.length > 0 ? 
+                `Formatage: ${formatText.join(', ')}` : 
+                'Formatage: Normal';
+        }
+
+        function getColorName(color) {
+            const palette = colorPalettes[currentMode];
+            const colorData = palette.find(item => item.color.toLowerCase() === color.toLowerCase());
+            return colorData ? colorData.name : 'Personnalisé';
+        }
+
+        function updateFormattingState() {
+            try {
+                isBold = document.queryCommandState('bold');
+                isItalic = document.queryCommandState('italic');
+                isUnderline = document.queryCommandState('underline');
+                
+                document.getElementById('boldBtn').classList.toggle('active', isBold);
+                document.getElementById('italicBtn').classList.toggle('active', isItalic);
+                document.getElementById('underlineBtn').classList.toggle('active', isUnderline);
+                
+                updateFormatIndicator();
+            } catch (e) {
+                console.error('Erreur updateFormattingState:', e);
+            }
+        }
+
+        function autoSave() {
+            saveChapter();
+        }
+        
+        function saveChapter() {
+            const chapterData = {
+                title: titleInput.value,
+                content: contentEditable.innerHTML,
+                lastSaved: new Date().toISOString(),
+                formatting: {
+                    color: currentColor,
+                    bold: isBold,
+                    italic: isItalic,
+                    underline: isUnderline
+                },
+                colorMode: currentMode
+            };
+            
+            localStorage.setItem('currentChapter', JSON.stringify(chapterData));
+            updateSaveStatus('saved');
+        }
+        
+        function loadChapter() {
+            const savedChapter = localStorage.getItem('currentChapter');
+            if (savedChapter) {
+                const chapterData = JSON.parse(savedChapter);
+                titleInput.value = chapterData.title || '';
+                contentEditable.innerHTML = chapterData.content || '';
+                
+                if (chapterData.colorMode) {
+                    setColorMode(chapterData.colorMode);
+                }
+                
+                if (chapterData.formatting) {
+                    currentColor = chapterData.formatting.color;
+                    isBold = chapterData.formatting.bold || false;
+                    isItalic = chapterData.formatting.italic || false;
+                    isUnderline = chapterData.formatting.underline || false;
+                    
+                    updateFormattingState();
+                    updateFormatIndicator();
+                }
+                
+                updateWordCount();
+            }
+        }
+
+        function clearChapter() {
+            if (confirm('Êtes-vous sûr de vouloir créer un nouveau chapitre ? Le contenu actuel sera effacé.')) {
+                titleInput.value = '';
+                contentEditable.innerHTML = '';
+                currentColor = null;
+                isBold = false;
+                isItalic = false;
+                isUnderline = false;
+                document.querySelectorAll('.format-btn').forEach(btn => btn.classList.remove('active'));
+                updateColorSelection(null);
+                updateFormatIndicator();
+                localStorage.removeItem('currentChapter');
+                updateWordCount();
+                updateSaveStatus('saved');
+            }
+        }
+
+        function updateWordCount() {
+            const text = contentEditable.innerText || '';
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            const chars = text.length;
+            wordCountSpan.textContent = words;
+            charCountSpan.textContent = chars;
+        }
+
+        function exportChapter() {
+            const title = titleInput.value || 'Chapitre sans titre';
+            const text = contentEditable.innerText || '';
+            const fullText = `${title}\n${'='.repeat(title.length)}\n\n${text}`;
+            const blob = new Blob([fullText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${title.replace(/[^a-z0-9]/gi, '_')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function updateSaveStatus(status) {
+            const statusElement = document.getElementById('saveStatus');
+            statusElement.className = `save-status ${status}`;
+            statusElement.textContent = status === 'saved' ? 'Sauvegardé' : 'Sauvegarde...';
+        }
+
+        // Event listeners pour la détection du formatage
+        contentEditable.addEventListener('click', updateFormattingState);
+        contentEditable.addEventListener('keyup', updateFormattingState);
+        contentEditable.addEventListener('mouseup', updateFormattingState);
+
+        // Initialiser
+        updateWordCount();
+        updateColorPalette();
+        updateFormatIndicator();
+    </script>
+</body>
+</html>

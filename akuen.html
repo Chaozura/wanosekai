@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Akuen Sinshi - WaNoSekai</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="darkmode.css" id="darkmode-css" disabled>
+  <link rel="stylesheet" href="bluemode.css" id="bluemode-css" disabled>
+  <link rel="stylesheet" href="greenmode.css" id="greenmode-css" disabled>
+  <style>
+    html, body {
+      height: 100%;
+      min-height: 100vh;
+      width: 100vw;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      width: 100vw;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      /* Pour éviter les scrollbars horizontales */
+      overflow-x: hidden;
+    }
+    .perso-wiki-container {
+      max-width: 900px;
+      margin: 2.5rem auto 2rem 8vw;
+      padding: 2.2rem 2.2rem 2.2rem 2.2rem;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 24px 0 rgba(44,62,80,0.10);
+      text-align: left;
+      position: relative;
+      z-index: 1;
+      border-left: 6px solid #e74c3c;
+      border-right: 1.5px solid #ffe4e4;
+    }
+    .perso-wiki-title {
+      font-size: 2.1rem;
+      color: #e74c3c;
+      margin-bottom: 1.7rem;
+      letter-spacing: 1px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #fff6f0 0%, #ffcece 60%, #fff6f0 100%);
+      border-radius: 12px;
+      padding: 0.7rem 1.2rem;
+      border: 2px solid #e74c3c;
+      box-shadow: 0 2px 8px 0 rgba(231,76,60,0.08);
+      text-align: left;
+      display: inline-block;
+    }
+    .perso-wiki-flex {
+      display: flex;
+      gap: 2.2rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+    .perso-wiki-imgbox {
+      min-width: 180px;
+      max-width: 220px;
+      background: #fff6f0;
+      border: 2px solid #e74c3c;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px 0 rgba(231,76,60,0.10);
+      padding: 0.7rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      margin-left: 0.5rem;
+      flex-shrink: 0;
+    }
+    .perso-wiki-imgbox img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 0.7rem;
+    }
+    .perso-wiki-infobox {
+      flex: 1 1 340px;
+      min-width: 320px;
+      margin-left: 2.5rem;
+      background: #fff;
+      border: 2px solid #e74c3c;
+      border-radius: 15px;
+      padding: 1.5rem 1.5rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px 0 rgba(231,76,60,0.15);
+    }
+    .perso-wiki-infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .perso-wiki-infobox th,
+    .perso-wiki-infobox td {
+      text-align: left;
+      padding: 0.8em 1em;
+      border-bottom: 1px solid #ffe4e4;
+      font-size: 1.01rem;
+    }
+    .perso-wiki-infobox th {
+      color: #e74c3c;
+      font-weight: bold;
+      width: 38%;
+      background: none;
+    }
+    .perso-wiki-infobox tr:last-child td,
+    .perso-wiki-infobox tr:last-child th {
+      border-bottom: none;
+    }
+    .perso-wiki-section {
+      margin-top: 2.2rem;
+      margin-bottom: 2.2rem;
+      border-left: 5px solid #e74c3c;
+      padding-left: 1.2rem;
+      background: none;
+    }
+    .perso-wiki-section-title {
+      font-size: 1.25rem;
+      color: #e74c3c;
+      font-weight: bold;
+      margin-bottom: 0.7rem;
+      margin-top: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+    .perso-wiki-section-content {
+      font-size: 1.08rem;
+      color: #2c3e50;
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+    /* Graphique style wiki */
+    .perso-wiki-stats {
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: #fff6f0;
+      border: 2px solid #e74c3c;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 2px 8px 0 rgba(231,76,60,0.08);
+      max-width: 350px;
+    }
+    .perso-wiki-statbar {
+      margin-bottom: 0.7rem;
+    }
+    .perso-wiki-statlabel {
+      font-size: 1rem;
+      color: #e74c3c;
+      font-weight: bold;
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+    .perso-wiki-bar-bg {
+      background: #ffe4e4;
+      border-radius: 8px;
+      height: 18px;
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 0.1rem;
+    }
+    .perso-wiki-bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #e74c3c 60%, #f39c12 100%);
+      transition: width 0.5s;
+    }
+    
+    /* Dark Mode */
+    .dark-mode .perso-wiki-container {
+      background: #232d3b;
+      border-left-color: #c800a1;
+      border-right-color: #4a3757;
+    }
+    
+    .dark-mode .perso-wiki-title {
+      color: #c800a1;
+      background: linear-gradient(90deg, #2c394b 0%, #4a3757 60%, #2c394b 100%);
+      border-color: #c800a1;
+    }
+    
+    .dark-mode .perso-wiki-imgbox {
+      background: #2c394b;
+      border-color: #c800a1;
+      color: #e0d8f6;
+    }
+    
+    .dark-mode .perso-wiki-infobox {
+      background: #2c394b;
+      border-color: #c800a1;
+      color: #e0d8f6;
+    }
+    
+    .dark-mode .perso-wiki-infobox th {
+      color: #c800a1;
+    }
+    
+    .dark-mode .perso-wiki-infobox th,
+    .dark-mode .perso-wiki-infobox td {
+      border-bottom-color: #4a3757;
+    }
+    
+    .dark-mode .perso-wiki-section {
+      border-left-color: #c800a1;
+    }
+    
+    .dark-mode .perso-wiki-section-title {
+      color: #c800a1;
+    }
+    
+    .dark-mode .perso-wiki-section-content {
+      color: #e0d8f6;
+    }
+    
+    .dark-mode .perso-wiki-stats {
+      background: #2c394b;
+      border-color: #c800a1;
+    }
+    
+    .dark-mode .perso-wiki-statlabel {
+      color: #c800a1;
+    }
+    
+    .dark-mode .perso-wiki-bar-bg {
+      background: #4a3757;
+    }
+    
+    .dark-mode .perso-wiki-bar-fill {
+      background: linear-gradient(90deg, #c800a1 60%, #e91e63 100%);
+    }
+    
+    /* Blue Mode */
+    .bluemode .perso-wiki-container {
+      background: #11235a;
+      border-left-color: #185adb;
+      border-right-color: #1a2c5b;
+    }
+    
+    .bluemode .perso-wiki-title {
+      color: #185adb;
+      background: linear-gradient(90deg, #1a2c5b 0%, #2440a0 60%, #1a2c5b 100%);
+      border-color: #185adb;
+    }
+    
+    .bluemode .perso-wiki-imgbox {
+      background: #1a2c5b;
+      border-color: #185adb;
+      color: #eaf6fb;
+    }
+    
+    .bluemode .perso-wiki-infobox {
+      background: #1a2c5b;
+      border-color: #185adb;
+      color: #eaf6fb;
+    }
+    
+    .bluemode .perso-wiki-infobox th {
+      color: #185adb;
+    }
+    
+    .bluemode .perso-wiki-infobox th,
+    .bluemode .perso-wiki-infobox td {
+      border-bottom-color: #2440a0;
+    }
+    
+    .bluemode .perso-wiki-section {
+      border-left-color: #185adb;
+    }
+    
+    .bluemode .perso-wiki-section-title {
+      color: #185adb;
+    }
+    
+    .bluemode .perso-wiki-section-content {
+      color: #eaf6fb;
+    }
+    
+    .bluemode .perso-wiki-stats {
+      background: #1a2c5b;
+      border-color: #185adb;
+    }
+    
+    .bluemode .perso-wiki-statlabel {
+      color: #185adb;
+    }
+    
+    .bluemode .perso-wiki-bar-bg {
+      background: #2440a0;
+    }
+    
+    .bluemode .perso-wiki-bar-fill {
+      background: linear-gradient(90deg, #185adb 60%, #2196f3 100%);
+    }
+    
+    /* Green Mode */
+    .greenmode .perso-wiki-container {
+      background: #E8F4E5;
+      border-left-color: #2ecc71;
+      border-right-color: #c8e6c8;
+    }
+    
+    .greenmode .perso-wiki-title {
+      color: #2ecc71;
+      background: linear-gradient(90deg, #f0f8f0 0%, #c8e6c8 60%, #f0f8f0 100%);
+      border-color: #2ecc71;
+    }
+    
+    .greenmode .perso-wiki-imgbox {
+      background: #f0f8f0;
+      border-color: #2ecc71;
+      color: #046307;
+    }
+    
+    .greenmode .perso-wiki-infobox {
+      background: #f0f8f0;
+      border-color: #2ecc71;
+      color: #046307;
+    }
+    
+    .greenmode .perso-wiki-infobox th {
+      color: #2ecc71;
+    }
+    
+    .greenmode .perso-wiki-infobox th,
+    .greenmode .perso-wiki-infobox td {
+      border-bottom-color: #c8e6c8;
+    }
+    
+    .greenmode .perso-wiki-section {
+      border-left-color: #2ecc71;
+    }
+    
+    .greenmode .perso-wiki-section-title {
+      color: #2ecc71;
+    }
+    
+    .greenmode .perso-wiki-section-content {
+      color: #046307;
+    }
+    
+    .greenmode .perso-wiki-stats {
+      background: #f0f8f0;
+      border-color: #2ecc71;
+    }
+    
+    .greenmode .perso-wiki-statlabel {
+      color: #2ecc71;
+    }
+    
+    .greenmode .perso-wiki-bar-bg {
+      background: #c8e6c8;
+    }
+    
+    .greenmode .perso-wiki-bar-fill {
+      background: linear-gradient(90deg, #2ecc71 60%, #27ae60 100%);
+    }
+    
+    /* Styles pour la barre de recherche */
+    .search-container {
+      position: relative;
+      display: inline-block;
+    }
+    
+    #searchInput {
+      padding: 0.5em 1em;
+      border: 2px solid var(--primary-color, #e74c3c);
+      border-radius: 12px;
+      font-size: 1rem;
+      width: 200px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--search-bg, #fff);
+      color: var(--text-color, #333);
+    }
+    
+    #searchInput:focus {
+      border-color: #c0392b;
+    }
+    
+    #autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--autocomplete-bg, #fff);
+      border: 2px solid var(--primary-color, #e74c3c);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 1000;
+      display: none;
+      color: var(--text-color, #333);
+    }
+    
+    #autocomplete-list div {
+      padding: 0.4em 1em;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    
+    #autocomplete-list div:hover {
+      background-color: var(--autocomplete-bg-hover, #f8f8f8);
+    }
+    
+    @media (max-width: 900px) {
+      .perso-wiki-container {
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
+        padding: 1rem 0.5rem 1.2rem 0.7rem;
+      }
+      .perso-wiki-flex {
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      .perso-wiki-infobox {
+        margin-left: 0;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="top-bar" style="text-align:center; margin-top:2rem; display:flex; justify-content:center; align-items:center; gap:1.5rem; height:56px;">
+    <a href="index.html" class="home-btn" title="Accueil" id="homeBtn" style="border-radius:18px; padding:0.5em 1.2em; font-weight:bold; font-size:1rem; cursor:pointer; transition:background 0.2s, color 0.2s; height:40px; display:flex; align-items:center; justify-content:center; border-width:2.5px; border-style:solid; gap:0.5rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;">
+        <rect x="1" y="1" width="22" height="22" rx="8" fill="#fff6f0" stroke="#e74c3c" stroke-width="2"/>
+        <path d="M7 14V11.5C7 11.2239 7.22386 11 7.5 11H9.5C9.77614 11 10 11.2239 10 11.5V14M14 14V11.5C14 11.2239 14.2239 11 14.5 11H16.5C16.7761 11 17 11.2239 17 11.5V14M5 14L12 8L19 14" stroke="#e74c3c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span>Accueil</span>
+    </a>
+    
+    <!-- Barre de recherche -->
+    <div class="search-container">
+      <form id="searchForm">
+        <input type="text" id="searchInput" placeholder="Rechercher..." autocomplete="off">
+        <div id="autocomplete-list"></div>
+      </form>
+    </div>
+    
+    <div style="position:relative;">
+      <button id="colorModeBtn" title="Choisir le mode de couleur" style="background:#e0e0e0; border:2px solid #aaa; border-radius:12px; padding:0.5em 1.2em; color:#222; font-weight:bold; font-size:1rem; cursor:pointer; transition:background 0.2s, color 0.2s; margin-left:1.5rem; align-self:center; height:40px; display:flex; align-items:center;">
+        🎨 Mode
+      </button>
+      <div id="colorModeList" style="display:none; position:absolute; top:110%; left:0; background:#fff; border:1.5px solid #aaa; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.08); z-index:100; min-width:160px;">
+        <div class="color-mode-option" data-mode="light" style="padding:0.6em 1em; cursor:pointer;">🌞 Clair</div>
+        <div class="color-mode-option" data-mode="dark" style="padding:0.6em 1em; cursor:pointer;">🌙 Sombre</div>
+        <div class="color-mode-option" data-mode="blue" style="padding:0.6em 1em; cursor:pointer;">💙 Bleu foncé</div>
+        <div class="color-mode-option" data-mode="green" style="padding:0.6em 1em; cursor:pointer;">🌿 Vert</div>
+        <div class="color-mode-option" data-mode="auto" style="padding:0.6em 1em; cursor:pointer;">🖥️ Auto</div>
+      </div>
+    </div>
+  </div>
+  <main>
+    <div class="perso-wiki-container">
+      <div class="perso-wiki-title">Akuen Sinshi</div>
+      <div class="perso-wiki-flex">
+        <div class="perso-wiki-imgbox">
+          <img src="akuen.jpg" alt="Portrait d'Akuen Sinshi" id="akuen-img" style="cursor: pointer;">
+          <div style="font-size:1.08rem; color:#b23a48; font-weight:bold;">Akuen Sinshi</div>
+        </div>
+        <div class="perso-wiki-infobox">
+          <table>
+            <tr><th>Nom</th><td>Akuen Sinshi</td></tr>
+            <tr><th>Âge</th><td>18</td></tr>
+            <tr><th>Genre</th><td>Homme</td></tr>
+            <tr><th>Classe</th><td><!-- classe ici --></td></tr>
+            <tr><th>Pouvoir</th><td><a href="feu.html" style="color:inherit; text-decoration:none; border-bottom:1px dotted currentColor;">Feu</a> - <a href="burning-ashes.html" style="color:inherit; text-decoration:none; border-bottom:1px dotted currentColor;">Burning Ashes</a></td></tr>
+            <tr>
+              <th>Statut</th>
+              <td>
+                <button id="spoiler-btn" type="button" style="background:#eee; border:1px solid #bbb; border-radius:7px; padding:0.2em 0.8em; font-size:1em; cursor:pointer; font-weight:bold; margin-right:0.7em;">Spoiler</button>
+                <span id="spoiler-content" style="filter: blur(0.9em); user-select: none; transition: filter 0.2s;">Vivant</span>
+              </td>
+            </tr>
+            <tr>
+              <th>Relations</th>
+              <td>
+                <ul style="margin:0; padding-left:1.1em; list-style:square;">
+                  <li><a href="kutai.html" class="perso-link">Kutai Sinshi</a> : Soeur</li>
+                  <li><a href="chyuji.html" class="perso-link">Chyuji Kuniharu</a> : Meilleur Ami</li>
+                  <li><a href="ataki.html" class="perso-link">Ataki Harudi</a> : Amie</li>
+                  <li><a href="ainia.html" class="perso-link">Ainia Hyoku</a> : Petite Amie</li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      <div class="perso-wiki-section">
+        <div class="perso-wiki-section-title">Présentation</div>
+        <div class="perso-wiki-section-content">
+          Akuen Sinshi est un jeune homme âgé de 18 ans , vivant à Tokadia avec sa soeur , Kutai. Élève au lycée Rhailstorm , il est le meilleur ami de Chyuji Kuniharu et Ataki Harudi. Il fait la connaissance d'Ainia Hyoku lors du cross de Rhailstorm lorsque cette dernière se fait attaquer par des Araignées Shiroa. Suite à cela , il est en couple avec cette dernière après les événements du gymnase.
+
+        </div>
+      </div>
+      <div class="perso-wiki-section">
+        <div class="perso-wiki-section-title">Histoire</div>
+        <div class="perso-wiki-section-content">
+          <!-- Histoire du personnage ici -->
+        </div>
+      </div>
+      <div class="perso-wiki-section">
+        <div class="perso-wiki-section-title">Personnalité</div>
+        <div class="perso-wiki-section-content">
+          <!-- Description de la personnalité ici -->
+        </div>
+      </div>
+      <div class="perso-wiki-section">
+        <div class="perso-wiki-section-title">Pouvoirs et Capacités</div>
+        <div class="perso-wiki-section-content">
+          Akuen a pour élément le Feu. Son abilité, <a href="burningashes.html" class="perso-link">Burning Ashes</a>, lui permet d'utiliser son Magic Stream hors de son corps, pour principalement former différentes attaques, tel que son Heat Blast. Il peut également produire des flammes depuis ses mains, pieds et dos, ce dernier endroit étant plus rare globalement pour les autres manieurs de feu.
+        </div>
+      </div>
+      <div class="perso-wiki-section">
+        <div class="perso-wiki-section-title">Relations</div>
+        <div class="perso-wiki-section-content">
+          <!-- Relations importantes ici -->
+        </div>
+      </div>
+    </div>
+    <!-- Overlay for full image -->
+    <div id="img-modal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100vw; height:100vh; background:rgba(30,20,40,0.92); align-items:center; justify-content:center;">
+      <img src="akuen.jpg" alt="Akuen Sinshi grand" style="max-width:90vw; max-height:90vh; border-radius:18px; box-shadow:0 8px 32px #000a;">
+    </div>
+  </main>
+  <script>
+    // --- Barre de recherche de chapitres avec autocomplétion ---
+    const chapters = [
+      { name: "Chapitre 1", file: "chapitre1.html" },
+      { name: "Chapitre 2", file: "chapitre2.html" },
+      { name: "Chapitre 3", file: "chapitre3.html" },
+      { name: "Chapitre 4", file: "chapitre4.html" },
+      { name: "Chapitre 5", file: "chapitre5.html" },
+      { name: "Chapitre 6", file: "chapitre6.html" },
+      { name: "Chapitre 7", file: "chapitre7.html" },
+      { name: "Chapitre 8", file: "chapitre8.html" },
+      { name: "Chapitre 9", file: "chapitre9.html" },
+      { name: "Chapitre 10", file: "chapitre10.html" },
+      { name: "Personnages", file: "personnages.html" },
+      { name: "Akuen Sinshi", file: "akuen.html" },
+      { name: "Kutai Sinshi", file: "kutai.html" },
+      { name: "Ainia Hyoku", file: "ainia.html" },
+      { name: "Abilités", file: "abilities.html" },
+      { name: "Accueil", file: "index.html" }
+    ];
+
+    const searchInput = document.getElementById('searchInput');
+    const autocompleteList = document.getElementById('autocomplete-list');
+
+    searchInput.addEventListener('input', function() {
+      const val = this.value.trim().toLowerCase();
+      autocompleteList.innerHTML = '';
+      if (!val) {
+        autocompleteList.style.display = 'none';
+        return;
+      }
+      const matches = chapters.filter(ch =>
+        ch.name.toLowerCase().indexOf(val) === 0 || ch.file.toLowerCase().indexOf(val) === 0
+      );
+      if (matches.length === 0) {
+        autocompleteList.style.display = 'none';
+        return;
+      }
+      matches.forEach(ch => {
+        const item = document.createElement('div');
+        item.textContent = ch.name;
+        item.style.padding = '0.4em 1em';
+        item.style.cursor = 'pointer';
+        item.addEventListener('mousedown', function(e) {
+          window.location.href = ch.file;
+        });
+        autocompleteList.appendChild(item);
+      });
+      autocompleteList.style.display = 'block';
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!autocompleteList.contains(e.target) && e.target !== searchInput) {
+        autocompleteList.style.display = 'none';
+      }
+    });
+
+    document.getElementById('searchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var val = searchInput.value.trim().toLowerCase();
+      if (!val) return;
+      if (val === "kiks" || val === "kiks est chiant") {
+        window.location.href = "bam.html";
+        searchInput.value = '';
+        autocompleteList.style.display = 'none';
+        return;
+      }
+      var found = chapters.find(function(ch) {
+        return ch.name.toLowerCase() === val || ch.file.toLowerCase() === val;
+      });
+      if (!found) {
+        found = chapters.find(function(ch) {
+          return ch.name.toLowerCase().includes(val) || ch.file.toLowerCase().includes(val);
+        });
+      }
+      if (found) {
+        window.location.href = found.file;
+      } else {
+        alert("Aucun chapitre trouvé pour : " + val);
+      }
+    });
+    // Color mode selector
+    const darkModeCss = document.getElementById('darkmode-css');
+    const blueModeCss = document.getElementById('bluemode-css');
+    const greenModeCss = document.getElementById('greenmode-css');
+    const colorModeBtn = document.getElementById('colorModeBtn');
+    const colorModeList = document.getElementById('colorModeList');
+    function setColorMode(mode) {
+      if (mode === 'dark') {
+        darkModeCss && darkModeCss.removeAttribute('disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.add('dark-mode');
+        document.body.classList.remove('bluemode', 'greenmode');
+        localStorage.setItem('wns-colormode', 'dark');
+      } else if (mode === 'blue') {
+        blueModeCss && blueModeCss.removeAttribute('disabled');
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode', 'greenmode');
+        document.body.classList.add('bluemode');
+        localStorage.setItem('wns-colormode', 'blue');
+      } else if (mode === 'green') {
+        greenModeCss && greenModeCss.removeAttribute('disabled');
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode', 'bluemode');
+        document.body.classList.add('greenmode');
+        localStorage.setItem('wns-colormode', 'green');
+      } else if (mode === 'light') {
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode', 'bluemode', 'greenmode');
+        localStorage.setItem('wns-colormode', 'light');
+      } else if (mode === 'auto') {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          setColorMode('dark');
+        } else {
+          setColorMode('light');
+        }
+        localStorage.setItem('wns-colormode', 'auto');
+      }
+    }
+    colorModeBtn.addEventListener('click', function() {
+      colorModeList.style.display = colorModeList.style.display === 'block' ? 'none' : 'block';
+    });
+    document.addEventListener('click', function(e) {
+      if (!colorModeBtn.contains(e.target) && !colorModeList.contains(e.target)) {
+        colorModeList.style.display = 'none';
+      }
+    });
+    colorModeList.querySelectorAll('.color-mode-option').forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        setColorMode(this.getAttribute('data-mode'));
+        colorModeList.style.display = 'none';
+      });
+    });
+    (function() {
+      let mode = localStorage.getItem('wns-colormode');
+      if (!mode || mode === 'auto') {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          setColorMode('dark');
+        } else {
+          setColorMode('light');
+        }
+      } else {
+        setColorMode(mode);
+      }
+    })();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+      if (localStorage.getItem('wns-colormode') === 'auto') {
+        setColorMode('auto');
+      }
+    });
+    // Image modal logic
+    const akuenImg = document.getElementById('akuen-img');
+    const imgModal = document.getElementById('img-modal');
+    if (akuenImg && imgModal) {
+      akuenImg.addEventListener('click', function(e) {
+        imgModal.style.display = 'flex';
+      });
+      imgModal.addEventListener('click', function(e) {
+        if (e.target === imgModal) {
+          imgModal.style.display = 'none';
+        }
+      });
+      // Escape key closes modal
+      document.addEventListener('keydown', function(e) {
+        if (imgModal.style.display === 'flex' && (e.key === 'Escape' || e.key === 'Esc')) {
+          imgModal.style.display = 'none';
+        }
+      });
+    }
+    // Spoiler Statut
+    const spoilerBtn = document.getElementById('spoiler-btn');
+    const spoilerContent = document.getElementById('spoiler-content');
+    let spoilerVisible = false;
+    if (spoilerBtn && spoilerContent) {
+      spoilerBtn.addEventListener('click', function() {
+        spoilerVisible = !spoilerVisible;
+        if (spoilerVisible) {
+          spoilerContent.style.filter = 'none';
+          spoilerContent.style.userSelect = 'auto';
+          spoilerBtn.textContent = 'Masquer';
+        } else {
+          spoilerContent.style.filter = 'blur(0.9em)';
+          spoilerContent.style.userSelect = 'none';
+          spoilerBtn.textContent = 'Spoiler';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

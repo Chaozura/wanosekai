@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Burning Ashes - WaNoSekai</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="darkmode.css" id="darkmode-css" disabled>
+  <link rel="stylesheet" href="bluemode.css" id="bluemode-css" disabled>
+  <link rel="stylesheet" href="elements.css">
+  <style>
+    .ability-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    
+    .ability-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 3px solid #e74c3c;
+      padding-bottom: 1rem;
+    }
+    
+    .ability-icon {
+      font-size: 3.5rem;
+      margin-right: 1.5rem;
+      background: #fff6f0;
+      border: 3px solid #e74c3c;
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .ability-title {
+      color: #e74c3c;
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin: 0;
+    }
+    
+    .ability-subtitle {
+      color: #666;
+      font-size: 1.1rem;
+      margin: 0.5rem 0 0 0;
+    }
+    
+    .section-title {
+      color: #e74c3c;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 2rem 0 1rem;
+    }
+    
+    .ability-description {
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    
+    .ability-info {
+      background: #fff6f0;
+      border: 2px solid #e74c3c;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .ability-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .stat-label {
+      font-weight: bold;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .stat-value {
+      font-size: 1.2rem;
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    
+    .example-list {
+      margin: 1.5rem 0;
+    }
+    
+    .example-item {
+      margin-bottom: 1rem;
+      background: #fff;
+      border-left: 4px solid #e74c3c;
+      padding: 1rem;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.6rem 1.2rem;
+      background: #fff;
+      border: 2px solid #e74c3c;
+      border-radius: 12px;
+      color: #e74c3c;
+      font-weight: bold;
+      text-decoration: none;
+      margin-bottom: 1.5rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    
+    .back-btn:hover {
+      background: #e74c3c;
+      color: #fff;
+    }
+    
+    /* Dark Mode Styles */
+    .dark-mode .ability-icon {
+      background: #232d3b;
+      border-color: #c800a1;
+    }
+    
+    .dark-mode .ability-title,
+    .dark-mode .section-title,
+    .dark-mode .stat-value {
+      color: #c800a1;
+    }
+    
+    .dark-mode .ability-header {
+      border-color: #c800a1;
+    }
+    
+    .dark-mode .ability-info {
+      background: #2c394b;
+      border-color: #c800a1;
+    }
+    
+    .dark-mode .example-item {
+      background: #232d3b;
+      border-left-color: #c800a1;
+    }
+    
+    .dark-mode .back-btn {
+      background: #232d3b;
+      border-color: #c800a1;
+      color: #c800a1;
+    }
+    
+    .dark-mode .back-btn:hover {
+      background: #c800a1;
+      color: #232d3b;
+    }
+    
+    /* Blue Mode Styles */
+    .bluemode .ability-icon {
+      background: #11235a;
+      border-color: #185adb;
+    }
+    
+    .bluemode .ability-title,
+    .bluemode .section-title,
+    .bluemode .stat-value {
+      color: #185adb;
+    }
+    
+    .bluemode .ability-header {
+      border-color: #185adb;
+    }
+    
+    .bluemode .ability-info {
+      background: #1a2c5b;
+      border-color: #185adb;
+    }
+    
+    .bluemode .example-item {
+      background: #11235a;
+      border-left-color: #185adb;
+    }
+    
+    .bluemode .back-btn {
+      background: #11235a;
+      border-color: #185adb;
+      color: #185adb;
+    }
+    
+    .bluemode .back-btn:hover {
+      background: #185adb;
+      color: #11235a;
+    }
+  </style>
+</head>
+<body>
+  <div id="top-bar">
+    <a href="index.html" class="home-btn" title="Accueil" id="homeBtn">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;">
+        <rect x="1" y="1" width="22" height="22" rx="8" fill="#fff6f0" stroke="#e74c3c" stroke-width="2"/>
+        <path d="M7 14V11.5C7 11.2239 7.22386 11 7.5 11H9.5C9.77614 11 10 11.2239 10 11.5V14M14 14V11.5C14 11.2239 14.2239 11 14.5 11H16.5C16.7761 11 17 11.2239 17 11.5V14M5 14L12 8L19 14" stroke="#e74c3c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </a>
+    <div class="color-mode-container">
+      <button id="colorModeBtn" title="Choisir le mode de couleur">
+        🎨 Mode
+      </button>
+      <div id="colorModeList">
+        <div class="color-mode-option" data-mode="light">🌞 Clair</div>
+        <div class="color-mode-option" data-mode="dark">🌙 Sombre</div>
+        <div class="color-mode-option" data-mode="blue">💙 Bleu foncé</div>
+        <div class="color-mode-option" data-mode="auto">🖥️ Auto</div>
+      </div>
+    </div>
+  </div>
+  
+  <main class="ability-container">
+    <a href="feu.html" class="back-btn">
+      ← Retour aux abilités de feu
+    </a>
+    
+    <div class="ability-header">
+      <div class="ability-icon">🔥</div>
+      <div>
+        <h1 class="ability-title">Burning Ashes</h1>
+        <p class="ability-subtitle">Feu</p>
+      </div>
+    </div>
+    
+    <div class="ability-info">
+      <div class="ability-stats">
+        <div class="stat-item">
+          <span class="stat-label">Élément</span>
+          <span class="stat-value"><a href="feu.html" style="color:inherit; text-decoration:none; border-bottom:1px dotted currentColor;">Feu</a></span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Type</span>
+          <span class="stat-value">Magic Stream & Élement</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Portée</span>
+          <span class="stat-value">Moyenne à longue</span>
+        </div>
+      </div>
+    
+    <h2 class="section-title">Description</h2>
+    <div class="ability-description">
+      <p>Burning Ashes est l'abilité d'<a href="akuen.html" style="color:inherit; text-decoration:none; border-bottom:1px dotted currentColor;">Akuen Sinshi</a>. Celle-ci permet de générer des flammes de ses mains , pieds et dos ; ainsi qu'une substance sableuse nommée Cendres , qu'il peut utiliser de diverses façons. Le Magic Stream peut également être utilisé hors du corps pour principalement former des attaques.</p>
+      
+      <p>C'est une abilité versatile rare en elle-même parmi les Pyrokinésistes , cependant, des variantes plus faibles sont plus communes, si bien que le terme "Ciniskinésiste" se réfère à quelqu'un qui possède la maîtrise de Cendres.</p>
+    </div>
+           
+    <h2 class="section-title">Utilisateurs Connus</h2>
+    <div class="ability-description">
+      <p><a href="akuen.html" style="color:inherit; text-decoration:none; border-bottom:1px dotted currentColor;">Akuen Sinshi</a> : Akuen maîtrise principalement ses flammes et n'utilise jamais ses cendres pour une raison inconnue. Il se peut qu'il ne puisse plus dû à son manque d'entraînement ou à cause de quelque chose de précis.</p>
+        
+    </div>
+  </main>
+  
+  <!-- Lecteur de musique (même code que feu.html) -->
+  <div id="musicPlayer" style="position:fixed; bottom:20px; right:20px; background:#fff; border:2px solid #e74c3c; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.15); z-index:1000; display:flex; flex-direction:column; gap:0.8rem; font-size:0.9rem; font-weight:bold; color:#333; min-width:220px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+        <button id="playBtn" style="background:none; border:none; font-size:1.5rem; cursor:pointer; padding:0.2rem;">▶️</button>
+        <span id="trackTitle" style="color:#e74c3c; flex:1; text-align:center;">♪ Sakuya</span>
+        <span id="trackNumber" style="font-size:0.8rem; color:#666;">1/2</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+        <button id="prevBtn" style="background:none; border:none; font-size:1rem; cursor:pointer; color:#e74c3c;">⏮️</button>
+        <input type="range" id="progressBar" min="0" max="100" value="0" style="flex:1; height:4px; border-radius:2px; background:#ddd; outline:none; cursor:pointer;">
+        <button id="nextBtn" style="background:none; border:none; font-size:1rem; cursor:pointer; color:#e74c3c;">⏭️</button>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+        <span id="currentTime" style="font-size:0.75rem; color:#666;">0:00</span>
+        <input type="range" id="volumeBar" min="0" max="100" value="50" style="width:80px; height:4px; border-radius:2px; background:#e74c3c; outline:none; cursor:pointer;">
+        <span id="totalTime" style="font-size:0.75rem; color:#666;">0:00</span>
+    </div>
+  </div>
+  
+  <script>
+    // Event listener pour le bouton home
+    document.addEventListener('DOMContentLoaded', function() {
+        const homeBtn = document.getElementById('homeBtn');
+        if (homeBtn) {
+            homeBtn.addEventListener('click', function(e) {
+                var audio = document.getElementById('clickSound');
+                if (audio) {
+                    audio.currentTime = 0;
+                    audio.play();
+                }
+            });
+        }
+    });
+
+    // --- Barre de recherche de chapitres avec autocomplétion ---
+    const chapters = [
+      { name: "Chapitre 1", file: "chapitre1.html" },
+      { name: "Chapitre 2", file: "chapitre2.html" },
+      { name: "Chapitre 3", file: "chapitre3.html" },
+      { name: "Chapitre 4", file: "chapitre4.html" },
+      { name: "Chapitre 5", file: "chapitre5.html" },
+      { name: "Chapitre 6", file: "chapitre6.html" },
+      { name: "Chapitre 7", file: "chapitre7.html" },
+      { name: "Chapitre 8", file: "chapitre8.html" },
+      { name: "Chapitre 9", file: "chapitre9.html" },
+      { name: "Chapitre 10", file: "chapitre10.html" },
+      { name: "Personnages", file: "personnages.html" },
+      { name: "Akuen Sinshi", file: "akuen.html" },
+      { name: "Kutai Sinshi", file: "kutai.html" },
+      { name: "Ainia Hyoku", file: "ainia.html" },
+    ];
+
+    const searchInput = document.getElementById('searchInput');
+    const autocompleteList = document.getElementById('autocomplete-list');
+
+    searchInput.addEventListener('input', function() {
+      const val = this.value.trim().toLowerCase();
+      autocompleteList.innerHTML = '';
+      if (!val) {
+        autocompleteList.style.display = 'none';
+        return;
+      }
+      const matches = chapters.filter(ch =>
+        ch.name.toLowerCase().indexOf(val) === 0 || ch.file.toLowerCase().indexOf(val) === 0
+      );
+      if (matches.length === 0) {
+        autocompleteList.style.display = 'none';
+        return;
+      }
+      matches.forEach(ch => {
+        const item = document.createElement('div');
+        item.textContent = ch.name;
+        item.style.padding = '0.4em 1em';
+        item.style.cursor = 'pointer';
+        item.addEventListener('mousedown', function(e) {
+          window.location.href = ch.file;
+        });
+        autocompleteList.appendChild(item);
+      });
+      autocompleteList.style.display = 'block';
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!autocompleteList.contains(e.target) && e.target !== searchInput) {
+        autocompleteList.style.display = 'none';
+      }
+    });
+
+    document.getElementById('searchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var val = searchInput.value.trim().toLowerCase();
+      if (!val) return;
+      if (val === "kiks" || val === "kiks est chiant") {
+        window.location.href = "bam.html";
+        searchInput.value = '';
+        autocompleteList.style.display = 'none';
+        return;
+      }
+      var found = chapters.find(function(ch) {
+        return ch.name.toLowerCase() === val || ch.file.toLowerCase() === val;
+      });
+      if (!found) {
+        found = chapters.find(function(ch) {
+          return ch.name.toLowerCase().includes(val) || ch.file.toLowerCase().includes(val);
+        });
+      }
+      if (found) {
+        window.location.href = found.file;
+      } else {
+        alert("Aucun chapitre trouvé pour : " + val);
+      }
+    });
+
+    // ========== SYSTÈME AUDIO SIMPLE ==========
+    const MusicPlayer = {
+        tracks: [
+            { title: '♪ Sakuya', file: 'sakuya.mp3' },
+            { title: '♪ Rainy Day', file: 'rainy.mp3' }
+        ],
+        currentIndex: 0,
+        audio: null,
+        isPlaying: false,
+        
+        init() {
+            console.log('🎵 Initialisation du lecteur musical');
+            
+            // Créer l'élément audio
+            this.audio = new Audio();
+            this.audio.volume = 0.5;
+            this.audio.preload = 'auto';
+            
+            // Récupérer les éléments DOM
+            this.playBtn = document.getElementById('playBtn');
+            this.prevBtn = document.getElementById('prevBtn');
+            this.nextBtn = document.getElementById('nextBtn');
+            this.trackTitle = document.getElementById('trackTitle');
+            this.trackNumber = document.getElementById('trackNumber');
+            this.progressBar = document.getElementById('progressBar');
+            this.volumeBar = document.getElementById('volumeBar');
+            this.currentTime = document.getElementById('currentTime');
+            this.totalTime = document.getElementById('totalTime');
+            this.player = document.getElementById('musicPlayer');
+            
+            // Vérifier que tous les éléments existent
+            if (!this.playBtn || !this.audio) {
+                console.error('❌ Éléments du lecteur manquants');
+                return;
+            }
+            
+            // Configurer les événements
+            this.setupEvents();
+            
+            // Charger la première piste
+            this.loadTrack();
+            
+            // Charger l'état précédent si disponible
+            this.loadMusicState();
+            
+            console.log('✅ Lecteur musical initialisé');
+        },
+        
+        setupEvents() {
+            // Boutons de contrôle
+            this.playBtn.addEventListener('click', () => this.togglePlay());
+            this.prevBtn.addEventListener('click', () => this.previousTrack());
+            this.nextBtn.addEventListener('click', () => this.nextTrack());
+            
+            // Barres de progression et volume
+            this.progressBar.addEventListener('input', (e) => this.seek(e.target.value));
+            this.volumeBar.addEventListener('input', (e) => this.setVolume(e.target.value));
+            
+            // Événements audio
+            this.audio.addEventListener('loadedmetadata', () => {
+                this.totalTime.textContent = this.formatTime(this.audio.duration);
+                console.log(`📊 Piste chargée: ${this.audio.duration}s`);
+            });
+            
+            this.audio.addEventListener('timeupdate', () => {
+                if (this.audio.duration) {
+                    const progress = (this.audio.currentTime / this.audio.duration) * 100;
+                    this.progressBar.value = progress;
+                    this.currentTime.textContent = this.formatTime(this.audio.currentTime);
+                }
+            });
+            
+            this.audio.addEventListener('ended', () => {
+                console.log('🔚 Fin de piste');
+                this.nextTrack();
+            });
+            
+            this.audio.addEventListener('error', (e) => {
+                console.error('❌ Erreur audio:', e);
+                this.playBtn.textContent = '❌';
+            });
+            
+            this.audio.addEventListener('canplay', () => {
+                console.log('✅ Piste prête à jouer');
+            });
+        },
+        
+        loadTrack() {
+            const track = this.tracks[this.currentIndex];
+            console.log(`🔄 Chargement: ${track.title}`);
+            
+            this.audio.src = track.file;
+            this.trackTitle.textContent = track.title;
+            this.trackNumber.textContent = `${this.currentIndex + 1}/${this.tracks.length}`;
+            this.currentTime.textContent = '0:00';
+            this.totalTime.textContent = '0:00';
+            this.progressBar.value = 0;
+            
+            // Réinitialiser le bouton play
+            this.playBtn.textContent = '▶️';
+            this.isPlaying = false;
+        },
+        
+        async togglePlay() {
+            try {
+                if (this.isPlaying) {
+                    // Pause
+                    this.audio.pause();
+                    this.playBtn.textContent = '▶️';
+                    this.isPlaying = false;
+                    console.log('⏸️ Pause');
+                } else {
+                    // Play
+                    await this.audio.play();
+                    this.playBtn.textContent = '⏸️';
+                    this.isPlaying = true;
+                    console.log('▶️ Lecture');
+                }
+            } catch (error) {
+                console.error('❌ Erreur de lecture:', error);
+                this.playBtn.textContent = '❌';
+                alert('Impossible de lire le fichier audio. Vérifiez que le fichier existe.');
+            }
+            this.saveMusicState();
+        },
+        
+        nextTrack() {
+            this.currentIndex = (this.currentIndex + 1) % this.tracks.length;
+            const wasPlaying = this.isPlaying;
+            this.isPlaying = false;
+            this.loadTrack();
+            
+            if (wasPlaying) {
+                setTimeout(() => this.togglePlay(), 300);
+            }
+            this.saveMusicState();
+        },
+        
+        previousTrack() {
+            this.currentIndex = this.currentIndex > 0 ? this.currentIndex - 1 : this.tracks.length - 1;
+            const wasPlaying = this.isPlaying;
+            this.isPlaying = false;
+            this.loadTrack();
+            
+            if (wasPlaying) {
+                setTimeout(() => this.togglePlay(), 300);
+            }
+            this.saveMusicState();
+        },
+        
+        seek(value) {
+            if (this.audio.duration) {
+                this.audio.currentTime = (value / 100) * this.audio.duration;
+            }
+            this.saveMusicState();
+        },
+        
+        setVolume(value) {
+            this.audio.volume = value / 100;
+            this.saveMusicState();
+        },
+        
+        formatTime(seconds) {
+            if (!seconds || isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        },
+        
+        updateTheme(mode) {
+            if (!this.player) return;
+            
+            if (mode === 'dark') {
+                this.player.style.background = '#232d3b';
+                this.player.style.borderColor = '#c800a1';
+                this.player.style.color = '#e0d8f6';
+                this.trackTitle.style.color = '#c800a1';
+                this.volumeBar.style.accentColor = '#c800a1';
+                this.progressBar.style.accentColor = '#c800a1';
+                this.prevBtn.style.color = '#c800a1';
+                this.nextBtn.style.color = '#c800a1';
+            } else if (mode === 'blue') {
+                this.player.style.background = '#11235a';
+                this.player.style.borderColor = '#185adb';
+                this.player.style.color = '#eaf6fb';
+                this.trackTitle.style.color = '#185adb';
+                this.volumeBar.style.accentColor = '#185adb';
+                this.progressBar.style.accentColor = '#185adb';
+                this.prevBtn.style.color = '#185adb';
+                this.nextBtn.style.color = '#185adb';
+            } else {
+                this.player.style.background = '#fff';
+                this.player.style.borderColor = '#e74c3c';
+                this.player.style.color = '#333';
+                this.trackTitle.style.color = '#e74c3c';
+                this.volumeBar.style.accentColor = '#e74c3c';
+                this.progressBar.style.accentColor = '#e74c3c';
+                this.prevBtn.style.color = '#e74c3c';
+                this.nextBtn.style.color = '#e74c3c';
+            }
+        }
+    };
+
+    // Color mode selector
+    const darkModeCss = document.getElementById('darkmode-css');
+    const blueModeCss = document.getElementById('bluemode-css');
+    const colorModeBtn = document.getElementById('colorModeBtn');
+    const colorModeList = document.getElementById('colorModeList');
+    
+    function setColorMode(mode) {
+      if (mode === 'dark') {
+        darkModeCss && darkModeCss.removeAttribute('disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.add('dark-mode');
+        document.body.classList.remove('bluemode');
+        localStorage.setItem('wns-colormode', 'dark');
+        const subtitleSpan = document.getElementById('subtitle-span');
+        const subtitleAuthor = document.getElementById('subtitle-author');
+        if (subtitleSpan) {
+          subtitleSpan.style.color = "#e0d8f6";
+          subtitleSpan.style.textShadow = "0 1px 8px #232d3b";
+        }
+        if (subtitleAuthor) {
+          subtitleAuthor.style.color = "#c800a1";
+        }
+        let homeBtnSvg = document.querySelector('#homeBtn svg');
+        if (homeBtnSvg) {
+          const rect = homeBtnSvg.querySelector('rect');
+          const path = homeBtnSvg.querySelector('path');
+          if (rect) {
+            rect.setAttribute('fill', '#232d3b');
+            rect.setAttribute('stroke', '#fff');
+          }
+          if (path) {
+            path.setAttribute('stroke', '#fff');
+          }
+        }
+        if (MusicPlayer && MusicPlayer.player) {
+          MusicPlayer.updateTheme('dark');
+        }
+      } else if (mode === 'blue') {
+        blueModeCss && blueModeCss.removeAttribute('disabled');
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode');
+        document.body.classList.add('bluemode');
+        localStorage.setItem('wns-colormode', 'blue');
+        const subtitleSpan = document.getElementById('subtitle-span');
+        const subtitleAuthor = document.getElementById('subtitle-author');
+        if (subtitleSpan) {
+          subtitleSpan.style.color = "#eaf6fb";
+          subtitleSpan.style.textShadow = "0 1px 8px #11235a";
+        }
+        if (subtitleAuthor) {
+          subtitleAuthor.style.color = "#185adb";
+        }
+        let homeBtnSvg = document.querySelector('#homeBtn svg');
+        if (homeBtnSvg) {
+          const rect = homeBtnSvg.querySelector('rect');
+          const path = homeBtnSvg.querySelector('path');
+          if (rect) {
+            rect.setAttribute('fill', '#11235a');
+            rect.setAttribute('stroke', '#fff');
+          }
+          if (path) {
+            path.setAttribute('stroke', '#fff');
+          }
+        }
+        if (MusicPlayer && MusicPlayer.player) {
+          MusicPlayer.updateTheme('blue');
+        }
+      } else if (mode === 'light') {
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode');
+        document.body.classList.remove('bluemode');
+        localStorage.setItem('wns-colormode', 'light');
+        const subtitleSpan = document.getElementById('subtitle-span');
+        const subtitleAuthor = document.getElementById('subtitle-author');
+        if (subtitleSpan) {
+          subtitleSpan.style.color = "#b23a48";
+          subtitleSpan.style.textShadow = "0 1px 8px #fff6f0";
+        }
+        if (subtitleAuthor) {
+          subtitleAuthor.style.color = "#e74c3c";
+        }
+        let homeBtnSvg = document.querySelector('#homeBtn svg');
+        if (homeBtnSvg) {
+          const rect = homeBtnSvg.querySelector('rect');
+          const path = homeBtnSvg.querySelector('path');
+          if (rect) {
+            rect.setAttribute('fill', '#fff6f0');
+            rect.setAttribute('stroke', '#e74c3c');
+          }
+          if (path) {
+            path.setAttribute('stroke', '#e74c3c');
+          }
+        }
+        if (MusicPlayer && MusicPlayer.player) {
+          MusicPlayer.updateTheme('light');
+        }
+      } else if (mode === 'auto') {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          setColorMode('dark');
+        } else {
+          setColorMode('light');
+        }
+        localStorage.setItem('wns-colormode', 'auto');
+        return;
+      }
+    }
+
+    if (colorModeBtn) {
+      colorModeBtn.addEventListener('click', function() {
+        if (colorModeList) {
+          colorModeList.style.display = colorModeList.style.display === 'block' ? 'none' : 'block';
+        }
+      });
+    }
+
+    document.addEventListener('click', function(e) {
+      if (colorModeBtn && colorModeList && !colorModeBtn.contains(e.target) && !colorModeList.contains(e.target)) {
+        colorModeList.style.display = 'none';
+      }
+    });
+
+    if (colorModeList) {
+      colorModeList.querySelectorAll('.color-mode-option').forEach(function(opt) {
+        opt.addEventListener('click', function() {
+          setColorMode(this.getAttribute('data-mode'));
+          colorModeList.style.display = 'none';
+        });
+      });
+    }
+
+    (function() {
+      let mode = localStorage.getItem('wns-colormode');
+      if (!mode || mode === 'auto') {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          setColorMode('dark');
+        } else {
+          setColorMode('light');
+        }
+      } else {
+        setColorMode(mode);
+      }
+    })();
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+      if (localStorage.getItem('wns-colormode') === 'auto') {
+        setColorMode('auto');
+      }
+    });
+
+    // Initialiser le lecteur musical
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            MusicPlayer.init();
+            
+            // Appliquer le thème actuel au lecteur
+            const mode = localStorage.getItem('wns-colormode');
+            if (mode === 'dark') {
+                MusicPlayer.updateTheme('dark');
+            } else if (mode === 'blue') {
+                MusicPlayer.updateTheme('blue');
+            } else {
+                MusicPlayer.updateTheme('light');
+            }
+        }, 500);
+    });
+    
+    // Ajouter sauvegarde avant de quitter la page
+    window.addEventListener('beforeunload', () => {
+        if (MusicPlayer && MusicPlayer.audio) {
+            MusicPlayer.saveMusicState();
+        }
+    });
+  </script>
+</body>
+</html>

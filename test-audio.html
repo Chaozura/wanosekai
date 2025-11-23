@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Audio - WNS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #c0392b;
+        }
+        .log {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 14px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success { background: #d5f7d5; color: #2d7d2d; }
+        .error { background: #fdd; color: #d00; }
+        .warning { background: #fff3cd; color: #856404; }
+        input[type="file"] {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎵 Test Audio - WaNosekai</h1>
+    
+    <div class="test-section">
+        <h2>1. Test de support des formats</h2>
+        <div id="formatSupport"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Test des fichiers existants</h2>
+        <button onclick="testFileExists('Sakuya.mp3')">Test Sakuya.mp3</button>
+        <button onclick="testFileExists('Rainy Day.mp3')">Test Rainy Day.mp3</button>
+        <div id="fileTests"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Test avec fichier local</h2>
+        <input type="file" id="localFile" accept="audio/*">
+        <button onclick="testLocalFile()">Tester fichier sélectionné</button>
+        <div id="localTest"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. Test avec URL de test</h2>
+        <button onclick="testRemoteFile()">Tester fichier de test en ligne</button>
+        <div id="remoteTest"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>5. Lecteur de test simple</h2>
+        <audio id="testAudio" controls style="width: 100%; margin: 10px 0;"></audio>
+        <button onclick="setTestAudio('Sakuya.mp3')">Charger Sakuya.mp3</button>
+        <button onclick="setTestAudio('Rainy Day.mp3')">Charger Rainy Day.mp3</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>6. Journal des événements</h2>
+        <button onclick="clearLog()">Effacer le journal</button>
+        <div id="eventLog" class="log"></div>
+    </div>
+
+    <script>
+        let logElement = document.getElementById('eventLog');
+        
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            logElement.textContent += `[${timestamp}] ${message}\n`;
+            logElement.scrollTop = logElement.scrollHeight;
+            console.log(message);
+        }
+        
+        function clearLog() {
+            logElement.textContent = '';
+        }
+        
+        function showStatus(elementId, message, type = 'success') {
+            const element = document.getElementById(elementId);
+            element.innerHTML += `<div class="status ${type}">${message}</div>`;
+        }
+        
+        // Test 1: Support des formats
+        function testFormatSupport() {
+            const audio = new Audio();
+            const formats = [
+                { name: 'MP3', type: 'audio/mpeg' },
+                { name: 'OGG', type: 'audio/ogg' },
+                { name: 'WAV', type: 'audio/wav' },
+                { name: 'M4A', type: 'audio/mp4' }
+            ];
+            
+            let html = '<h3>Support des formats audio :</h3>';
+            formats.forEach(format => {
+                const support = audio.canPlayType(format.type);
+                const status = support === 'probably' ? 'success' : 
+                              support === 'maybe' ? 'warning' : 'error';
+                const text = support || 'Non supporté';
+                html += `<div class="status ${status}">${format.name}: ${text}</div>`;
+                log(`Format ${format.name}: ${text}`);
+            });
+            
+            document.getElementById('formatSupport').innerHTML = html;
+        }
+        
+        // Test 2: Existence des fichiers
+        async function testFileExists(filename) {
+            try {
+                log(`Test d'existence: ${filename}`);
+                const response = await fetch(filename, { method: 'HEAD' });
+                
+                if (response.ok) {
+                    showStatus('fileTests', `✅ ${filename} trouvé (${response.status})`, 'success');
+                    log(`✅ ${filename} existe`);
+                } else {
+                    showStatus('fileTests', `❌ ${filename} non trouvé (${response.status})`, 'error');
+                    log(`❌ ${filename} non trouvé: ${response.status}`);
+                }
+            } catch (error) {
+                showStatus('fileTests', `❌ Erreur pour ${filename}: ${error.message}`, 'error');
+                log(`❌ Erreur ${filename}: ${error.message}`);
+            }
+        }
+        
+        // Test 3: Fichier local
+        function testLocalFile() {
+            const fileInput = document.getElementById('localFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showStatus('localTest', '⚠️ Aucun fichier sélectionné', 'warning');
+                return;
+            }
+            
+            log(`Test fichier local: ${file.name}`);
+            const audio = new Audio();
+            const url = URL.createObjectURL(file);
+            
+            audio.addEventListener('loadedmetadata', () => {
+                showStatus('localTest', `✅ ${file.name} - Durée: ${audio.duration.toFixed(2)}s`, 'success');
+                log(`✅ Fichier local chargé: ${file.name}`);
+            });
+            
+            audio.addEventListener('error', (e) => {
+                showStatus('localTest', `❌ Erreur avec ${file.name}`, 'error');
+                log(`❌ Erreur fichier local: ${e.message}`);
+            });
+            
+            audio.src = url;
+        }
+        
+        // Test 4: Fichier de test en ligne
+        function testRemoteFile() {
+            const testUrl = 'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav';
+            log(`Test fichier distant: ${testUrl}`);
+            
+            const audio = new Audio();
+            
+            audio.addEventListener('loadedmetadata', () => {
+                showStatus('remoteTest', `✅ Fichier de test en ligne fonctionne`, 'success');
+                log(`✅ Fichier distant chargé`);
+            });
+            
+            audio.addEventListener('error', (e) => {
+                showStatus('remoteTest', `❌ Erreur fichier de test`, 'error');
+                log(`❌ Erreur fichier distant: ${e.message}`);
+            });
+            
+            audio.src = testUrl;
+        }
+        
+        // Test 5: Lecteur simple
+        function setTestAudio(filename) {
+            const audio = document.getElementById('testAudio');
+            log(`Chargement dans lecteur: ${filename}`);
+            
+            audio.addEventListener('loadedmetadata', () => {
+                log(`✅ ${filename} chargé dans le lecteur`);
+            });
+            
+            audio.addEventListener('error', (e) => {
+                log(`❌ Erreur lecteur avec ${filename}`);
+            });
+            
+            audio.src = filename;
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            log('🎵 Test Audio WNS - Initialisation');
+            testFormatSupport();
+        });
+    </script>
+</body>
+</html>

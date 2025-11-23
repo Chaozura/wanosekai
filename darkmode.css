@@ -1,0 +1,757 @@
+/* Mode sombre séparé pour WaNoSekai */
+
+/* Force le fond sombre pour toutes les pages de chapitres */
+body.chapter-body,
+.dark-mode body.chapter-body,
+body.chapter-body.dark-mode {
+    background: linear-gradient(135deg, #232d3b 0%, #3a235a 100%) fixed !important;
+    color: #e0d8f6 !important;
+    min-height: 100vh !important;
+}
+
+body {
+    background: linear-gradient(135deg, #232d3b 0%, #3a235a 100%) !important;
+    color: #e0d8f6 !important;
+}
+.novel-container {
+    background: linear-gradient(135deg, #232d3b 0%, #3a235a 100%) !important;
+    box-shadow: 0 2px 8px rgba(200,0,161,0.10) !important;
+}
+.scene {
+    background: #7d1e6a !important; /* rose foncé solid */
+    box-shadow: 0 2px 4px rgba(200,0,161,0.07) !important;
+    /* Optionally, add a subtle border for contrast */
+    border: 1.5px solid rgba(200,0,161,0.13) !important;
+}
+.novel-title,
+.dark-novel-title {
+    color: #e0d8f6 !important;
+    background: linear-gradient(90deg, #232d3b 0%, #3a235a 60%, #c800a1 100%) !important;
+    border: 2.5px solid #c800a1 !important;
+    box-shadow: 0 4px 18px 0 rgba(200,0,161,0.10), 0 1.5px 0 #ff6ec7 inset !important; /* rose */
+}
+.chapter-title {
+    color: #c800a1 !important;
+}
+.scene-header {
+    color: #e0d8f6 !important;
+    border-bottom: 2px solid #ff6ec7 !important; /* rose */
+}
+.dialogue,
+.narration {
+    color: #e0d8f6 !important;
+}
+.asterisk {
+    color: #7d7e8a !important;
+}
+.back-index-btn,
+.home-btn {
+    background: linear-gradient(90deg, #c800a1 60%, #7d1e6a 100%) !important;
+    color: #fff !important;
+    border: 2px solid #ff6ec7 !important; /* rose */
+    box-shadow: 0 2px 8px rgba(200,0,161,0.08) !important;
+}
+.back-index-btn:hover,
+.home-btn:hover {
+    background: linear-gradient(90deg, #7d1e6a 60%, #c800a1 100%) !important;
+}
+.discord-btn {
+    background: linear-gradient(90deg,#116cb5 0%,#4dafff 100%) !important;
+    border: 2.5px solid #ff6ec7 !important; /* rose */
+    color: #fff !important;
+}
+#searchInput,
+#autocomplete-list {
+    background: #232d3b !important;
+    color: #e0d8f6 !important;
+    border-color: #c800a1 !important;
+}
+#autocomplete-list div {
+    background: #232d3b !important;
+    color: #e0d8f6 !important;
+}
+#autocomplete-list div:hover {
+    background: #3a235a !important;
+}
+body::before,
+body::after {
+    background: linear-gradient(to bottom, #c800a1 0%, #ff6ec7 100%) !important;
+}
+
+/* Top bar et navigation en mode sombre */
+.dark-mode #colorModeBtn {
+    background: #3a235a !important;
+    border-color: #c800a1 !important;
+    color: #e0d8f6 !important;
+}
+
+.dark-mode #colorModeList {
+    background: #232d3b !important;
+    border-color: #c800a1 !important;
+}
+
+.dark-mode .home-btn svg rect {
+    fill: #232d3b !important;
+    stroke: #fff !important;
+}
+
+.dark-mode .home-btn svg path {
+    stroke: #fff !important;
+}
+
+/* Personnages container en mode sombre */
+.dark-mode .perso-list-container {
+    background: linear-gradient(135deg, #232d3b 0%, #3a235a 100%) !important;
+}
+
+/* Styles spécifiques aux chapitres en mode sombre */
+.dark-mode .chapter-body {
+    background: linear-gradient(135deg, #232d3b 0%, #3a235a 100%) !important;
+    color: #e0d8f6 !important;
+}
+
+.dark-mode .chapter-nav-btn #ch2-link {
+    color: #fff !important;
+}
+
+.dark-mode .chapter-nav-btn #ch1-link {
+    color: #fff !important;
+}
+
+/* Mode sombre pour l'index */
+.dark-mode.index-body {
+    background: linear-gradient(135deg, #232d3b 0%, #3a235a 100%) fixed !important;
+}
+
+.dark-mode .index-search-input,
+.dark-mode .index-autocomplete-list {
+    background: #232d3b !important;
+    color: #e0d8f6 !important;
+    border-color: #c800a1 !important;
+}
+
+.dark-mode .index-autocomplete-list div {
+    background: #232d3b !important;
+    color: #e0d8f6 !important;
+}
+
+.dark-mode .index-autocomplete-list div:hover {
+    background: #3a235a !important;
+}
+
+.dark-mode .index-raime-container {
+    background: #232d3b !important;
+    border-color: #c800a1 !important;
+}
+
+.dark-mode .index-main-scene > div,
+.dark-mode .index-main-scene > nav,
+.dark-mode .index-raime-container {
+    background: #232d3b !important;
+    border-color: #c800a1 !important;
+    box-shadow: 0 2px 12px 0 rgba(200,0,161,0.08) !important;
+}
+
+/* Styles spécifiques pour les pages de chapitres */
+/* Gradient par défaut pour mode clair */
+body.chapter-body {
+    background: linear-gradient(135deg, #ffb5b5 0%, #ffffff 50%, #f0ff9d 100%) fixed !important;
+    color: #333 !important;
+}
+
+/* Mode sombre override le gradient par défaut */
+.dark-mode body.chapter-body,
+body.chapter-body.dark-mode {
+    background: linear-gradient(135deg, #232d3b 0%, #3a235a 100%) fixed !important;
+    color: #e0d8f6 !important;
+}
+
+body.chapter-body .chapter-top-bar {
+    background: transparent !important;
+    border-bottom: none !important;
+}
+
+/* Assurer que le novel-container hérite du bon fond */
+body.chapter-body .novel-container {
+    background: transparent !important;
+}
+
+/* Assurer que les scènes ont le bon fond semi-transparent */
+body.chapter-body .scene {
+    background: #1c001cb3 !important; /* rose foncé solid */
+    box-shadow: 0 2px 4px rgba(200,0,161,0.07) !important;
+    border: 1.5px solid rgba(200,0,161,0.13) !important;
+}
+
+/* Contour de raime.png en mode sombre */
+.dark-mode #raime-img-container {
+    border-color: #c800a1 !important;
+}
+
+/* Styles pour la page liste des chapitres en mode sombre */
+.dark-mode body {
+    background: linear-gradient(135deg, #232d3b 0%, #3a235a 100%) fixed !important;
+}
+
+.dark-mode .chapter-list-container {
+    background: transparent !important;
+    border-color: #c800a1 !important;
+}
+
+.dark-mode .chapter-list-title {
+    color: #e0d8f6 !important;
+    background: linear-gradient(90deg, #232d3b 0%, #3a235a 60%, #c800a1 100%) !important;
+    border-color: #c800a1 !important;
+}
+
+.dark-mode .chapter-btn {
+    background: linear-gradient(90deg, #c800a1 60%, #7d1e6a 100%) !important;
+    color: #fff !important;
+    border: 2px solid #ff6ec7 !important;
+}
+
+.dark-mode .chapter-btn:hover {
+    background: linear-gradient(90deg, #7d1e6a 60%, #c800a1 100%) !important;
+    color: #fff !important;
+}
+
+.dark-mode .back-index-btn {
+    background: linear-gradient(90deg, #c800a1 60%, #7d1e6a 100%) !important;
+    color: #fff !important;
+    border-color: #ff6ec7 !important;
+}
+
+.dark-mode .back-index-btn:hover {
+    background: linear-gradient(90deg, #7d1e6a 60%, #c800a1 100%) !important;
+}
+
+.dark-mode .chapter-list-btn {
+    background: linear-gradient(90deg, #c800a1 60%, #7d1e6a 100%) !important;
+    color: #fff !important;
+    border: 2px solid #ff6ec7 !important;
+    box-shadow: 0 2px 8px rgba(200,0,161,0.08) !important;
+}
+
+.dark-mode .chapter-list-btn:hover {
+    background: linear-gradient(90deg, #7d1e6a 60%, #c800a1 100%) !important;
+    box-shadow: 0 4px 12px rgba(200,0,161,0.18) !important;
+}
+
+/* Styles pour la page personnage */
+body.dark-mode .perso-wiki-container {
+  background: rgba(35,45,59,0.97) !important;
+  border-left: 6px solid #ff6ec7 !important; /* rose */
+  border-right: 1.5px solid #7d1e6a !important;
+  box-shadow: 0 4px 24px 0 rgba(200,0,161,0.10) !important;
+}
+
+body.dark-mode .perso-wiki-title {
+  background: linear-gradient(90deg, #232d3b 0%, #3a235a 60%, #c800a1 100%) !important;
+  color: #e0d8f6 !important;
+  border-color: #ff6ec7 !important; /* rose */
+  box-shadow: 0 2px 8px 0 rgba(200,0,161,0.08) !important;
+}
+
+body.dark-mode .perso-wiki-imgbox {
+  background: #232d3b !important;
+  border-color: #ff6ec7 !important; /* rose */
+}
+
+body.dark-mode .perso-wiki-infobox {
+  background: #232d3b !important;
+  border-color: #7d1e6a !important;
+  color: #e0d8f6 !important;
+}
+
+body.dark-mode .perso-wiki-infobox th {
+  color: #ff6ec7 !important; /* rose */
+}
+
+body.dark-mode .perso-link {
+  color: #ff6ec7 !important; /* rose */
+  background: none !important;
+  text-decoration-color: #ff6ec7 !important;
+}
+
+body.dark-mode .perso-link:hover {
+  color: #fff !important;
+  background: #ff6ec7 !important;
+  text-decoration-color: #fff !important;
+}
+
+body.dark-mode .perso-wiki-section {
+  border-left: 5px solid #ff6ec7 !important; /* rose */
+  background: none !important;
+}
+
+body.dark-mode .perso-wiki-section-title {
+  color: #ff6ec7 !important; /* rose */
+}
+
+body.dark-mode .perso-wiki-section-content {
+  color: #e0d8f6 !important;
+}
+
+body.dark-mode .perso-wiki-stats {
+  background: #232d3b !important;
+  border-color: #ff6ec7 !important; /* rose */
+}
+
+body.dark-mode .perso-wiki-bar-bg {
+  background: #3a235a !important;
+}
+
+body.dark-mode .perso-wiki-bar-fill {
+  background: linear-gradient(90deg, #c800a1 60%, #7d1e6a 100%) !important;
+}
+
+/* Styles pour le mode sombre */
+body.dark-mode {
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+}
+
+body.dark-mode .abilities-container {
+  background: #222639;
+  border-left-color: #e74c3c;
+  border-right-color: #444;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.25);
+}
+
+body.dark-mode .abilities-title {
+  background: linear-gradient(90deg, #301f25 0%, #452026 60%, #301f25 100%);
+  color: #ff8a80;
+  border-color: #e74c3c;
+}
+
+body.dark-mode .music-player {
+  background: #282c3d;
+  border-color: #e74c3c;
+}
+
+body.dark-mode .music-player h3 {
+  color: #ff8a80;
+}
+
+body.dark-mode .music-btn {
+  background: #222639;
+  border-color: #e74c3c;
+}
+
+body.dark-mode .music-btn:hover {
+  background: #3a3e52;
+}
+
+body.dark-mode .music-progress {
+  background: #444;
+}
+
+body.dark-mode .music-info {
+  color: #ff8a80;
+}
+
+body.dark-mode #colorModeBtn {
+  background: #2c3144;
+  border-color: #555;
+  color: #e0e0e0;
+}
+
+body.dark-mode #colorModeList {
+  background: #222639;
+  border-color: #444;
+}
+
+body.dark-mode .color-mode-option {
+  color: #e0e0e0;
+}
+
+body.dark-mode .color-mode-option:hover {
+  background: #3a3e52;
+}
+
+body.dark-mode .home-btn {
+  background: #222639;
+  border-color: #e74c3c;
+}
+
+/* Les boutons d'éléments en mode sombre - conserve les couleurs d'icônes */
+body.dark-mode .element-btn {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .element-feu {
+  background: #2a1a1a;
+}
+body.dark-mode .element-feu:hover {
+  background: #3d2020;
+}
+
+body.dark-mode .element-eau {
+  background: #1a202a;
+}
+body.dark-mode .element-eau:hover {
+  background: #20283d;
+}
+
+body.dark-mode .element-nature {
+  background: #1a2a1a;
+}
+body.dark-mode .element-nature:hover {
+  background: #203d20;
+}
+
+body.dark-mode .element-electricite {
+  background: #2a261a;
+}
+body.dark-mode .element-electricite:hover {
+  background: #3d3620;
+}
+
+body.dark-mode .element-glace {
+  background: #261a2a;
+}
+body.dark-mode .element-glace:hover {
+  background: #36203d;
+}
+
+body.dark-mode .element-terre {
+  background: #2a1f1a;
+}
+body.dark-mode .element-terre:hover {
+  background: #3d2c20;
+}
+
+body.dark-mode .element-air {
+  background: #22252a;
+}
+body.dark-mode .element-air:hover {
+  background: #30353d;
+}
+
+body.dark-mode .element-tenebres {
+  background: #1a1a22;
+}
+body.dark-mode .element-tenebres:hover {
+  background: #252530;
+}
+
+/* Styles pour la barre de recherche - Mode Sombre */
+.dark-mode #searchInput {
+    background: var(--search-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-main) !important;
+}
+
+.dark-mode #autocomplete-list {
+    background: var(--autocomplete-bg) !important;
+    border-color: var(--border-main) !important;
+    color: var(--text-color) !important;
+}
+
+.dark-mode #autocomplete-list div:hover {
+    background: var(--autocomplete-bg-hover) !important;
+}
+
+@media (max-width: 768px) {
+    #searchInput {
+        width: 150px;
+    }
+}
+#searchInput::placeholder {
+    color: #888;
+}
+
+#autocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #232d3b;
+    border: 2px solid #c800a1;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    color: #e0d8f6;
+}
+
+#autocomplete-list div:hover {
+    background: #2a3441;
+}
+
+@media (max-width: 768px) {
+    #searchInput {
+        width: 150px;
+    }
+}
+
+/* Variables pour l'éditeur - Mode Sombre */
+.dark-mode {
+    /* Variables spécifiques à l'éditeur */
+    --editor-bg: #232d3b;
+    --editor-text: #e0d8f6;
+    --editor-accent: #c800a1;
+    --editor-border: #c800a1;
+    --editor-panel-bg: #232d3b;
+    --editor-header-bg: #232d3b;
+    --editor-modal-bg: #232d3b;
+    --editor-input-bg: #232d3b;
+    --editor-preview-bg: #232d3b;
+    --editor-status-bg: #232d3b;
+    --editor-btn-bg: #c800a1;
+    --editor-btn-text: #fff;
+    --editor-select-bg: #232d3b;
+    --editor-select-text: #e0d8f6;
+    --editor-placeholder: #888;
+}
+
+/* Styles pour les pages d'éléments en mode sombre */
+.dark-mode .perso-list-container {
+  border-color: #c800a1 !important;
+  background-color: #232d3b !important;
+}
+
+.dark-mode .perso-list-title {
+  color: #c800a1 !important;
+  border-bottom-color: #c800a1 !important;
+}
+
+.dark-mode .perso-link {
+  color: #c800a1 !important;
+  background-color: rgba(35, 45, 59, 0.7) !important;
+  border-color: rgba(200, 0, 161, 0.3) !important;
+}
+
+.dark-mode .perso-link:hover {
+  background-color: #c800a1 !important;
+  color: white !important;
+}
+
+.dark-mode .back-btn {
+  background: #232d3b !important;
+  border-color: #c800a1 !important;
+  color: #c800a1 !important;
+}
+
+.dark-mode .back-btn:hover {
+  background: #c800a1 !important;
+  color: #232d3b !important;
+}
+
+/* Couleurs des personnages en mode sombre */
+.dark-mode .akuen { color: #5470ff; font-weight: 600; }
+.dark-mode .ainia { color: #ff6ec7; font-weight: 600; }
+.dark-mode .chyuuji { color: #2ecc71; font-weight: 600; }
+.dark-mode .directeur { color: #f39c12; font-weight: 600; }
+.dark-mode .imperatrice { color: #a094e6; font-weight: 600; }
+.dark-mode .professeure { color: #d2691e; font-weight: 600; }
+.dark-mode .infirmiere { color: #e91e63; font-weight: 600; }
+.dark-mode .sbire { color: #64b5f6; font-weight: 600; }
+.dark-mode .monstre { color: #9c27b0; font-weight: 700; }
+.dark-mode .kutai { color: #9c27b0; font-weight: 600; }
+.dark-mode .ataki { color: #81c784; font-weight: 600; }
+.dark-mode .haruto { color: #8d6e63; font-weight: 600; }
+.dark-mode .zanko { color: #e91e63; font-weight: 700; }
+.dark-mode .generic { color: var(--primary-color); }
+.dark-mode .docteur { color: #ffc107; font-weight: 700; }
+.dark-mode .myst1 { color: #ba68c8; font-weight: 600; }
+.dark-mode .myst2 { color: #ff7043; font-weight: 600; }
+.dark-mode .chimei { color: #f44336; font-weight: 700; }
+.dark-mode .chimeimera { color: #f44336; font-weight: 700; font-family: "Tempus Sans ITC", serif; }
+.dark-mode .rin { color: #f44336; font-weight: 600; }
+.dark-mode .chizuru { color: #ff5722; font-weight: 600; }
+.dark-mode .saito { color: #8d6e63; font-weight: 600; }
+.dark-mode .konjido { color: #4caf50; font-weight: 600; }
+.dark-mode .mayuki { color: #ff9800; font-weight: 600; }
+.dark-mode .narration { color: #e0d8f6; font-style: italic; }
+.dark-mode .asterisk { color: #7d7e8a; font-style: italic; }
+/* Decorative diamond images for dialogue sections in dark mode */
+/* Remove the old dialogue and scene pseudo-elements */
+.dark-mode .dialogue::before,
+.dark-mode .dialogue::after,
+.dark-mode .scene::before,
+.dark-mode .scene::after {
+    display: none;
+}
+
+/* Remove the old scene padding since we're maintenant using fixed positioning */
+.dark-mode .scene {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    overflow: visible !important;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 1400px) {
+    .dark-mode body.chapter-body::before,
+    .dark-mode body.chapter-body::after,
+    .dark-mode .novel-container::before,
+    .dark-mode .novel-container::after {
+        width: 120px;
+        height: 200px;
+    }
+    
+    .dark-mode body.chapter_body::before,
+    .dark-mode .novel-container::before {
+        left: 30px;
+    }
+    
+    .dark-mode body.chapter_body::after,
+    .dark-mode .novel-container::after {
+        right: 30px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .dark-mode body.chapter-body::before,
+    .dark-mode body.chapter-body::after,
+    .dark-mode .novel-container::before,
+    .dark-mode .novel-container::after {
+        width: 100px;
+        height: 160px;
+    }
+    
+    .dark-mode body.chapter_body::before,
+    .dark-mode .novel-container::before {
+        left: 20px;
+    }
+    
+    .dark-mode body.chapter_body::after,
+    .dark-mode .novel-container::after {
+        right: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dark-mode body.chapter-body::before,
+    .dark-mode body.chapter-body::after,
+    .dark-mode .novel-container::before,
+    .dark-mode .novel-container::after {
+        width: 80px;
+        height: 120px;
+    }
+    
+    .dark-mode body.chapter_body::before,
+    .dark-mode .novel-container::before {
+        left: 10px;
+    }
+    
+    .dark-mode body.chapter_body::after,
+    .dark-mode .novel-container::after {
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Hide decorative elements on very small screens */
+    .dark-mode body.chapter-body::before,
+    .dark-mode body.chapter-body::after,
+    .dark-mode .novel-container::before,
+    .dark-mode .novel-container::after {
+        display: none;
+    }
+}
+.dark-mode .scene {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    overflow: visible !important;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 1400px) {
+    .dark-mode body.chapter-body::before,
+    .dark-mode body.chapter-body::after,
+    .dark-mode .novel-container::before,
+    .dark-mode .novel-container::after {
+        width: 120px;
+        height: 200px;
+    }
+    
+    .dark-mode body.chapter_body::before,
+    .dark-mode .novel-container::before {
+        left: 30px;
+    }
+    
+    .dark-mode body.chapter_body::after,
+    .dark-mode .novel-container::after {
+        right: 30px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .dark-mode body.chapter-body::before,
+    .dark-mode body.chapter-body::after,
+    .dark-mode .novel-container::before,
+    .dark-mode .novel-container::after {
+        width: 100px;
+        height: 160px;
+    }
+    
+    .dark-mode body.chapter_body::before,
+    .dark-mode .novel-container::before {
+        left: 20px;
+    }
+    
+    .dark-mode body.chapter_body::after,
+    .dark-mode .novel-container::after {
+        right: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dark-mode body.chapter-body::before,
+    .dark-mode body.chapter-body::after,
+    .dark-mode .novel-container::before,
+    .dark-mode .novel-container::after {
+        width: 80px;
+        height: 120px;
+    }
+    
+    .dark-mode body.chapter_body::before,
+    .dark-mode .novel-container::before {
+        left: 10px;
+    }
+    
+    .dark-mode body.chapter_body::after,
+    .dark-mode .novel-container::after {
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Hide decorative elements on very small screens */
+    .dark-mode body.chapter-body::before,
+    .dark-mode body.chapter-body::after,
+    .dark-mode .novel-container::before,
+    .dark-mode .novel-container::after {
+        display: none;
+    }
+}
+
+
+@media (max-width: 480px) {
+    /* Hide decorative elements on very small screens */
+    .dark-mode body.chapter-body::before,
+    .dark-mode body.chapter-body::after,
+    .dark-mode .novel-container::before,
+    .dark-mode .novel-container::after {
+        display: none;
+    }
+}
+
+/* Blur effects for dark mode */
+.dark-mode.blur-active .character-dialogue {
+    background: rgba(224, 216, 246, 0.1) !important;
+    border: 1px solid rgba(200, 0, 161, 0.2) !important;
+}
+
+.dark-mode.blur-active .scene-header {
+    filter: blur(2px);
+    transition: filter 0.3s ease;
+}
+
+.dark-mode.blur-active .scene-header:hover {
+    filter: blur(0px);
+}

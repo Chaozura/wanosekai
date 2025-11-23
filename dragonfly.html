@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragonfly Clicker - Jeu de Libellule</title>
+    <style>
+        /* Variables CSS avec mode sombre */
+        :root {
+            --primary-color: #e8eaed;
+            --secondary-color: #9aa0a6;
+            --accent-color: #8ab4f8;
+            --success-color: #34a853;
+            --warning-color: #fbbc04;
+            --danger-color: #ea4335;
+            --text-primary: #e8eaed;
+            --text-secondary: #9aa0a6;
+            --text-light: #ffffff;
+            --bg-dark: #202124;
+            --bg-darker: #171717;
+            --panel-bg: rgba(32, 33, 36, 0.95);
+            --border-color: rgba(138, 180, 248, 0.2);
+            --border-radius: 8px;
+            --shadow-subtle: 0 2px 10px rgba(0,0,0,0.3);
+            --shadow-medium: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Style unifié pour tous les panneaux UI - Mode sombre */
+        .ui-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 16px 20px;
+            box-shadow: var(--shadow-medium);
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text-primary);
+        }
+
+        /* Barre de santé mode sombre */
+        .health-bar-container {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            min-width: 400px;
+        }
+
+        .health-label {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .health-bar-bg {
+            width: 100%;
+            height: 24px;
+            background: #3c4043;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid #5f6368;
+        }
+
+        .health-bar-fill {
+            height: 100%;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .health-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--text-light);
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        .health-level {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* Compteur de clics mode sombre */
+        .click-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        .click-counter .counter-number {
+            display: block;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 6px;
+            color: var(--accent-color);
+        }
+
+        .click-counter .counter-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        /* Nom de la libellule mode sombre */
+        .dragonfly-name {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            z-index: 1000;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        .dragonfly-name .name-main {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .dragonfly-name .name-level {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Indicateur de multiplicateur mode sombre */
+        .multiplier-indicator {
+            position: fixed;
+            top: 160px;
+            right: 20px;
+            z-index: 1000;
+            min-width: 180px;
+            text-align: center;
+            background: rgba(251, 188, 4, 0.9);
+            color: var(--bg-darker);
+        }
+
+        .multiplier-indicator .multiplier-value {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1;
+            margin-bottom: 3px;
+        }
+
+        .multiplier-indicator .multiplier-timer {
+            display: block;
+            font-size: 11px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Tracker des bonus mode sombre */
+        .bonus-tracker {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            max-width: 280px;
+        }
+
+        .bonus-tracker h4 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .bonus-tracker ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+        }
+
+        .bonus-tracker li {
+            margin: 8px 0;
+            font-size: 12px;
+            padding: 8px 12px;
+            background: rgba(138, 180, 248, 0.1);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Nouveau panneau pour les améliorations en cooldown */
+        .cooldown-tracker {
+            position: fixed;
+            top: 120px;
+            left: 20px;
+            z-index: 1000;
+            max-width: 280px;
+        }
+
+        .cooldown-tracker h4 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--warning-color);
+        }
+
+        .cooldown-tracker ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+        }
+
+        .cooldown-tracker li {
+            margin: 8px 0;
+            font-size: 12px;
+            padding: 8px 12px;
+            background: rgba(251, 188, 4, 0.1);
+            border-left: 3px solid var(--warning-color);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Modal des statistiques */
+        .stats-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 4000;
+        }
+
+        .stats-content {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: var(--shadow-medium);
+            color: var(--text-primary);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .stats-title {
+            color: var(--text-primary);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stats-section {
+            background: #3c4043;
+            border: 2px solid #5f6368;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: left;
+        }
+
+        .stats-section h3 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent-color);
+            text-align: center;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .achievement {
+            background: #202124;
+            border: 2px solid #5f6368;
+            border-radius: 6px;
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 11px;
+            transition: all 0.2s ease;
+        }
+
+        .achievement.unlocked {
+            border-color: var(--success-color);
+            background: rgba(52, 168, 83, 0.1);
+        }
+
+        .achievement.locked {
+            opacity: 0.5;
+        }
+
+        .achievement-icon {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .achievement-name {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .achievement-desc {
+            font-size: 9px;
+            color: var(--text-secondary);
+        }
+
+        .stats-close-button {
+            margin-top: 20px;
+            padding: 10px 24px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .stats-close-button:hover {
+            background: #5a9cfc;
+        }
+
+        /* Indicateur de séquence de triche mode sombre */
+        .cheat-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1002;
+            font-size: 11px;
+            text-align: center;
+            background: rgba(52, 168, 83, 0.95);
+            color: var(--text-light);
+        }
+
+        /* Animations de clics mode sombre */
+        .click-animation {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2000;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--success-color);
+            animation: click-fade 1s ease-out forwards;
+        }
+
+        @keyframes click-fade {
+            0% {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+        }
+
+        /* Libellule - Animations restaurées */
+        .dragonfly-container {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            position: absolute;
+            z-index: 100;
+            animation: hover 4s ease-in-out infinite, fly-horizontal 24s linear infinite;
+        }
+
+        @keyframes hover {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Animations de vol restaurées */
+        @keyframes fly-horizontal {
+            0% { left: -250px; opacity: 0; }
+            10% { left: 5%; opacity: 1; }
+            90% { left: 95%; opacity: 1; }
+            100% { left: calc(100% + 250px); opacity: 0; }
+        }
+
+        @keyframes fly-vertical {
+            0% { top: -250px; opacity: 0; }
+            10% { top: 5%; opacity: 1; }
+            90% { top: 85%; opacity: 1; }
+            100% { top: calc(100% + 250px); opacity: 0; }
+        }
+
+        @keyframes fly-diagonal {
+            0% { left: -300px; top: 90vh; opacity: 0; }
+            10% { left: 10%; top: 80vh; opacity: 1; }
+            25% { left: 30%; top: 20vh; opacity: 1; }
+            50% { left: 70%; top: 60vh; opacity: 1; }
+            75% { left: 90%; top: 10vh; opacity: 1; }
+            90% { left: 100%; top: 50vh; opacity: 1; }
+            100% { left: calc(100% + 300px); top: 90vh; opacity: 0; }
+        }
+
+        @keyframes fly-omnidirectional {
+            0% { left: -200px; top: 30%; opacity: 0; }
+            5% { left: 15%; top: 20%; opacity: 1; }
+            10% { left: 85%; top: 15%; opacity: 1; }
+            15% { left: 80%; top: 75%; opacity: 1; }
+            20% { left: 20%; top: 85%; opacity: 1; }
+            25% { left: 10%; top: 40%; opacity: 1; }
+            30% { left: 60%; top: 25%; opacity: 1; }
+            35% { left: 90%; top: 65%; opacity: 1; }
+            40% { left: 40%; top: 80%; opacity: 1; }
+            45% { left: 70%; top: 20%; opacity: 1; }
+            50% { left: 25%; top: 60%; opacity: 1; }
+            55% { left: 95%; top: 45%; opacity: 1; }
+            60% { left: 30%; top: 30%; opacity: 1; }
+            65% { left: 75%; top: 70%; opacity: 1; }
+            70% { left: 15%; top: 55%; opacity: 1; }
+            75% { left: 65%; top: 35%; opacity: 1; }
+            80% { left: 85%; top: 80%; opacity: 1; }
+            85% { left: 35%; top: 65%; opacity: 1; }
+            90% { left: 95%; top: 25%; opacity: 1; }
+            95% { left: 100%; top: 40%; opacity: 1; }
+            100% { left: calc(100% + 200px); top: 30%; opacity: 0; }
+        }
+
+        /* Transformations avec animations restaurées */
+        .dragonfly-container.fasting-fly {
+            filter: drop-shadow(0 0 35px #808080) brightness(1.2) saturate(0.3);
+            animation: hover 4s ease-in-out infinite, fly-horizontal 22s linear infinite;
+        }
+
+        .dragonfly-container.dashing-fly {
+            filter: drop-shadow(0 0 55px #ffd700) drop-shadow(0 0 110px #fff) brightness(1.6) hue-rotate(45deg);
+            animation: hover 4s ease-in-out infinite, fly-horizontal 20s linear infinite;
+        }
+
+        .dragonfly-container.bolting-zap {
+            filter: drop-shadow(0 0 75px #ff4500) drop-shadow(0 0 150px #ff6347) brightness(2.0) hue-rotate(15deg);
+            animation: hover 3s ease-in-out infinite, fly-vertical 18s linear infinite;
+        }
+
+        .dragonfly-container.silver-shine {
+            filter: drop-shadow(0 0 110px #c0c0c0) drop-shadow(0 0 220px #fff) brightness(2.5) contrast(1.2);
+            animation: hover 2s ease-in-out infinite, fly-vertical 14s linear infinite;
+        }
+
+        .dragonfly-container.crimson-dragon {
+            filter: drop-shadow(0 0 160px #dc143c) drop-shadow(0 0 320px #ff0000) brightness(3.1) hue-rotate(320deg);
+            animation: hover 1.5s ease-in-out infinite, fly-diagonal 12s linear infinite;
+        }
+
+        .dragonfly-container.azur-scales {
+            filter: drop-shadow(0 0 60px #00bfff) drop-shadow(0 0 120px #87ceeb) brightness(2.2) saturate(1.5);
+            animation: hover 2s ease-in-out infinite, fly-omnidirectional 18s linear infinite;
+        }
+
+        .dragonfly-container:hover {
+            transform: scale(1.05);
+        }
+
+        .dragonfly-container.glowing {
+            filter: brightness(1.3) drop-shadow(0 0 15px rgba(138, 180, 248, 0.6));
+        }
+
+        .dragonfly-container.frozen {
+            filter: grayscale(0.8) brightness(0.7);
+            transform: scale(0.95) !important;
+            animation-play-state: paused !important;
+        }
+
+        .dragonfly-container.frozen * {
+            animation-play-state: paused !important;
+        }
+
+        /* Modales mode sombre */
+        .ruby-modal, .cheat-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .ruby-content, .cheat-content {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: var(--shadow-medium);
+            color: var(--text-primary);
+        }
+
+        .ruby-title, .cheat-title {
+            color: var(--text-primary);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .ruby-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .bonus-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .bonus-option {
+            background: #3c4043;
+            border: 2px solid #5f6368;
+            border-radius: var(--border-radius);
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .bonus-option:hover {
+            border-color: var(--accent-color);
+            background: #202124;
+            transform: translateY(-2px);
+        }
+
+        .bonus-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .bonus-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .cheat-input {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: #3c4043;
+            border: 2px solid #5f6368;
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .cheat-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .cheat-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .cheat-button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cheat-button:not(.cancel) {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .cheat-button:not(.cancel):hover {
+            background: #2d7d32;
+        }
+
+        .cheat-button.cancel {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .cheat-button.cancel:hover {
+            background: #d32f2f;
+        }
+
+        .damage-indicator {
+            position: fixed;
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--danger-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+            z-index: 1400;
+            box-shadow: var(--shadow-medium);
+            animation: damage-show 2s ease-out forwards;
+        }
+
+        @keyframes damage-show {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Éléments interactifs mode sombre */
+        .egg {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            z-index: 500;
+            transition: transform 0.2s ease;
+            border-radius: 50%;
+            animation: egg-glow 2.2s ease-in-out infinite, egg-bounce 0.6s ease-in-out infinite;
+        }
+
+        @keyframes egg-glow {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes egg-bounce {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .egg:hover {
+            transform: scale(1.1);
+        }
+
+        /* Ruby Spells mode sombre */
+        .ruby-spell {
+            transition: transform 0.2s ease;
+            animation: ruby-glow 3s ease-in-out infinite, ruby-rotate 2s linear infinite;
+        }
+
+        @keyframes ruby-glow {
+            0% { 
+                filter: drop-shadow(0 0 15px rgba(220, 20, 60, 0.8));
+                transform: scale(1); 
+            }
+            50% { 
+                filter: drop-shadow(0 0 30px rgba(255, 20, 147, 1)) drop-shadow(0 0 50px rgba(220, 20, 60, 0.6));
+                transform: scale(1.08); 
+            }
+            100% { 
+                filter: drop-shadow(0 0 15px rgba(220, 20, 60, 0.8));
+                transform: scale(1); 
+            }
+        }
+
+        @keyframes ruby-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ruby-spell:hover {
+            transform: scale(1.1);
+        }
+
+        /* Supprimer la règle qui désactivait toutes les animations */
+        /* * { animation-duration: 0s !important; } - SUPPRIMÉ */
+
+        /* Garder seulement les animations essentielles */
+        .click-animation,
+        .damage-indicator {
+            animation-duration: 1s !important;
+        }
+
+        /* Masquer les anciens éléments non utilisés */
+        .permanent-counter {
+            display: none;
+        }
+
+        /* Animation de clic visuel - Style rétro */
+        .click-animation {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2000;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            text-shadow: 
+                0 0 10px #00ff00,
+                0 0 20px #00ff00,
+                2px 2px 0 #008800;
+            animation: click-retro-popup 1s ease-out forwards;
+        }
+
+        @keyframes click-retro-popup {
+            0% {
+                opacity: 1;
+                transform: scale(0.5) translateY(0px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2) translateY(-30px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1) translateY(-60px);
+            }
+        }
+
+        /* Correction du problème d'affichage des libellules congelées */
+        .dragonfly-container.frozen * {
+            animation-play-state: paused !important;
+        }
+
+        /* Ajuster la position du debug info */
+        .debug-info {
+            position: fixed;
+            top: 280px;
+            left: 20px;
+            z-index: 1000;
+            max-width: 280px;
+            font-size: 11px;
+            background: rgba(23, 23, 23, 0.95);
+            color: var(--text-light);
+        }
+
+        /* Annonce de transformation - Repositionnée au centre */
+        .transformation-announcement {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3000;
+            text-align: center;
+            min-width: 320px;
+            background: rgba(241, 196, 15, 0.95);
+            color: var(--text-primary);
+        }
+
+        /* Styles pour les écailles d'Azur Scales */
+        .scale {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 700;
+            transition: transform 0.2s ease;
+            animation: scale-fall 3s linear forwards, scale-glow 1s ease-in-out infinite;
+        }
+
+        @keyframes scale-fall {
+            0% { 
+                top: -50px;
+                opacity: 0;
+                transform: rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% { 
+                top: calc(100vh + 50px);
+                opacity: 0;
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes scale-glow {
+            0% { 
+                filter: drop-shadow(0 0 10px rgba(0, 191, 255, 0.8));
+            }
+            50% { 
+                filter: drop-shadow(0 0 20px rgba(0, 191, 255, 1)) drop-shadow(0 0 30px rgba(135, 206, 235, 0.6));
+            }
+            100% { 
+                filter: drop-shadow(0 0 10px rgba(0, 191, 255, 0.8));
+            }
+        }
+
+        .scale:hover {
+            transform: scale(1.1);
+        }
+
+        /* Prompt d'esquive */
+        .dodge-prompt {
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            background: rgba(234, 67, 53, 0.95);
+            color: white;
+            padding: 20px 30px;
+            border-radius: var(--border-radius);
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: var(--shadow-medium);
+            animation: dodge-pulse 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes dodge-pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        /* Styles pour les bombes */
+        .bomb {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            z-index: 800;
+            transition: transform 0.2s ease;
+            animation: bomb-pulse 3s ease-in-out forwards, bomb-grow 3s ease-out forwards;
+        }
+
+        @keyframes bomb-pulse {
+            0% { 
+                filter: drop-shadow(0 0 5px rgba(255, 69, 0, 0.8));
+            }
+            50% { 
+                filter: drop-shadow(0 0 15px rgba(255, 69, 0, 1)) drop-shadow(0 0 25px rgba(255, 140, 0, 0.6));
+            }
+            100% { 
+                filter: drop-shadow(0 0 5px rgba(255, 69, 0, 0.8));
+            }
+        }
+
+        @keyframes bomb-grow {
+            0% { 
+                transform: scale(1);
+            }
+            70% { 
+                transform: scale(1.1);
+            }
+            85% { 
+                transform: scale(1.3);
+            }
+            95% { 
+                transform: scale(1.5);
+            }
+            100% { 
+                transform: scale(1.8);
+            }
+        }
+
+        .bomb:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animation d'explosion */
+        .bomb-explosion {
+            position: fixed;
+            width: 100px;
+            height: 100px;
+            z-index: 900;
+            pointer-events: none;
+            animation: explosion 0.8s ease-out forwards;
+        }
+
+        @keyframes explosion {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+                filter: brightness(2) hue-rotate(20deg);
+            }
+            50% {
+                transform: scale(2);
+                opacity: 0.8;
+                filter: brightness(1.5) hue-rotate(40deg);
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+                filter: brightness(1) hue-rotate(60deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- React Libraries -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <script type="text/babel">
+        // GameState consolidé avec corrections
+        class GameState {
+            constructor() {
+                this.clickCount = 0;
+                this.transformationLevel = 0;
+                this.playerHP = 50;
+                this.maxHP = 50;
+                this.clickMultiplier = 1;
+                this.multiplierTimeLeft = 0;
+                
+                this.isGlowing = false;
+                this.frozenDragonfly = false;
+                
+                // Système de cheat
+                this.cheatSequence = [];
+                this.showCheatInput = false;
+                this.cheatPassword = '';
+                this.newClickCount = '';
+                
+                // Nouveaux seuils de transformation avec Azur Scales à 5000
+                this.transformationThresholds = [100, 200, 400, 1000, 2500, 5000];
+
+                // Collections d'objets
+                this.scales = [];
+                this.showDodgePrompt = false;
+                this.activeScale = null;
+                this.dodgeWindow = false;
+                this.showDamageIndicator = false;
+                this.nextScaleId = 0;
+                this.dodgeTimeLeft = 0;
+
+                this.eggs = [];
+                this.nextEggId = 0;
+
+                this.rubySpells = [];
+                this.nextRubyId = 0;
+
+                // Nouveau système de bombes
+                this.bombs = [];
+                this.nextBombId = 0;
+                this.bombExplosions = [];
+                this.nextExplosionId = 0;
+
+                // Système Ruby Spell
+                this.showRubyModal = false;
+                this.selectedRubyId = null;
+                this.availableBonuses = [];
+                this.gold = 0;
+                
+                // Bonus permanents
+                this.permanentBonuses = {
+                    doubleClicks: false,
+                    defense: 0,
+                    maxHPBonus: 0,
+                    hasRevive: false,
+                    slowdownActive: false,
+                    slowdownCooldown: 0
+                };
+
+                // Ajouts pour les améliorations visuelles
+                this.showTransformationAnnouncement = false;
+                this.transformationMessage = '';
+                this.clickAnimations = [];
+                this.nextClickAnimationId = 0;
+
+                // Ajout pour les statistiques - Nouveaux succès uniquement
+                this.showStatsModal = false;
+                this.achievements = {
+                    click1000: false,      // Premier Millier
+                    gold100: false,        // Bourse remplie
+                    defense10: false,      // Défense de Fer
+                    attack10: false,       // Fleuret Furieux
+                    rubies5: false,        // Gemme de Convoitise
+                    eggs30: false          // Une Bonne Omelette
+                };
+                this.stats = {
+                    totalEggsCollected: 0,
+                    totalRubiesCollected: 0,
+                    totalDamageTaken: 0,
+                    highestMultiplier: 1,
+                    transformationsUnlocked: 0,
+                    chestsOpened: 0
+                };
+
+                // Ajout pour le debug system
+                this.showDebugInfo = false;
+            }
+
+            getSize() {
+                const sizes = ['200px', '300px', '400px', '450px', '400px', '350px', '250px'];
+                return sizes[this.transformationLevel] || '200px';
+            }
+
+            getTransformationClass() {
+                const classes = ['', 'fasting-fly', 'dashing-fly', 'bolting-zap', 
+                                'silver-shine', 'crimson-dragon', 'azur-scales'];
+                return classes[this.transformationLevel] || '';
+            }
+
+            getTransformationLabel() {
+                const labels = [null, 'FASTING FLY', 'DASHING FLY', 'BOLTING ZAP', 
+                               'SILVER SHINE', 'CRIMSON DRAGON', 'AZUR SCALES'];
+                return labels[this.transformationLevel];
+            }
+
+            getHPBarWidth() {
+                return Math.max(0, Math.min(100, (this.playerHP / this.maxHP) * 100));
+            }
+
+            getHPBarColor() {
+                const percentage = this.playerHP / this.maxHP;
+                if (percentage > 0.7) return '#4CAF50';
+                if (percentage > 0.4) return '#FF9800';
+                return '#F44336';
+            }
+
+            generateRandomBonuses() {
+                const allBonuses = [
+                    {
+                        id: 'slowdown',
+                        title: '🐌 Ralentissement Temporel',
+                        description: 'Ralentit considérablement la libellule pendant 10 secondes toutes les 5 minutes',
+                        canSelect: !this.permanentBonuses.slowdownActive
+                    },
+                    {
+                        id: 'maxhp',
+                        title: '❤️ Vitalité Accrue',
+                        description: 'Augmente votre santé maximale de 10 points de vie de façon permanente',
+                        canSelect: true
+                    },
+                    {
+                        id: 'doubleclicks',
+                        title: '⚡ Force Décuplée',
+                        description: 'Double la puissance de tous vos clics de façon permanente (les œufs s\'adaptent automatiquement)',
+                        canSelect: !this.permanentBonuses.doubleClicks
+                    },
+                    {
+                        id: 'defense',
+                        title: '🛡️ Armure Renforcée',
+                        description: 'Réduit de 2 points tous les dégâts subis grâce à une défense renforcée',
+                        canSelect: this.permanentBonuses.defense < 10
+                    },
+                    {
+                        id: 'gold',
+                        title: '💰 Coffre au Trésor',
+                        description: 'Vous octroie immédiatement 10 pièces d\'or pour vos futures acquisitions',
+                        canSelect: true
+                    },
+                    {
+                        id: 'revive',
+                        title: '🌟 Bénédiction Divine',
+                        description: 'Vous accorde une seconde chance : survivez une fois avec 10 PV au lieu de mourir',
+                        canSelect: !this.permanentBonuses.hasRevive
+                    }
+                ];
+
+                const selectableBonuses = allBonuses.filter(bonus => bonus.canSelect);
+                const shuffled = selectableBonuses.sort(() => 0.5 - Math.random());
+                return shuffled.slice(0, 3);
+            }
+
+            applyRubyBonus(bonusId) {
+                this.stats.totalRubiesCollected++;
+                this.stats.chestsOpened++;
+                
+                switch(bonusId) {
+                    case 'slowdown':
+                        this.permanentBonuses.slowdownActive = true;
+                        this.permanentBonuses.slowdownCooldown = 300;
+                        this.activateSlowdown();
+                        break;
+                        
+                    case 'maxhp':
+                        this.permanentBonuses.maxHPBonus += 10;
+                        this.maxHP += 10;
+                        this.playerHP += 10;
+                        break;
+                        
+                    case 'doubleclicks':
+                        this.permanentBonuses.doubleClicks = true;
+                        break;
+                        
+                    case 'defense':
+                        this.permanentBonuses.defense += 2;
+                        break;
+                        
+                    case 'gold':
+                        this.gold += 10;
+                        break;
+                        
+                    case 'revive':
+                        this.permanentBonuses.hasRevive = true;
+                        break;
+                }
+                this.checkAchievements();
+            }
+
+            activateSlowdown() {
+                if (!this.permanentBonuses.slowdownActive) return;
+                
+                this.frozenDragonfly = true;
+                this.permanentBonuses.slowdownCooldown = 300;
+                
+                console.log('🐌 Effet de ralentissement temporel activé - La libellule est figée pendant 10 secondes');
+                
+                setTimeout(() => {
+                    this.frozenDragonfly = false;
+                    console.log('🐌 Effet de ralentissement terminé - La libellule reprend sa vitesse normale');
+                }, 10000);
+            }
+
+            updateClickCount(amount) {
+                const finalAmount = this.permanentBonuses.doubleClicks ? amount * 2 : amount;
+                this.clickCount += finalAmount;
+                this.checkTransformation();
+                this.updateMaxHP();
+                this.checkAchievements();
+            }
+
+            getTransformationDisplayName() {
+                const names = [
+                    'Libellule Novice',
+                    'Fasting Fly',
+                    'Dashing Fly', 
+                    'Bolting Zap',
+                    'Silver Shine',
+                    'Crimson Dragon',
+                    'Azur Scales'
+                ];
+                return names[this.transformationLevel] || 'Libellule Novice';
+            }
+
+            getTransformationDescription() {
+                const descriptions = [
+                    'Une libellule ordinaire mais déterminée',
+                    'Libellule rapide aux reflets argentés',
+                    'Libellule dorée pleine d\'énergie',
+                    'Libellule électrifiée aux éclairs orange',
+                    'Libellule argentée aux pouvoirs mystiques',
+                    'Dragon-libellule aux flammes écarlates',
+                    'Libellule légendaire aux écailles azur'
+                ];
+                return descriptions[this.transformationLevel] || descriptions[0];
+            }
+
+            checkTransformation() {
+                for (let i = 0; i < this.transformationThresholds.length; i++) {
+                    if (this.clickCount >= this.transformationThresholds[i] && this.transformationLevel <= i) {
+                        const oldLevel = this.transformationLevel;
+                        this.transformationLevel = i + 1;
+                        
+                        if (oldLevel !== this.transformationLevel) {
+                            this.showTransformationMessage();
+                            this.playTransformationSound();
+                        }
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            showTransformationMessage() {
+                this.transformationMessage = `🌟 TRANSFORMATION ! 🌟\n${this.getTransformationDisplayName()}`;
+                this.showTransformationAnnouncement = true;
+                
+                setTimeout(() => {
+                    this.showTransformationAnnouncement = false;
+                }, 3000);
+            }
+
+            addClickAnimation(x, y, value) {
+                const animation = {
+                    id: this.nextClickAnimationId++,
+                    x: x,
+                    y: y,
+                    value: `+${value}`,
+                    timestamp: Date.now()
+                };
+                
+                this.clickAnimations.push(animation);
+                
+                setTimeout(() => {
+                    this.clickAnimations = this.clickAnimations.filter(anim => anim.id !== animation.id);
+                }, 1000);
+            }
+
+            updateMaxHP() {
+                const baseHP = 50;
+                const levelBonus = Math.floor(this.clickCount / 200) * 10;
+                const rubyBonus = this.permanentBonuses.maxHPBonus;
+                const newMaxHP = baseHP + levelBonus + rubyBonus;
+                
+                if (newMaxHP > this.maxHP) {
+                    const hpIncrease = newMaxHP - this.maxHP;
+                    this.maxHP = newMaxHP;
+                    this.playerHP = Math.min(this.playerHP + hpIncrease, this.maxHP);
+                }
+            }
+
+            playTransformationSound() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    for (let i = 0; i < 3; i++) {
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.frequency.setValueAtTime(200 + (i * 200), audioContext.currentTime);
+                        oscillator.frequency.exponentialRampToValueAtTime(800 + (i * 200), audioContext.currentTime + 1);
+                        
+                        gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                        
+                        oscillator.type = 'sawtooth';
+                        oscillator.start(audioContext.currentTime + i * 0.1);
+                        oscillator.stop(audioContext.currentTime + 1);
+                    }
+                } catch (error) {
+                    console.warn('Audio error:', error);
+                }
+            }
+
+            addEgg() {
+                if (this.eggs.length >= 4) return false;
+
+                const newEgg = {
+                    id: this.nextEggId++,
+                    x: Math.random() * 80 + 10,
+                    y: Math.random() * 80 + 10,
+                    createdAt: Date.now()
+                };
+                
+                this.eggs.push(newEgg);
+                
+                setTimeout(() => {
+                    this.eggs = this.eggs.filter(egg => egg.id !== newEgg.id);
+                }, 4000);
+                
+                return true;
+            }
+
+            addRubySpell() {
+                if (this.rubySpells.length >= 1) return false;
+                
+                const newRuby = {
+                    id: this.nextRubyId++,
+                    x: Math.random() * 85 + 7.5,
+                    y: Math.random() * 85 + 7.5,
+                    createdAt: Date.now()
+                };
+                
+                this.rubySpells.push(newRuby);
+                
+                setTimeout(() => {
+                    this.rubySpells = this.rubySpells.filter(ruby => ruby.id !== newRuby.id);
+                }, 10000);
+                
+                return true;
+            }
+
+            addScale() {
+                const newScale = {
+                    id: this.nextScaleId++,
+                    x: Math.random() * 90 + 5,
+                    y: Math.random() * 90 + 5,
+                    createdAt: Date.now(),
+                    dodged: false,
+                    dodgePromptShown: false
+                };
+                
+                this.scales.push(newScale);
+                
+                // Programmer l'alerte d'esquive après 1.5 secondes
+                setTimeout(() => {
+                    const scale = this.scales.find(s => s.id === newScale.id);
+                    if (scale && !scale.dodged) {
+                        scale.dodgePromptShown = true;
+                        this.activeScale = scale;
+                        this.showDodgePrompt = true;
+                        this.dodgeWindow = true;
+                        this.dodgeTimeLeft = 1500; // 1.5 secondes pour esquiver
+                        
+                        console.log('⚖️ ALERTE ! Une écaille approche ! Appuyez sur ESPACE pour esquiver !');
+                        
+                       
+                        setTimeout(() => {
+                            const currentScale = this.scales.find(s => s.id === newScale.id);
+                            if (currentScale && !currentScale.dodged) {
+                                // Échec de l'esquive - infliger des dégâts
+                                this.takeDamage(10);
+                                console.log('💔 Vous n\'avez pas esquivé à temps ! L\'écaille vous blesse !');
+                            }
+                            
+                            // Nettoyer l'état de l'esquive
+                            this.showDodgePrompt = false;
+                            this.dodgeWindow = false;
+                            this.activeScale = null;
+                            this.dodgeTimeLeft = 0;
+                            
+                        }, 1500);
+                    }
+                }, 1500);
+                
+                // Supprimer l'écaille après 3 secondes (durée de l'animation)
+                setTimeout(() => {
+                    this.scales = this.scales.filter(scale => scale.id !== newScale.id);
+                }, 3000);
+                
+                return newScale;
+            }
+
+            // Nouvelle méthode pour esquiver
+            dodgeScale() {
+                if (this.dodgeWindow && this.activeScale) {
+                    this.activeScale.dodged = true;
+                    this.showDodgePrompt = false;
+                    this.dodgeWindow = false;
+                    this.activeScale = null;
+                    this.dodgeTimeLeft = 0;
+                    
+                    console.log('✅ Esquive réussie ! Vous évitez l\'écaille d\'Azur Scales !');
+                    return true;
+                }
+                return false;
+            }
+
+            // Correction du système de dégâts avec message personnalisé
+            takeDamage(amount) {
+                const finalDamage = Math.max(1, amount - this.permanentBonuses.defense);
+                const previousHP = this.playerHP;
+                this.playerHP = Math.max(0, this.playerHP - finalDamage);
+                this.stats.totalDamageTaken += finalDamage;
+                
+                if (this.playerHP <= 0 && this.permanentBonuses.hasRevive) {
+                    this.playerHP = 10;
+                    this.permanentBonuses.hasRevive = false;
+                    this.damageMessage = "🌟 Bénédiction Divine ! Vous survivez miraculeusement avec 10 PV !";
+                    this.showDamageIndicator = true;
+                    this.checkAchievements(); // Pour l'achievement "survivor"
+                    
+                    setTimeout(() => {
+                        this.showDamageIndicator = false;
+                        this.damageMessage = null;
+                    }, 3500);
+                    return;
+                }
+                
+                this.damageMessage = `💔 Vous subissez ${finalDamage} point${finalDamage > 1 ? 's' : ''} de dégât${finalDamage > 1 ? 's' : ''} !`;
+                this.showDamageIndicator = true;
+                
+                setTimeout(() => {
+                    this.showDamageIndicator = false;
+                    this.damageMessage = null;
+                }, 2500);
+            }
+
+            getAttackPower() {
+                let attack = this.clickMultiplier;
+                if (this.permanentBonuses.doubleClicks) attack *= 2;
+                return attack;
+            }
+
+            // Méthodes pour les achievements - Nouveaux succès
+            checkAchievements() {
+                const oldAchievements = { ...this.achievements };
+
+                // Premier Millier - Atteindre 1000 clics
+                if (this.clickCount >= 1000 && !this.achievements.click1000) {
+                    this.achievements.click1000 = true;
+                }
+
+                // Bourse remplie - Obtenez 100 Or
+                if (this.gold >= 100 && !this.achievements.gold100) {
+                    this.achievements.gold100 = true;
+                }
+
+                // Défense de Fer - Atteignez 10 de Défense
+                if (this.permanentBonuses.defense >= 10 && !this.achievements.defense10) {
+                    this.achievements.defense10 = true;
+                }
+
+                // Fleuret Furieux - Atteignez 10 d'Attaque
+                if (this.getAttackPower() >= 10 && !this.achievements.attack10) {
+                    this.achievements.attack10 = true;
+                }
+
+                // Gemme de Convoitise - Récoltez 5 Rubis
+                if (this.stats.totalRubiesCollected >= 5 && !this.achievements.rubies5) {
+                    this.achievements.rubies5 = true;
+                }
+
+                // Une Bonne Omelette - Cliquez sur 30 Oeufs
+                if (this.stats.totalEggsCollected >= 30 && !this.achievements.eggs30) {
+                    this.achievements.eggs30 = true;
+                }
+
+                this.stats.transformationsUnlocked = Math.max(this.stats.transformationsUnlocked, this.transformationLevel);
+                this.stats.highestMultiplier = Math.max(this.stats.highestMultiplier, this.clickMultiplier);
+            }
+        }
+
+        // Instance globale
+        const gameState = new GameState();
+
+        // Correction du système de spawn
+        let spawnTimeouts = {
+            eggs: null,
+            rubies: null,
+            scales: null,
+            bombs: null
+        };
+
+        let spawnIntervals = {
+            eggs: null,
+            rubies: null,
+            scales: null,
+            bombs: null
+        };
+
+        const startSpawning = () => {
+            console.log('🎮 Initialisation du système d\'apparition des objets magiques...');
+            
+            cleanupSpawns();
+            
+            spawnIntervals.eggs = setInterval(() => {
+                if (Math.random() < 0.3 + (gameState.transformationLevel * 0.05)) {
+                    const success = gameState.addEgg();
+                    if (success) {
+                        console.log('✨ Un œuf magique est apparu ! Cliquez dessus pour obtenir un multiplicateur temporaire !');
+                    }
+                }
+            }, 3000 + Math.random() * 2000);
+
+            spawnIntervals.rubies = setInterval(() => {
+                if (Math.random() < 0.15 + (gameState.transformationLevel * 0.02)) {
+                    const success = gameState.addRubySpell();
+                    if (success) {
+                        console.log('💎 Un Ruby Spell rare est apparu ! Saisissez cette opportunité pour obtenir un bonus permanent !');
+                    }
+                }
+            }, 10000 + Math.random() * 5000);
+
+            // Spawn pour les bombes
+            spawnIntervals.bombs = setInterval(() => {
+                if (Math.random() < 0.2) { // 20% de chance toutes les 8-15 secondes
+                    const success = gameState.addBomb();
+                    if (success) {
+                        console.log('💣 ATTENTION ! Une bombe est apparue ! Cliquez dessus pour la désactiver avant qu\'elle n\'explose !');
+                    }
+                }
+            }, 8000 + Math.random() * 7000);
+
+            // Correction : Démarrer le spawn d'écailles si au niveau 6 (Azur Scales à 5000 clics)
+            if (gameState.transformationLevel === 6) {
+                console.log('⚖️ Mode Azur Scales détecté - Activation du système d\'écailles dangereuses...');
+                spawnIntervals.scales = setInterval(() => {
+                    if (Math.random() < 0.4) {
+                        gameState.addScale();
+                        console.log('⚖️ Attention ! Une écaille dangereuse d\'Azur Scales est apparue ! Évitez-la ou esquivez-la !');
+                    }
+                }, 6000 + Math.random() * 4000);
+            }
+        };
+
+        const cleanupSpawns = () => {
+            Object.keys(spawnIntervals).forEach(key => {
+                if (spawnIntervals[key]) {
+                    clearInterval(spawnIntervals[key]);
+                    spawnIntervals[key] = null;
+                }
+            });
+            
+            Object.keys(spawnTimeouts).forEach(key => {
+                if (spawnTimeouts[key]) {
+                    clearTimeout(spawnTimeouts[key]);
+                    spawnTimeouts[key] = null;
+                }
+            });
+            
+            console.log('🧹 Spawns nettoyés');
+        };
+
+        // Correction du système de cooldown du slowdown
+        const updateSlowdownCooldown = () => {
+            if (gameState.permanentBonuses.slowdownActive && gameState.permanentBonuses.slowdownCooldown > 0) {
+                gameState.permanentBonuses.slowdownCooldown--;
+                
+                // Activer le ralentissement quand le cooldown atteint 0
+                if (gameState.permanentBonuses.slowdownCooldown === 0) {
+                    gameState.activateSlowdown();
+                }
+            }
+        };
+
+        // Handlers
+        const handleEggClick = (eggId) => {
+            gameState.eggs = gameState.eggs.filter(egg => egg.id !== eggId);
+            gameState.stats.totalEggsCollected++;
+            
+            if (!gameState.achievements.firstEgg) {
+                gameState.achievements.firstEgg = true;
+            }
+            
+            const baseMultiplier = Math.min(gameState.clickMultiplier * 2, 8);
+            const finalMultiplier = gameState.permanentBonuses.doubleClicks ? Math.min(baseMultiplier * 2, 16) : baseMultiplier;
+            
+            gameState.clickMultiplier = finalMultiplier;
+            gameState.multiplierTimeLeft = 5;
+            
+            gameState.checkAchievements();
+            playEggSound();
+            console.log(`🥚 Œuf magique collecté ! Vos prochains clics sont multipliés par ${finalMultiplier} pendant 5 secondes !`);
+        };
+
+        const handleRubyClick = (rubyId) => {
+            if (!gameState.achievements.firstRuby) {
+                gameState.achievements.firstRuby = true;
+            }
+            
+            gameState.selectedRubyId = rubyId;
+            gameState.availableBonuses = gameState.generateRandomBonuses();
+            gameState.showRubyModal = true;
+            
+            playRubySound();
+            console.log(`💎 Ruby Spell activé ! Choisissez votre récompense parmi les bonus proposés...`);
+        };
+
+        const handleBombClick = (bombId) => {
+            const success = gameState.defuseBomb(bombId);
+            if (success) {
+                // Bombe désactivée avec succès
+            }
+        };
+
+        // Ajouter les fonctions audio manquantes
+        const playEggSound = () => {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(1000, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(1500, audioContext.currentTime + 0.15);
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+                
+                oscillator.type = 'triangle';
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.15);
+            } catch (error) {
+                console.warn('Audio error:', error);
+            }
+        };
+
+        const playRubySound = () => {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                for (let i = 0; i < 3; i++) {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.setValueAtTime(800 + (i * 300), audioContext.currentTime + i * 0.1);
+                    oscillator.frequency.exponentialRampToValueAtTime(400 + (i * 200), audioContext.currentTime + i * 0.1 + 0.3);
+                    
+                    gainNode.gain.setValueAtTime(0.08, audioContext.currentTime + i * 0.1);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + i * 0.1 + 0.3);
+                    
+                    oscillator.type = 'triangle';
+                    oscillator.start(audioContext.currentTime + i * 0.1);
+                    oscillator.stop(audioContext.currentTime + i * 0.1 + 0.3);
+                }
+            } catch (error) {
+                console.warn('Audio error:', error);
+            }
+        };
+
+        // Cheat system - Variables globales corrigées
+        const cheatSequence = [];
+        const targetSequence = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft', 'KeyP'];
+
+        // Système de gestion des touches - Corrigé
+        document.addEventListener('keydown', (event) => {
+            if (event.target.tagName === 'INPUT' || gameState.showCheatInput || gameState.showRubyModal || gameState.showStatsModal) return;
+            
+            // Touche ESPACE pour esquiver les écailles
+            if (event.code === 'Space') {
+                event.preventDefault(); // Empêcher le défilement de la page
+                if (gameState.dodgeScale()) {
+                    // Esquive réussie - aucune action supplémentaire nécessaire
+                }
+                return;
+            }
+            
+            // Touche S pour les statistiques
+            if (event.code === 'KeyS') {
+                gameState.showStatsModal = !gameState.showStatsModal;
+                return;
+            }
+            
+            // Séquence de cheat
+            if (targetSequence.includes(event.code)) {
+                cheatSequence.push(event.code);
+                
+                // Maintenir seulement les 5 dernières touches
+                if (cheatSequence.length > 5) {
+                    cheatSequence.shift();
+                }
+                
+                if (cheatSequence.length === 5) {
+                    const isCorrect = cheatSequence.every((key, i) => key === targetSequence[i]);
+                    if (isCorrect) {
+                        gameState.showCheatInput = true;
+                        console.log('🎮 Cheat activé!');
+                        cheatSequence.length = 0;
+                    }
+                }
+            }
+        });
+
+        // Fonction closeCheat corrigée
+        const closeCheat = () => {
+            gameState.showCheatInput = false;
+            gameState.cheatPassword = '';
+            gameState.newClickCount = '';
+        };
+
+        const submitCheat = () => {
+            if (gameState.cheatPassword === 'ClickControl') {
+                const newCount = parseInt(gameState.newClickCount);
+                if (!isNaN(newCount) && newCount >= 0) {
+                    gameState.clickCount = newCount;
+                    
+                    gameState.transformationLevel = 0;
+                    for (let i = 0; i < gameState.transformationThresholds.length; i++) {
+                        if (newCount >= gameState.transformationThresholds[i]) {
+                            gameState.transformationLevel = i + 1;
+                        }
+                    }
+                    
+                    gameState.updateMaxHP();
+                    
+                    cleanupSpawns();
+                    setTimeout(startSpawning, 1000);
+                    
+                    console.log(`✅ Code de triche "Contrôle des Clics" exécuté avec succès ! Nombre de clics défini à : ${newCount}`);
+                }
+            } else if (gameState.cheatPassword === 'EggFrenzy') {
+                for (let i = 0; i < 4; i++) {
+                    gameState.addEgg();
+                }
+                console.log('✅ Code de triche "Frénésie d\'Œufs" activé ! Quatre œufs magiques sont apparus simultanément !');
+            } else if (gameState.cheatPassword === 'PVHealAllExec') {
+                gameState.playerHP = gameState.maxHP;
+                console.log('✅ Code de triche "Guérison Totale" activé ! Votre santé a été entièrement restaurée !');
+            } else if (gameState.cheatPassword === 'SystemShow') {
+                gameState.showDebugInfo = !gameState.showDebugInfo;
+                console.log(`✅ Code de triche "Affichage Système" ${gameState.showDebugInfo ? 'activé' : 'désactivé'} !`);
+            } else {
+                console.log('❌ Code de triche invalide ! Vérifiez votre saisie et réessayez...');
+            }
+            
+            closeCheat();
+        };
+
+        const selectRubyBonus = (bonusId) => {
+            gameState.rubySpells = gameState.rubySpells.filter(ruby => ruby.id !== gameState.selectedRubyId);
+            gameState.applyRubyBonus(bonusId);
+            gameState.showRubyModal = false;
+            gameState.selectedRubyId = null;
+            
+            console.log(`✨ Bonus Ruby appliqué: ${bonusId}`);
+        };
+
+        const closeRubyModal = () => {
+            gameState.showRubyModal = false;
+            gameState.selectedRubyId = null;
+        };
+
+        // Ajouter la fonction manquante pour fermer le modal des statistiques
+        const closeStatsModal = () => {
+            gameState.showStatsModal = false;
+        };
+
+        const handleDragonflyClick = (event) => {
+            const clickValue = gameState.clickMultiplier;
+            gameState.updateClickCount(clickValue);
+            gameState.isGlowing = true;
+            
+            // Ajouter l'animation de clic
+            if (event) {
+                gameState.addClickAnimation(event.clientX, event.clientY, clickValue);
+            }
+            
+            setTimeout(() => {
+                gameState.isGlowing = false;
+            }, 700);
+        };
+
+        // Fonction pour formater le nombre de clics
+        const formatClickCount = (count) => {
+            if (count >= 1000000) {
+                return (count / 1000000).toFixed(1) + 'M';
+            } else if (count >= 1000) {
+                return (count / 1000).toFixed(1) + 'K';
+            }
+            return count.toLocaleString();
+        };
+
+        // Composant principal corrigé
+        const DragonflyGame = () => {
+            const [, forceUpdate] = React.useReducer(x => x + 1, 0);
+            
+            React.useEffect(() => {
+                const interval = setInterval(forceUpdate, 100);
+                
+                const timerInterval = setInterval(() => {
+                    // Gestion du multiplicateur temporaire
+                    if (gameState.multiplierTimeLeft > 0) {
+                        gameState.multiplierTimeLeft--;
+                        if (gameState.multiplierTimeLeft <= 0) {
+                            gameState.clickMultiplier = 1;
+                        }
+                    }
+                    
+                    // Gestion du cooldown du slowdown
+                    updateSlowdownCooldown();
+                    
+                    // Gestion du compte à rebours d'esquive
+                    if (gameState.dodgeTimeLeft > 0) {
+                        gameState.dodgeTimeLeft -= 100;
+                    }
+                }, 1000);
+
+                // Démarrer le système de spawn
+                startSpawning();
+                
+                return () => {
+                    clearInterval(interval);
+                    clearInterval(timerInterval);
+                    cleanupSpawns();
+                };
+            }, []);
+
+            // Surveillance des changements de niveau de transformation pour les écailles - Corrigée
+            React.useEffect(() => {
+                if (gameState.transformationLevel === 6) {
+                    console.log('⚖️ Transformation vers Azur Scales détectée - Démarrage du système d\'écailles...');
+                    if (!spawnIntervals.scales) {
+                        spawnIntervals.scales = setInterval(() => {
+                            if (Math.random() < 0.4) { // 40% de chance
+                                gameState.addScale();
+                                console.log('⚖️ Une écaille d\'Azur Scales tombe du ciel !');
+                            }
+                        }, 6000 + Math.random() * 4000); // Entre 6-10 secondes
+                    }
+                } else {
+                    if (spawnIntervals.scales) {
+                        console.log('⚖️ Arrêt du système d\'écailles (niveau inférieur à Azur Scales)');
+                        clearInterval(spawnIntervals.scales);
+                        spawnIntervals.scales = null;
+                    }
+                }
+            }, [gameState.transformationLevel]);
+
+            const dragonflyStyle = {
+                width: gameState.getSize(),
+                height: gameState.getSize()
+            };
+
+            const dragonflyClasses = [
+                'dragonfly-container',
+                gameState.getTransformationClass(),
+                gameState.isGlowing ? 'glowing' : '',
+                gameState.frozenDragonfly ? 'frozen' : ''
+            ].filter(Boolean).join(' ');
+
+            const barStyle = {
+                background: `linear-gradient(90deg, ${gameState.getHPBarColor()}, ${gameState.getHPBarColor()}cc, ${gameState.getHPBarColor()})`,
+                width: `${gameState.getHPBarWidth()}%`,
+                color: gameState.getHPBarColor()
+            };
+
+            const getEggMultiplier = () => {
+                const baseMultiplier = Math.min(gameState.clickMultiplier * 2, 8);
+                return gameState.permanentBonuses.doubleClicks ? Math.min(baseMultiplier * 2, 16) : baseMultiplier;
+            };
+
+            const hasActiveBonuses = () => {
+                return gameState.permanentBonuses.doubleClicks ||
+                       gameState.permanentBonuses.maxHPBonus > 0 ||
+                       gameState.permanentBonuses.hasRevive;
+            };
+
+            const hasCooldownBonuses = () => {
+                return gameState.permanentBonuses.slowdownActive;
+            };
+
+            const getSpawnStatus = () => {
+                return {
+                    eggs: !!spawnIntervals.eggs,
+                    rubies: !!spawnIntervals.rubies,
+                    scales: !!spawnIntervals.scales,
+                    bombs: !!spawnIntervals.bombs
+                };
+            };
+
+            const getAchievements = () => {
+                return [
+                    {
+                        id: 'click1000',
+                        icon: '🎯',
+                        name: 'Premier Millier',
+                        desc: 'Atteindre 1000 clics',
+                        unlocked: gameState.achievements.click1000
+                    },
+                    {
+                        id: 'gold100',
+                        icon: '💰',
+                        name: 'Bourse remplie',
+                        desc: 'Obtenez 100 Or',
+                        unlocked: gameState.achievements.gold100
+                    },
+                    {
+                        id: 'defense10',
+                        icon: '🛡️',
+                        name: 'Défense de Fer',
+                        desc: 'Atteignez 10 de Défense',
+                        unlocked: gameState.achievements.defense10
+                    },
+                    {
+                        id: 'attack10',
+                        icon: '⚔️',
+                        name: 'Fleuret Furieux',
+                        desc: 'Atteignez 10 d\'Attaque',
+                        unlocked: gameState.achievements.attack10
+                    },
+                    {
+                        id: 'rubies5',
+                        icon: '💎',
+                        name: 'Gemme de Convoitise',
+                        desc: 'Récoltez 5 Rubis',
+                        unlocked: gameState.achievements.rubies5
+                    },
+                    {
+                        id: 'eggs30',
+                        icon: '🥚',
+                        name: 'Une Bonne Omelette',
+                        desc: 'Cliquez sur 30 Oeufs',
+                        unlocked: gameState.achievements.eggs30
+                    }
+                ];
+            };
+
+            return (
+                <>
+                    {/* Tracker des bonus actifs - Améliorations permanentes seulement */}
+                    {hasActiveBonuses() && (
+                        <div className="bonus-tracker ui-panel">
+                            <h4>🎯 Améliorations Actives</h4>
+                            <ul>
+                                {gameState.permanentBonuses.doubleClicks && (
+                                    <li>⚡ Force décuplée (clics x2)</li>
+                                )}
+                                {gameState.permanentBonuses.maxHPBonus > 0 && (
+                                    <li>❤️ Vitalité accrue (+{gameState.permanentBonuses.maxHPBonus} PV)</li>
+                                )}
+                                {gameState.permanentBonuses.hasRevive && (
+                                    <li>🌟 Bénédiction divine</li>
+                                )}
+                            </ul>
+                        </div>
+                    )}
+
+                    {/* Nouveau tracker pour les cooldowns */}
+                    {hasCooldownBonuses() && (
+                        <div className="cooldown-tracker ui-panel">
+                            <h4>⏰ Améliorations en Cooldown</h4>
+                            <ul>
+                                {gameState.permanentBonuses.slowdownActive && (
+                                    <li>🐌 Ralentissement temporel
+                                        {gameState.frozenDragonfly ? ' (EN COURS)' : ` (${Math.max(0, gameState.permanentBonuses.slowdownCooldown)}s)`}
+                                    </li>
+                                )}
+                            </ul>
+                        </div>
+                    )}
+
+                    {/* Informations de débogage - Affichage conditionnel */}
+                    {gameState.showDebugInfo && (
+                        <div className="debug-info ui-panel">
+                            <div><strong>État du système</strong></div>
+                            <div>Œufs: {gameState.eggs.length}/4</div>
+                            <div>Rubis: {gameState.rubySpells.length}/1</div>
+                            <div>Bombes: {gameState.bombs.length}/2</div>
+                            <div>Spawn œufs: {getSpawnStatus().eggs ? 'Actif' : 'Inactif'}</div>
+                            <div>Spawn rubis: {getSpawnStatus().rubies ? 'Actif' : 'Inactif'}</div>
+                            <div>Spawn bombes: {getSpawnStatus().bombs ? 'Actif' : 'Inactif'}</div>
+                            {gameState.transformationLevel === 6 && (
+                                <div>Spawn écailles: {getSpawnStatus().scales ? 'Actif' : 'Inactif'}</div>
+                            )}
+                            <div>Niveau: {gameState.transformationLevel}</div>
+                            <div>État: {gameState.frozenDragonfly ? 'Figé' : 'Actif'}</div>
+                        </div>
+                    )}
+
+                    {/* Annonce de transformation - Repositionnée au centre en haut */}
+                    {gameState.showTransformationAnnouncement && (
+                        <div className="transformation-announcement ui-panel">
+                            <div className="transformation-title">🌟 Transformation !</div>
+                            <div className="transformation-subtitle">
+                                {gameState.getTransformationDisplayName()}
+                            </div>
+                            <div className="transformation-desc">
+                                {gameState.getTransformationDescription()}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Compteur de clics - Design épuré */}
+                    <div className="click-counter ui-panel">
+                        <span className="counter-number">{formatClickCount(gameState.clickCount)}</span>
+                        <span className="counter-label">Clics totaux</span>
+                    </div>
+
+                    {/* Nom de la libellule - Design épuré */}
+                    <div className="dragonfly-name ui-panel">
+                        <div className="name-main">
+                            {gameState.getTransformationDisplayName()}
+                        </div>
+                        {gameState.transformationLevel > 0 && (
+                            <div className="name-level">
+                                Niveau {gameState.transformationLevel}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Indicateur de multiplicateur - Design épuré */}
+                    {gameState.clickMultiplier > 1 && (
+                        <div className="multiplier-indicator ui-panel">
+                            <span className="multiplier-value">×{gameState.clickMultiplier} Boost</span>
+                            <span className="multiplier-timer">
+                                {gameState.multiplierTimeLeft}s restante{gameState.multiplierTimeLeft > 1 ? 's' : ''}
+                            </span>
+                        </div>
+                    )}
+
+                    {/* Indicateur de séquence de triche - Design épuré */}
+                    {cheatSequence.length > 0 && (
+                        <div className="cheat-indicator ui-panel">
+                            <div style={{fontSize: '10px', marginBottom: '4px', fontWeight: '600'}}>Séquence Cheat</div>
+                            <div>{cheatSequence.map(key => 
+                                key.replace('Arrow', '').replace('Key', '')
+                            ).join(' · ')} ({cheatSequence.length}/5)</div>
+                        </div>
+                    )}
+
+                    {/* Animations de clics épurées */}
+                    {gameState.clickAnimations.map(animation => (
+                        <div
+                            key={animation.id}
+                            className="click-animation"
+                            style={{
+                                left: animation.x + 'px',
+                                top: animation.y + 'px'
+                            }}
+                        >
+                            +{animation.value.replace('+', '')}
+                        </div>
+                    ))}
+
+                    {/* Barre de santé épurée */}
+                    <div className="health-bar-container ui-panel">
+                        <div className="health-label">Santé du chasseur</div>
+                        <div className="health-bar-bg">
+                            <div className="health-bar-fill" style={barStyle}></div>
+                            <div className="health-text">{gameState.playerHP} / {gameState.maxHP}</div>
+                        </div>
+                        <div className="health-level">
+                            Rang: {Math.floor(gameState.clickCount / 200) + 1} 
+                            {gameState.clickCount < 200 || (gameState.clickCount % 200) > 0 ? 
+                                ` • ${200 - (gameState.clickCount % 200)} clics pour promotion` : 
+                                ' • Rang maximum atteint'}
+                        </div>
+                    </div>
+
+                    {/* Modal Ruby Spell */}
+                    {gameState.showRubyModal && (
+                        <div className="ruby-modal">
+                            <div className="ruby-content">
+                                <div className="ruby-title">💎 Ruby Spell Découvert ! 💎</div>
+                                <div className="ruby-subtitle">
+                                    Vous avez trouvé un artefact magique rare ! Sélectionnez l'amélioration permanente de votre choix :
+                                </div>
+                                
+                                <div className="bonus-options">
+                                    {gameState.availableBonuses.map(bonus => (
+                                        <div
+                                            key={bonus.id}
+                                            className="bonus-option"
+                                            onClick={() => selectRubyBonus(bonus.id)}
+                                        >
+                                            <div className="bonus-title">{bonus.title}</div>
+                                            <div className="bonus-description">{bonus.description}</div>
+                                        </div>
+                                    ))}
+                                </div>
+                                
+                                <button 
+                                    className="cheat-button cancel"
+                                    onClick={closeRubyModal}
+                                    style={{marginTop: '20px'}}
+                                >
+                                    Annuler la Sélection
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Modal de codes de triche - Corrigée */}
+                    {gameState.showCheatInput && (
+                        <div className="cheat-modal">
+                            <div className="cheat-content">
+                                <div className="cheat-title">🎮 Console de Développement 🎮</div>
+                                <div style={{color: '#9aa0a6', marginBottom: '20px', fontSize: '16px', lineHeight: '1.5'}}>
+                                    <strong>Codes de Triche Disponibles :</strong><br/>
+                                    <br/>
+                                    • <strong>ClickControl</strong> - Définir un nombre de clics personnalisé<br/>
+                                    • <strong>EggFrenzy</strong> - Génère 4 œufs magiques instantanément<br/>
+                                    • <strong>PVHealAllExec</strong> - Restaure entièrement votre santé<br/>
+                                    • <strong>SystemShow</strong> - Affiche/cache les informations système
+                                </div>
+                                
+                                <input
+                                    type="password"
+                                    className="cheat-input"
+                                    placeholder="Entrez le code de triche..."
+                                    value={gameState.cheatPassword}
+                                    onChange={(e) => gameState.cheatPassword = e.target.value}
+                                    autoFocus
+                                />
+                                
+                                {gameState.cheatPassword === 'ClickControl' && (
+                                    <input
+                                        type="number"
+                                        className="cheat-input"
+                                        placeholder="Nombre de clics souhaité (ex: 1000)..."
+                                        value={gameState.newClickCount}
+                                        onChange={(e) => gameState.newClickCount = e.target.value}
+                                        min="0"
+                                    />
+                                )}
+                                
+                                <div className="cheat-buttons">
+                                    <button 
+                                        className="cheat-button"
+                                        onClick={submitCheat}
+                                    >
+                                        Exécuter
+                                    </button>
+                                    <button 
+                                        className="cheat-button cancel"
+                                        onClick={closeCheat}
+                                    >
+                                        Fermer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Indicateur de dégâts épuré */}
+                    {gameState.showDamageIndicator && (
+                        <div className="damage-indicator">
+                            {gameState.damageMessage || `Vous subissez ${Math.max(1, 5 - gameState.permanentBonuses.defense)} dégât${Math.max(1, 5 - gameState.permanentBonuses.defense) > 1 ? 's' : ''} !`}
+                        </div>
+                    )}
+
+                    {/* Œufs magiques - Utilisation de l'image egg_prop.png */}
+                    {gameState.eggs.map(egg => (
+                        <div
+                            key={egg.id}
+                            className="egg"
+                            style={{
+                                left: egg.x + '%',
+                                top: egg.y + '%'
+                            }}
+                            onClick={() => handleEggClick(egg.id)}
+                            title={`Œuf Magique Temporaire ! Cliquez pour obtenir un multiplicateur x${getEggMultiplier()} pendant 5 secondes !`}
+                        >
+                            <img 
+                                src="egg_prop.png" 
+                                alt="Œuf Magique"
+                                style={{
+                                    width: '100%',
+                                    height: '100%',
+                                    filter: 'drop-shadow(0 0 15px rgba(255, 215, 0, 0.8))',
+                                    border: '3px solid #daa520',
+                                    borderRadius: '50%'
+                                }}
+                                onError={(e) => {
+                                    e.target.style.display = 'none';
+                                    e.target.parentNode.innerHTML = `
+                                        <div style="
+                                            width: 100%; height: 100%;
+                                            background: linear-gradient(45deg, #fff8dc, #f0e68c, #ffd700);
+                                            border-radius: 50%;
+                                            display: flex; align-items: center; justify-content: center;
+                                            font-size: 24px; color: #fff;
+                                            text-shadow: 0 0 5px rgba(0,0,0,0.8);
+                                            border: 3px solid #daa520;
+                                            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+                                        ">🥚</div>
+                                    `;
+                                }}
+                            />
+                        </div>
+                    ))}
+
+                    {/* Ruby Spells */}
+                    {gameState.rubySpells.map(ruby => (
+                        <div
+                            key={ruby.id}
+                            className="ruby-spell"
+                            style={{
+                                left: ruby.x + '%',
+                                top: ruby.y + '%',
+                                position: 'fixed',
+                                width: '70px',
+                                height: '70px',
+                                cursor: 'pointer',
+                                zIndex: 600,
+                                animation: 'ruby-glow 3s ease-in-out infinite, ruby-rotate 2s linear infinite',
+                                transition: 'transform 0.3s'
+                            }}
+                            onClick={() => handleRubyClick(ruby.id)}
+                            title="Ruby Spell Légendaire ! Cliquez pour choisir une amélioration permanente !"
+                        >
+                            <img 
+                                src="rubyspell.png" 
+                                alt="Ruby Spell"
+                                style={{
+                                    width: '100%',
+                                    height: '100%',
+                                    borderRadius: '50%',
+                                    filter: 'drop-shadow(0 0 25px rgba(220, 20, 60, 0.8))',
+                                    border: '4px solid #ff0000'
+                                }}
+                                onError={(e) => {
+                                    e.target.style.display = 'none';
+                                    e.target.parentNode.innerHTML = `
+                                        <div style="
+                                            width: 100%; height: 100%;
+                                            background: radial-gradient(circle, #ff1493, #dc143c);
+                                            border-radius: 50%;
+                                            display: flex; align-items: center; justify-content: center;
+                                            font-size: 28px; color: #fff;
+                                            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+                                            box-shadow: 0 0 25px rgba(220, 20, 60, 0.8);
+                                            border: 4px solid #ff0000;
+                                        ">💎</div>
+                                    `;
+                                }}
+                            />
+                        </div>
+                    ))}
+
+                    {/* Libellule principale avec animations restaurées */}
+                    <div 
+                        className={dragonflyClasses}
+                        style={dragonflyStyle}
+                        onClick={(e) => handleDragonflyClick(e)}
+                        title={`${gameState.getTransformationDisplayName()} - ${gameState.getTransformationDescription()}`}
+                    >
+                        <DragonflyBody transformationLevel={gameState.transformationLevel} />
+                    </div>
+
+                    {/* Modal des statistiques */}
+                    {gameState.showStatsModal && (
+                        <div className="stats-modal">
+                            <div className="stats-content">
+                                <div className="stats-title">📊 Statistiques du Joueur</div>
+                                
+                                <div className="stats-grid">
+                                    <div className="stats-section">
+                                        <h3>⚔️ Combat</h3>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Attaque:</span>
+                                            <span className="stat-value">{gameState.getAttackPower()}</span>
+                                        </div>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Défense:</span>
+                                            <span className="stat-value">{gameState.permanentBonuses.defense}</span>
+                                        </div>
+                                        <div className="stat-item">
+                                            <span className="stat-label">PV Max:</span>
+                                            <span className="stat-value">{gameState.maxHP}</span>
+                                        </div>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Dégâts subis:</span>
+                                            <span className="stat-value">{gameState.stats.totalDamageTaken}</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="stats-section">
+                                        <h3>💰 Ressources</h3>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Or:</span>
+                                            <span className="stat-value">{gameState.gold}</span>
+                                        </div>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Clics totaux:</span>
+                                            <span className="stat-value">{gameState.clickCount.toLocaleString()}</span>
+                                        </div>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Œufs collectés:</span>
+                                            <span className="stat-value">{gameState.stats.totalEggsCollected}</span>
+                                        </div>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Rubis collectés:</span>
+                                            <span className="stat-value">{gameState.stats.totalRubiesCollected}</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="stats-section">
+                                        <h3>🏆 Progression</h3>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Niveau actuel:</span>
+                                            <span className="stat-value">{gameState.transformationLevel}</span>
+                                        </div>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Transformations:</span>
+                                            <span className="stat-value">{gameState.stats.transformationsUnlocked}/6</span>
+                                        </div>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Meilleur multiplicateur:</span>
+                                            <span className="stat-value">x{gameState.stats.highestMultiplier}</span>
+                                        </div>
+                                        <div className="stat-item">
+                                            <span className="stat-label">Coffres ouverts:</span>
+                                            <span className="stat-value">{gameState.stats.chestsOpened}</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="stats-section">
+                                        <h3>🎖️ Succès ({getAchievements().filter(a => a.unlocked).length}/{getAchievements().length})</h3>
+                                        <div className="achievements-grid">
+                                            {getAchievements().map(achievement => (
+                                                <div
+                                                    key={achievement.id}
+                                                    className={`achievement ${achievement.unlocked ? 'unlocked' : 'locked'}`}
+                                                    title={achievement.desc}
+                                                >
+                                                    <div className="achievement-icon">{achievement.icon}</div>
+                                                    <div className="achievement-name">{achievement.name}</div>
+                                                    <div className="achievement-desc">{achievement.desc}</div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button className="stats-close-button" onClick={closeStatsModal}>
+                                    Fermer (S)
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </>
+            );
+        };
+
+        // Composant libellule avec couleurs dynamiques et ailes de papillon pour Azur Scales
+        const DragonflyBody = ({ transformationLevel }) => {
+            const getBodyColors = () => {
+                switch(transformationLevel) {
+                    case 1: // Fasting Fly - Gray
+                        return {
+                            body: "#808080",
+                            segments: "#696969",
+                            eyes: "#a9a9a9",
+                            wings: "#d3d3d3",
+                            wingFill: "rgba(211, 211, 211, 0.4)"
+                        };
+                    case 2: // Dashing Fly - Yellow
+                        return {
+                            body: "#ffd700",
+                            segments: "#ffed4e",
+                            eyes: "#ff8c00",
+                            wings: "#ffff8f",
+                            wingFill: "rgba(255, 255, 143, 0.5)"
+                        };
+                    case 3: // Bolting Zap - Orange
+                        return {
+                            body: "#ff4500",
+                            segments: "#ff6347",
+                            eyes: "#ff0000",
+                            wings: "#ffa500",
+                            wingFill: "rgba(255, 165, 0, 0.6)"
+                        };
+                    case 4: // Silver Shine - Argenté brillant
+                        return {
+                            body: "#c0c0c0",
+                            segments: "#e6e6fa",
+                            eyes: "#f0f8ff",
+                            wings: "#dcdcdc",
+                            wingFill: "rgba(220, 220, 220, 0.7)"
+                        };
+                    case 5: // Crimson Dragon - Rouge
+                        return {
+                            body: "#dc143c",
+                            segments: "#b22222",
+                            eyes: "#ff0000",
+                            wings: "#dc143c",
+                            wingFill: "rgba(220, 20, 60, 0.6)"
+                        };
+                    case 6: // Azur Scales - Bleu brillant
+                        return {
+                            body: "#00bfff",
+                            segments: "#87ceeb",
+                            eyes: "#1e90ff",
+                            wings: "#00bfff",
+                            wingFill: "rgba(0, 191, 255, 0.6)"
+                        };
+                    default: // Normal - Bleu clair
+                        return {
+                            body: "#a2d2ff",
+                            segments: "#bde0fe",
+                            eyes: "#ff6b6b",
+                            wings: "#cdeaff",
+                            wingFill: "rgba(205, 234, 255, 0.5)"
+                        };
+                }
+            };
+
+            const colors = getBodyColors();
+
+            return (
+                <svg viewBox="0 0 200 200" style={{ overflow: 'visible' }}>
+                    <g id="dragonfly-body">
+                        <path d="M 100 100 L 100 160" stroke={colors.body} strokeWidth="3" strokeLinecap="round" />
+                        <circle cx="100" cy="110" r="2" fill={colors.segments} />
+                        <circle cx="100" cy="120" r="2" fill={colors.segments} />
+                        <circle cx="100" cy="130" r="2" fill={colors.segments} />
+                        <circle cx="100" cy="140" r="2" fill={colors.segments} />
+                        <circle cx="100" cy="150" r="2" fill={colors.segments} />
+                        <circle cx="100" cy="95" r="5" fill={colors.body} />
+                        <circle cx="97" cy="93" r="2" fill={colors.eyes} />
+                        <circle cx="103" cy="93" r="2" fill={colors.eyes} />
+                        <path d="M 97 90 L 95 85" stroke={colors.body} strokeWidth="1" strokeLinecap="round" />
+                        <path d="M 103 90 L 105 85" stroke={colors.body} strokeWidth="1" strokeLinecap="round" />
+                    </g>
+                    
+                    <g id="wings" stroke={colors.wings} strokeWidth="1.5" fill={colors.wingFill}>
+                        {/* Ailes de papillon pour Azur Scales (niveau 6) */}
+                        {transformationLevel === 6 ? (
+                            <>
+                                {/* Ailes supérieures de papillon */}
+                                <path className="dragonfly-wing wing-top-left" d="M 100 100 Q 70 75, 30 85 Q 15 90, 20 105 Q 25 120, 45 115 Q 75 105, 100 105 Z" />
+                                <path className="dragonfly-wing wing-top-right" d="M 100 100 Q 130 75, 170 85 Q 185 90, 180 105 Q 175 120, 155 115 Q 125 105, 100 105 Z" />
+                                
+                                {/* Ailes inférieures de papillon - plus petites et arrondies */}
+                                <path className="dragonfly-wing wing-bottom-left" d="M 100 105 Q 80 125, 50 130 Q 35 135, 40 145 Q 45 155, 65 150 Q 85 140, 100 110 Z" />
+                                <path className="dragonfly-wing wing-bottom-right" d="M 100 105 Q 120 125, 150 130 Q 165 135, 160 145 Q 155 155, 135 150 Q 115 140, 100 110 Z" />
+                                
+                                {/* Motifs sur les ailes de papillon */}
+                                <circle cx="60" cy="95" r="8" fill="rgba(0, 191, 255, 0.3)" stroke={colors.wings} strokeWidth="1"/>
+                                <circle cx="140" cy="95" r="8" fill="rgba(0, 191, 255, 0.3)" stroke={colors.wings} strokeWidth="1"/>
+                                <circle cx="70" cy="135" r="5" fill="rgba(135, 206, 235, 0.4)" stroke={colors.wings} strokeWidth="1"/>
+                                <circle cx="130" cy="135" r="5" fill="rgba(135, 206, 235, 0.4)" stroke={colors.wings} strokeWidth="1"/>
+                            </>
+                        ) : (
+                            <>
+                                {/* Ailes de libellule classiques pour les autres niveaux */}
+                                <path className="dragonfly-wing wing-top-left" d="M 100 100 Q 60 80, 20 90 Q 15 95, 25 100 Q 65 95, 100 105 Z" />
+                                <path className="dragonfly-wing wing-bottom-left" d="M 100 110 Q 60 130, 20 120 Q 15 115, 25 110 Q 65 115, 100 105 Z" />
+                                <path className="dragonfly-wing wing-top-right" d="M 100 100 Q 140 80, 180 90 Q 185 95, 175 100 Q 135 95, 100 105 Z" />
+                                <path className="dragonfly-wing wing-bottom-right" d="M 100 110 Q 140 130, 180 120 Q 185 115, 175 110 Q 135 115, 100 105 Z" />
+                                
+                                {/* Troisième paire d'ailes pour Crimson Dragon */}
+                                {transformationLevel === 5 && (
+                                    <>
+                                        <path className="dragonfly-wing wing-middle-left" d="M 100 105 Q 70 90, 35 95 Q 30 100, 40  105 Q 75 100, 100 110 Z" />
+                                        <path className="dragonfly-wing wing-middle-right" d="M 100 105 Q 130 90, 165 95 Q 170 100, 160 105 Q 125 100, 100 110 Z" />
+                                    </>
+                                )}
+                            </>
+                        )}
+                    </g>
+                </svg>
+            );
+        };
+
+        // Rendu de l'application
+        const container = document.getElementById('root');
+        if (container) {
+            const root = ReactDOM.createRoot(container);
+            root.render(React.createElement(DragonflyGame));
+        }
+    </script>
+</body>
+</html>

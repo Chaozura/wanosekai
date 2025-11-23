@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personnages - WNS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="clair.css" id="clair-css">
+    <link rel="stylesheet" href="darkmode.css" id="darkmode-css" disabled>
+    <link rel="stylesheet" href="bluemode.css" id="bluemode-css" disabled>
+    <link rel="stylesheet" href="greenmode.css" id="greenmode-css" disabled>
+</head>
+<body>
+    <!-- Header with search and color mode -->
+    <div class="top-header">
+        <form id="searchForm" class="search-container">
+            <input type="text" id="searchInput" placeholder="Rechercher un chapitre ou personnage..." autocomplete="off">
+            <div id="autocomplete-list" class="autocomplete-list"></div>
+        </form>
+        
+        <div class="color-mode-container">
+            <button id="colorModeBtn" class="color-mode-btn">Mode</button>
+            <div id="colorModeList" class="color-mode-list">
+                <div class="color-mode-option" data-mode="light">Clair</div>
+                <div class="color-mode-option" data-mode="dark">Sombre</div>
+                <div class="color-mode-option" data-mode="blue">Bleu</div>
+                <div class="color-mode-option" data-mode="green">Vert</div>
+                <div class="color-mode-option" data-mode="auto">Auto</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Spoiler Warning -->
+        <div class="spoiler-warning">
+            <div class="warning-header">
+                <span>⚠️ Attention Spoilers !</span>
+                <button id="toggleWarning" class="warning-toggle">▼</button>
+            </div>
+            <div class="warning-content" id="warningContent">
+                Les pages de personnages contiennent des spoilers. Il est recommandé de lire les chapitres de WNS avant de consulter les informations des personnages.
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="main-title">Liste des Personnages</h1>
+        </header>
+        
+        <div class="characters-list">
+            <a href="Akuen.html" class="character-item">
+                <span class="character-name">Akuen Sinshi</span>
+            </a>
+            <a href="kutai.html" class="character-item">
+                <span class="character-name">Kutai Sinshi</span>
+            </a>
+            <a href="chyuji.html" class="character-item">
+                <span class="character-name">Chyuji Kuniharu</span>
+            </a>
+            <a href="ataki.html" class="character-item">
+                <span class="character-name">Ataki Harudi</span>
+            </a>
+            <a href="ainia.html" class="character-item">
+                <span class="character-name">Ainia Hyoku</span>
+            </a>
+        </div>
+        
+        <div class="back-nav">
+            <a href="index.html" class="nav-link">Retour à l'accueil</a>
+            <a href="abilities.html" class="nav-link">Pouvoirs</a>
+        </div>
+    </div>
+
+    <style>
+    /* Top header styles - matching other pages */
+    .top-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+        background: var(--bg-color, #fff);
+        border-bottom: 1px solid var(--border-color, #e0e0e0);
+        gap: 2rem;
+    }
+    
+    .search-container {
+        position: relative;
+        flex: 1;
+        max-width: 400px;
+    }
+    
+    #searchInput {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--accent-color, #e74c3c);
+        border-radius: 25px;
+        font-size: 1rem;
+        outline: none;
+        background: var(--input-bg, #fff);
+        color: var(--text-color, #333);
+        transition: all 0.3s ease;
+    }
+    
+    #searchInput:focus {
+        box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        border-color: var(--accent-hover, #c0392b);
+    }
+    
+    .autocomplete-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-color, #fff);
+        border: 1px solid var(--border-color, #ddd);
+        border-radius: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 1001;
+        display: none;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .autocomplete-list div {
+        padding: 0.4em 1em;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        color: var(--text-color, #333);
+    }
+    
+    .autocomplete-list div:hover {
+        background: var(--hover-bg, #f5f5f5);
+    }
+    
+    .color-mode-container {
+        position: relative;
+    }
+    
+    .color-mode-btn {
+        background: var(--accent-color, #e74c3c);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        min-width: 80px;
+    }
+    
+    .color-mode-btn:hover {
+        background: var(--accent-hover, #c0392b);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .color-mode-list {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--bg-color, #fff);
+        border: 1px solid var(--border-color, #ddd);
+        border-radius: 8px;
+        min-width: 120px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        z-index: 1001;
+        display: none;
+        margin-top: 0.5rem;
+    }
+    
+    .color-mode-option {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        color: var(--text-color, #333);
+    }
+    
+    .color-mode-option:hover {
+        background: var(--hover-bg, #f5f5f5);
+    }
+    
+    .color-mode-option:first-child {
+        border-radius: 8px 8px 0 0;
+    }
+    
+    .color-mode-option:last-child {
+        border-radius: 0 0 8px 8px;
+    }
+    
+    /* Page content */
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 6rem 2rem 2rem;
+    }
+    
+    /* Spoiler Warning */
+    .spoiler-warning {
+        background: var(--bg-color, #fff);
+        border: 2px solid var(--accent-color, #e74c3c);
+        border-radius: 10px;
+        margin-bottom: 3rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .warning-header {
+        background: var(--accent-color, #e74c3c);
+        color: white;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+    }
+    
+    .warning-toggle {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        transition: background 0.2s ease;
+    }
+    
+    .warning-toggle:hover {
+        background: rgba(255,255,255,0.2);
+    }
+    
+    .warning-content {
+        padding: 1rem;
+        line-height: 1.6;
+        color: var(--text-color, #333);
+    }
+    
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+        color: var(--accent-color, #e74c3c);
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .characters-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .character-item {
+        display: flex;
+        align-items: center;
+        background: var(--bg-color, #fff);
+        border: 2px solid var(--accent-color, #e74c3c);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .character-item:hover {
+        transform: translateX(10px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        border-color: var(--accent-hover, #c0392b);
+    }
+    
+    .character-name {
+        color: var(--text-color, #333);
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+    
+    .back-nav {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .nav-link {
+        background: var(--accent-color, #e74c3c);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        border: 2px solid var(--accent-color, #e74c3c);
+    }
+    
+    .nav-link:hover {
+        background: var(--accent-hover, #c0392b);
+        border-color: var(--accent-hover, #c0392b);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    /* Dark mode adaptations */
+    .dark-mode .top-header {
+        background: var(--bg-color, #1a1a2e);
+        border-bottom-color: #333;
+    }
+    
+    .dark-mode #searchInput {
+        background: #232d3b;
+        color: #e0d8f6;
+        border-color: #c800a1;
+    }
+    
+    .dark-mode #searchInput:focus {
+        box-shadow: 0 0 0 3px rgba(200, 0, 161, 0.1);
+        border-color: #a0007d;
+    }
+    
+    .dark-mode .autocomplete-list {
+        background: #232d3b;
+        border-color: #444;
+    }
+    
+    .dark-mode .autocomplete-list div {
+        color: #e0d8f6;
+    }
+    
+    .dark-mode .autocomplete-list div:hover {
+        background: #333;
+    }
+    
+    .dark-mode .color-mode-btn {
+        background: #c800a1;
+    }
+    
+    .dark-mode .color-mode-btn:hover {
+        background: #a0007d;
+    }
+    
+    .dark-mode .color-mode-list {
+        background: #232d3b;
+        border-color: #444;
+    }
+    
+    .dark-mode .color-mode-option {
+        color: #e0d8f6;
+    }
+    
+    .dark-mode .color-mode-option:hover {
+        background: #333;
+    }
+    
+    .dark-mode .spoiler-warning {
+        background: #232d3b;
+        border-color: #c800a1;
+    }
+    
+    .dark-mode .warning-header {
+        background: #c800a1;
+    }
+    
+    .dark-mode .warning-content {
+        color: #e0d8f6;
+    }
+    
+    .dark-mode .main-title {
+        color: #c800a1;
+    }
+    
+    .dark-mode .character-item {
+        background: #232d3b;
+        border-color: #c800a1;
+    }
+    
+    .dark-mode .character-name {
+        color: #e0d8f6;
+    }
+    
+    .dark-mode .nav-link {
+        background: #c800a1;
+        border-color: #c800a1;
+    }
+    
+    .dark-mode .nav-link:hover {
+        background: #a0007d;
+        border-color: #a0007d;
+    }
+    
+    /* Blue mode adaptations */
+    .bluemode .top-header {
+        background: var(--bg-color, #0c1633);
+        border-bottom-color: #1a2980;
+    }
+    
+    .bluemode #searchInput {
+        background: #11235a;
+        color: #eaf6fb;
+        border-color: #185adb;
+    }
+    
+    .bluemode #searchInput:focus {
+        box-shadow: 0 0 0 3px rgba(24, 90, 219, 0.1);
+        border-color: #1248b3;
+    }
+    
+    .bluemode .color-mode-btn {
+        background: #185adb;
+    }
+    
+    .bluemode .color-mode-btn:hover {
+        background: #1248b3;
+    }
+    
+    .bluemode .spoiler-warning {
+        background: #11235a;
+        border-color: #185adb;
+    }
+    
+    .bluemode .warning-header {
+        background: #185adb;
+    }
+    
+    .bluemode .warning-content {
+        color: #eaf6fb;
+    }
+    
+    .bluemode .main-title {
+        color: #185adb;
+    }
+    
+    .bluemode .character-item {
+        background: #11235a;
+        border-color: #185adb;
+    }
+    
+    .bluemode .character-name {
+        color: #eaf6fb;
+    }
+    
+    .bluemode .nav-link {
+        background: #185adb;
+        border-color: #185adb;
+    }
+    
+    .bluemode .nav-link:hover {
+        background: #1248b3;
+        border-color: #1248b3;
+    }
+    
+    /* Green mode adaptations */
+    .greenmode .top-header {
+        background: var(--bg-color, #e0f2f1);
+        border-bottom-color: #b2dfdb;
+    }
+    
+    .greenmode #searchInput {
+        background: #E8F4E5;
+        color: #046307;
+        border-color: #2ecc71;
+    }
+    
+    .greenmode #searchInput:focus {
+        box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1);
+        border-color: #27ae60;
+    }
+    
+    .greenmode .color-mode-btn {
+        background: #2ecc71;
+    }
+    
+    .greenmode .color-mode-btn:hover {
+        background: #27ae60;
+    }
+    
+    .greenmode .spoiler-warning {
+        background: #E8F4E5;
+        border-color: #2ecc71;
+    }
+    
+    .greenmode .warning-header {
+        background: #2ecc71;
+    }
+    
+    .greenmode .warning-content {
+        color: #046307;
+    }
+    
+    .greenmode .main-title {
+        color: #2ecc71;
+    }
+    
+    .greenmode .character-item {
+        background: #E8F4E5;
+        border-color: #2ecc71;
+    }
+    
+    .greenmode .character-name {
+        color: #046307;
+    }
+    
+    .greenmode .nav-link {
+        background: #2ecc71;
+        border-color: #2ecc71;
+    }
+    
+    .greenmode .nav-link:hover {
+        background: #27ae60;
+        border-color: #27ae60;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .top-header {
+            flex-direction: column;
+            gap: 1rem;
+            padding: 0.75rem;
+        }
+        
+        .search-container {
+            max-width: 100%;
+        }
+        
+        .container {
+            padding-top: 8rem;
+        }
+        
+        .main-title {
+            font-size: 2rem;
+        }
+        
+        .characters-list {
+            max-width: 100%;
+        }
+        
+        .character-item {
+            padding: 0.6rem 0.8rem;
+        }
+        
+        .character-name {
+            font-size: 1rem;
+        }
+        
+        .back-nav {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .top-header {
+            gap: 0.75rem;
+            padding: 0.5rem;
+        }
+        
+        .container {
+            padding-top: 9rem;
+        }
+    }
+    </style>
+
+    <!-- Scripts -->
+    <script src="search.js"></script>
+    <script>
+    // Color mode functionality
+    const clairModeCss = document.getElementById('clair-css');
+    const darkModeCss = document.getElementById('darkmode-css');
+    const blueModeCss = document.getElementById('bluemode-css');
+    const greenModeCss = document.getElementById('greenmode-css');
+    const colorModeBtn = document.getElementById('colorModeBtn');
+    const colorModeList = document.getElementById('colorModeList');
+    
+    function setColorMode(mode) {
+      if (mode === 'dark') {
+        clairModeCss && clairModeCss.setAttribute('disabled', 'disabled');
+        darkModeCss && darkModeCss.removeAttribute('disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.add('dark-mode');
+        document.body.classList.remove('bluemode', 'greenmode');
+        localStorage.setItem('wns-colormode', 'dark');
+      } else if (mode === 'blue') {
+        clairModeCss && clairModeCss.setAttribute('disabled', 'disabled');
+        blueModeCss && blueModeCss.removeAttribute('disabled');
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode', 'greenmode');
+        document.body.classList.add('bluemode');
+        localStorage.setItem('wns-colormode', 'blue');
+      } else if (mode === 'green') {
+        clairModeCss && clairModeCss.setAttribute('disabled', 'disabled');
+        greenModeCss && greenModeCss.removeAttribute('disabled');
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode', 'bluemode');
+        document.body.classList.add('greenmode');
+        localStorage.setItem('wns-colormode', 'green');
+      } else if (mode === 'light') {
+        clairModeCss && clairModeCss.removeAttribute('disabled');
+        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
+        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
+        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
+        document.body.classList.remove('dark-mode', 'bluemode', 'greenmode');
+        localStorage.setItem('wns-colormode', 'light');
+      } else if (mode === 'auto') {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          setColorMode('dark');
+        } else {
+          setColorMode('light');
+        }
+        localStorage.setItem('wns-colormode', 'auto');
+      }
+    }
+    
+    if (colorModeBtn) {
+      colorModeBtn.addEventListener('click', function() {
+        if (colorModeList) {
+          colorModeList.style.display = colorModeList.style.display === 'block' ? 'none' : 'block';
+        }
+      });
+    }
+    
+    document.addEventListener('click', function(e) {
+      if (colorModeBtn && colorModeList && !colorModeBtn.contains(e.target) && !colorModeList.contains(e.target)) {
+        colorModeList.style.display = 'none';
+      }
+    });
+    
+    if (colorModeList) {
+      colorModeList.querySelectorAll('.color-mode-option').forEach(function(opt) {
+        opt.addEventListener('click', function() {
+          setColorMode(this.getAttribute('data-mode'));
+          colorModeList.style.display = 'none';
+        });
+      });
+    }
+    
+    (function() {
+      let mode = localStorage.getItem('wns-colormode');
+      if (!mode || mode === 'auto') {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          setColorMode('dark');
+        } else {
+          setColorMode('light');
+        }
+      } else {
+        setColorMode(mode);
+      }
+    })();
+    
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+      if (localStorage.getItem('wns-colormode') === 'auto') {
+        setColorMode('auto');
+      }
+    });
+
+    // Spoiler warning toggle
+    const toggleWarningBtn = document.getElementById('toggleWarning');
+    const warningContent = document.getElementById('warningContent');
+
+    toggleWarningBtn.addEventListener('click', function() {
+      if (warningContent.style.display === 'none') {
+        warningContent.style.display = 'block';
+        toggleWarningBtn.textContent = '▼';
+        localStorage.setItem('wns-warning-state', 'open');
+      } else {
+        warningContent.style.display = 'none';
+        toggleWarningBtn.textContent = '▲';
+        localStorage.setItem('wns-warning-state', 'closed');
+      }
+    });
+
+    // Load previous warning state
+    (function() {
+      const state = localStorage.getItem('wns-warning-state');
+      if (state === 'closed') {
+        warningContent.style.display = 'none';
+        toggleWarningBtn.textContent = '▲';
+      }
+    })();
+    </script>
+    <script src="color-shortcut.js"></script>
+    <script src="global.js"></script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personnages & Pouvoirs - WNS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="clair.css" id="clair-css">
+    <link rel="stylesheet" href="darkmode.css" id="darkmode-css" disabled>
+    <link rel="stylesheet" href="bluemode.css" id="bluemode-css" disabled>
+    <link rel="stylesheet" href="greenmode.css" id="greenmode-css" disabled>
+</head>
+<body>
+    <!-- Header with search and color mode -->
+    <div class="top-header">
+        <form id="searchForm" class="search-container">
+            <input type="text" id="searchInput" placeholder="Rechercher un chapitre ou personnage..." autocomplete="off">
+            <div id="autocomplete-list" class="autocomplete-list"></div>
+        </form>
+        
+        <div class="color-mode-container">
+            <button id="colorModeBtn" class="color-mode-btn">Mode</button>
+            <div id="colorModeList" class="color-mode-list">
+                <div class="color-mode-option" data-mode="light">Clair</div>
+                <div class="color-mode-option" data-mode="dark">Sombre</div>
+                <div class="color-mode-option" data-mode="blue">Bleu</div>
+                <div class="color-mode-option" data-mode="green">Vert</div>
+                <div class="color-mode-option" data-mode="auto">Auto</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="page-header">
+            <h1 class="main-title">Personnages & Pouvoirs</h1>
+            <p class="page-subtitle">Découvrez les éléments et abilités du monde de WNS</p>
+        </header>
+        
+        <div class="elements-grid">
+            <a href="feu.html" class="element-card fire">
+                <div class="element-icon">🔥</div>
+                <h3>Feu</h3>
+            </a>
+            
+            <a href="glace.html" class="element-card ice">
+                <div class="element-icon">❄️</div>
+                <h3>Glace</h3>
+            </a>
+            
+            <a href="nature.html" class="element-card nature">
+                <div class="element-icon">🌿</div>
+                <h3>Nature</h3>
+            </a>
+            
+            <a href="terre.html" class="element-card earth">
+                <div class="element-icon">🌍</div>
+                <h3>Terre</h3>
+            </a>
+            
+            <a href="electricite.html" class="element-card electric">
+                <div class="element-icon">⚡</div>
+                <h3>Électricité</h3>
+            </a>
+            
+            <a href="eau.html" class="element-card water">
+                <div class="element-icon">💧</div>
+                <h3>Eau</h3>
+            </a>
+            
+            <a href="air.html" class="element-card air">
+                <div class="element-icon">💨</div>
+                <h3>Air</h3>
+            </a>
+            
+            <a href="tenebres.html" class="element-card darkness">
+                <div class="element-icon">🌑</div>
+                <h3>Ténèbres</h3>
+            </a>
+        </div>
+ 
+        <div class="back-nav">
+            <a href="index.html" class="nav-link">Retour à l'accueil</a>
+            <a href="listechap.html" class="nav-link">Liste des chapitres</a>
+        </div>
+    </div>
+
+    <style>
+    /* Top header styles - matching other pages */
+    .top-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+        background: var(--bg-color, #fff);
+        border-bottom: 1px solid var(--border-color, #e0e0e0);
+        gap: 2rem;
+    }
+    
+    .search-container {
+        position: relative;
+        flex: 1;
+        max-width: 400px;
+    }
+    
+    #searchInput {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--accent-color, #e74c3c);
+        border-radius: 25px;
+        font-size: 1rem;
+        outline: none;
+        background: var(--input-bg, #fff);
+        color: var(--text-color, #333);
+        transition: all 0.3s ease;
+    }
+    
+    #searchInput:focus {
+        box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        border-color: var(--accent-hover, #c0392b);
+    }
+    
+    .autocomplete-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-color, #fff);
+        border: 1px solid var(--border-color, #ddd);
+        border-radius: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 1001;
+        display: none;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .autocomplete-list div {
+        padding: 0.4em 1em;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    
+    .autocomplete-list div:hover {
+        background: var(--hover-bg, #f5f5f5);
+    }
+    
+    .color-mode-container {
+        position: relative;
+    }
+    
+    .color-mode-btn {
+        background: var(--accent-color, #e74c3c);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        min-width: 80px;
+    }
+    
+    .color-mode-btn:hover {
+        background: var(--accent-hover, #c0392b);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .color-mode-list {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--bg-color, #fff);
+        border: 1px solid var(--border-color, #ddd);
+        border-radius: 8px;
+        min-width: 120px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        z-index: 1001;
+        display: none;
+        margin-top: 0.5rem;
+    }
+    
+    .color-mode-option {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        color: var(--text-color, #333);
+    }
+    
+    .color-mode-option:hover {
+        background: var(--hover-bg, #f5f5f5);
+    }
+    
+    .color-mode-option:first-child {
+        border-radius: 8px 8px 0 0;
+    }
+    
+    .color-mode-option:last-child {
+        border-radius: 0 0 8px 8px;
+    }
+    
+    /* Page content */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 6rem 2rem 2rem;
+    }
+    
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+        color: var(--accent-color, #e74c3c);
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .page-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-color, #666);
+        font-style: italic;
+    }
+    
+    .elements-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+    
+    .element-card {
+        background: var(--bg-color, #fff);
+        border: 2px solid var(--accent-color, #e74c3c);
+        border-radius: 10px;
+        padding: 1.5rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    
+    .element-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    .element-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .element-card h3 {
+        color: var(--text-color, #333);
+        margin: 0;
+        font-size: 1.5rem;
+    }
+    
+    /* Remove the p element styles since descriptions are removed */
+    
+    /* Element-specific colors */
+    .fire { border-color: #e74c3c; }
+    .fire:hover { border-color: #c0392b; }
+    
+    .ice { border-color: #3498db; }
+    .ice:hover { border-color: #2980b9; }
+    
+    .nature { border-color: #27ae60; }
+    .nature:hover { border-color: #229954; }
+    
+    .earth { border-color: #8b4513; }
+    .earth:hover { border-color: #734038; }
+    
+    .electric { border-color: #f1c40f; }
+    .electric:hover { border-color: #e6b800; }
+    
+    .water { border-color: #1abc9c; }
+    .water:hover { border-color: #17a085; }
+    
+    .air { border-color: #9b59b6; }
+    .air:hover { border-color: #8e44ad; }
+    
+    .darkness { border-color: #34495e; }
+    .darkness:hover { border-color: #2c3e50; }
+    
+    .magic-system-info {
+        background: var(--bg-color, #fff);
+        border: 2px solid var(--accent-color, #e74c3c);
+        border-radius: 10px;
+        padding: 2rem;
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+    
+    .magic-system-info h2 {
+        color: var(--accent-color, #e74c3c);
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .magic-system-info p {
+        color: var(--text-color, #333);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+    
+    .back-nav {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .nav-link {
+        background: var(--accent-color, #e74c3c);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        border: 2px solid var(--accent-color, #e74c3c);
+    }
+    
+    .nav-link:hover {
+        background: var(--accent-hover, #c0392b);
+        border-color: var(--accent-hover, #c0392b);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    /* Adaptations pour les thèmes */
+    .dark-mode .character-card {
+        background: #232d3b;
+        border-color: #c800a1;
+    }
+    
+    .dark-mode .character-card h3 {
+        color: #c800a1;
+        border-bottom-color: #c800a1;
+    }
+    
+    .dark-mode .character-info p {
+        color: #e0d8f6;
+    }
+    
+    .dark-mode .character-info strong {
+        color: #c800a1;
+    }
+    
+    .dark-mode .magic-system {
+        background: #1a2332;
+        border-color: #c800a1;
+    }
+    
+    .dark-mode .magic-system h2 {
+        color: #c800a1;
+    }
+    
+    .dark-mode .magic-system li {
+        background: #232d3b;
+        border-color: #3a4a5c;
+    }
+    
+    .bluemode .character-card {
+        background: #11235a;
+        border-color: #185adb;
+    }
+    
+    .bluemode .character-card h3 {
+        color: #185adb;
+        border-bottom-color: #185adb;
+    }
+    
+    .bluemode .character-info p {
+        color: #eaf6fb;
+    }
+    
+    .bluemode .character-info strong {
+        color: #185adb;
+    }
+    
+    .bluemode .magic-system {
+        background: #1a2f65;
+        border-color: #185adb;
+    }
+    
+    .bluemode .magic-system h2 {
+        color: #185adb;
+    }
+    
+    .bluemode .magic-system li {
+        background: #11235a;
+        border-color: #2a4f85;
+    }
+    
+    .greenmode .character-card {
+        background: #E8F4E5;
+        border-color: #2ecc71;
+    }
+    
+    .greenmode .character-card h3 {
+        color: #2ecc71;
+        border-bottom-color: #2ecc71;
+    }
+    
+    .greenmode .character-info p {
+        color: #046307;
+    }
+    
+    .greenmode .character-info strong {
+        color: #27ae60;
+    }
+    
+    .greenmode .magic-system {
+        background: #f0f8ed;
+        border-color: #2ecc71;
+    }
+    
+    .greenmode .magic-system h2 {
+        color: #2ecc71;
+    }
+    
+    .greenmode .magic-system li {
+        background: #E8F4E5;
+        border-color: #c8e6c9;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .top-header {
+            flex-direction: column;
+            gap: 1rem;
+            padding: 0.75rem;
+        }
+        
+        .search-container {
+            max-width: 100%;
+        }
+        
+        .container {
+            padding-top: 8rem;
+        }
+        
+        .main-title {
+            font-size: 2rem;
+        }
+        
+        .elements-grid {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+        
+        .back-nav {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .top-header {
+            gap: 0.75rem;
+            padding: 0.5rem;
+        }
+        
+        .container {
+            padding-top: 9rem;
+        }
+    }
+    </style>
+
+    <!-- Scripts -->
+    <script src="search.js"></script>
+    <script>
+    (function() {
+      function setColorMode(mode) {
+        const root = document.documentElement;
+        
+        if (mode === 'dark') {
+          root.style.setProperty('--bg-color', '#121212');
+          root.style.setProperty('--text-color', '#e0e0e0');
+          root.style.setProperty('--accent-color', '#bb86fc');
+          root.style.setProperty('--accent-hover', '#9b59b6');
+          root.style.setProperty('--input-bg', '#1e1e1e');
+          root.style.setProperty('--border-color', '#333');
+          root.style.setProperty('--hover-bg', '#2c2c2c');
+        } else if (mode === 'blue') {
+          root.style.setProperty('--bg-color', '#11235a');
+          root.style.setProperty('--text-color', '#eaf6fb');
+          root.style.setProperty('--accent-color', '#185adb');
+          root.style.setProperty('--accent-hover', '#157abf');
+          root.style.setProperty('--input-bg', '#1a2f65');
+          root.style.setProperty('--border-color', '#2a4f85');
+          root.style.setProperty('--hover-bg', '#1c2a78');
+        } else if (mode === 'green') {
+          root.style.setProperty('--bg-color', '#E8F4E5');
+          root.style.setProperty('--text-color', '#046307');
+          root.style.setProperty('--accent-color', '#2ecc71');
+          root.style.setProperty('--accent-hover', '#27ae60');
+          root.style.setProperty('--input-bg', '#f0f8ed');
+          root.style.setProperty('--border-color', '#c8e6c9');
+          root.style.setProperty('--hover-bg', '#d1e7dd');
+        } else {
+          root.style.setProperty('--bg-color', '#fff');
+          root.style.setProperty('--text-color', '#333');
+          root.style.setProperty('--accent-color', '#e74c3c');
+          root.style.setProperty('--accent-hover', '#c0392b');
+          root.style.setProperty('--input-bg', '#fff');
+          root.style.setProperty('--border-color', '#ddd');
+          root.style.setProperty('--hover-bg', '#f5f5f5');
+        }
+        
+        // Update color mode button text
+        const colorModeBtn = document.getElementById('colorModeBtn');
+        colorModeBtn.innerText = mode.charAt(0).toUpperCase() + mode.slice(1);
+        
+        // Show color mode list on button click
+        const colorModeList = document.getElementById('colorModeList');
+        colorModeList.style.display = 'none';
+      }
+      
+      // Load saved color mode or system preference
+      const savedMode = localStorage.getItem('wns-colormode');
+      if (!savedMode) {
+        // No saved mode, use system preference
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          setColorMode('dark');
+        } else {
+          setColorMode('light');
+        }
+      } else {
+        setColorMode(savedMode);
+      }
+      
+      // Color mode button click event
+      document.getElementById('colorModeBtn').addEventListener('click', function() {
+        const colorModeList = document.getElementById('colorModeList');
+        const isVisible = colorModeList.style.display === 'block';
+        colorModeList.style.display = isVisible ? 'none' : 'block';
+      });
+      
+      // Color mode option click event
+      document.querySelectorAll('.color-mode-option').forEach(function(option) {
+        option.addEventListener('click', function() {
+          const mode = this.getAttribute('data-mode');
+          setColorMode(mode);
+          localStorage.setItem('wns-colormode', mode);
+        });
+      });
+      
+      // Close color mode list if clicked outside
+      document.addEventListener('click', function(event) {
+        const colorModeList = document.getElementById('colorModeList');
+        const colorModeBtn = document.getElementById('colorModeBtn');
+        if (!colorModeList.contains(event.target) && event.target !== colorModeBtn) {
+          colorModeList.style.display = 'none';
+        }
+      });
+      
+      // Search functionality
+      const searchForm = document.getElementById('searchForm');
+      const searchInput = document.getElementById('searchInput');
+      const autocompleteList = document.getElementById('autocomplete-list');
+      
+      searchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        if (!query) {
+          autocompleteList.style.display = 'none';
+          return;
+        }
+        
+        // Simulate search results (replace with real search logic)
+        const results = ['Akuen Sinshi', 'Ainia Ryoku', 'Chyūji Kunikaru', 'Ataki', 'Zanko', 'L\'Impératrice'];
+        const filteredResults = results.filter(name => name.toLowerCase().includes(query));
+        
+        // Show autocomplete results
+        autocompleteList.innerHTML = '';
+        filteredResults.forEach(result => {
+          const div = document.createElement('div');
+          div.innerText = result;
+          div.addEventListener('click', function() {
+            searchInput.value = result;
+            autocompleteList.style.display = 'none';
+            // Redirect to character page (replace with real URL)
+            window.location.href = result.toLowerCase().replace(' ', '-') + '.html';
+          });
+          autocompleteList.appendChild(div);
+        });
+        
+        autocompleteList.style.display = filteredResults.length ? 'block' : 'none';
+      });
+      
+      // Hide autocomplete list on outside click
+      document.addEventListener('click', function(event) {
+        if (!searchForm.contains(event.target)) {
+          autocompleteList.style.display = 'none';
+        }
+      });
+      
+      // Initialize color mode on page load
+      (function() {
+        const mode = localStorage.getItem('wns-colormode');
+        if (mode === 'auto') {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            setColorMode('dark');
+          } else {
+            setColorMode('light');
+          }
+        } else {
+          setColorMode(mode);
+        }
+      })();
+    })();
+    </script>
+    <script src="color-shortcut.js"></script>
+    <script src="global.js"></script>
+</body>
+</html>

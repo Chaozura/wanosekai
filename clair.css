@@ -1,0 +1,472 @@
+/* =======================
+   Mode Clair
+   ======================= */
+:root {
+     /* Couleurs principales */
+    --primary-color: #c71818;
+    --accent-color: #ff3434;
+    --bg-color: #ff8888;
+    --text-color: #2c3e50;
+    --dialog-bg: linear-gradient(90deg, #f5c5b6 50%, #fff6f0 100%, #f5b6ce 50%);
+    --dialog-border: linear-gradient(to bottom, #c81717 0%, #cd2c59 100%);
+
+    /* Warning spoiler */
+    --warning-bg: #fff6f0;
+
+    /* Dropdown */
+    --dropdown-bg: #940303;
+    --dropdown-border: #ccc;
+    --option-color: #b23a48;
+
+    /* Boutons et titres */
+    --title-color: #b23a48;
+    --chapter-title-color: #d684b6;
+    --btn-gradient: linear-gradient(to bottom, #c81717 0%, #cd2c59 100%);
+    --btn-gradient-hover: linear-gradient(to bottom, #cd2c59 0%, #c81717 100%);
+    --home-btn-gradient: linear-gradient(90deg, #ff6161 2%, #ffffff 80%, #ff6161 100%);
+    --home-btn-gradient-hover: linear-gradient(90deg, #ffe4e4 0%, #fff6f0 100%);
+    --discord-gradient: linear-gradient(90deg,#116cb5 0%,#4dafff 100%);
+    --discord-border: #0d47a1;
+
+    /* Colonnes */
+    --col-gradient: linear-gradient(to bottom, #c81717 0%, #cd2c59 100%);
+
+    /* Divers */
+    --border-main: #c81717;
+    --shadow-main: rgba(200,23,23,0.10);
+    --shadow-main-2: rgba(200,23,23,0.18);
+    --shadow-inset: #cd2c59;
+    --italic-main: #c81717;
+    --search-bg: #fff;
+    --autocomplete-bg: #fff;
+    --autocomplete-bg-hover: #ffe4e4;
+
+
+    /* Variables pour l'éditeur - Mode Clair */
+    --editor-bg: #fff;
+    --editor-text: #333;
+    --editor-accent: #c81717;
+    --editor-border: #c81717;
+    --editor-panel-bg: #fff;
+    --editor-header-bg: #fff;
+    --editor-modal-bg: #fff;
+    --editor-input-bg: #fff;
+    --editor-preview-bg: #fff;
+    --editor-status-bg: #fff;
+    --editor-btn-bg: #c81717;
+    --editor-btn-text: #fff;
+    --editor-select-bg: #fff;
+    --editor-select-text: #333;
+    --editor-placeholder: #999;
+}
+
+/* Fond du body pour le mode clair */
+body {
+    background: linear-gradient(0deg, #ff8888 0%, #ffbcbc 60%, #fff8f7 100%) fixed !important;
+    color: var(--text-color) !important;
+}
+
+/* Page d'accueil index */
+.index-body {
+    background: linear-gradient(0deg, #ff8888 0%, #ffbcbc 60%, #fff8f7 100%) fixed !important;
+}
+
+/* Sélecteur de couleur en mode clair */
+#colorModeBtn {
+    background: #e0e0e0;
+    border: 2px solid #aaa;
+    color: #222;
+}
+
+#colorModeBtn:hover {
+    background: #d0d0d0;
+}
+
+#colorModeList {
+    background: #fff;
+    border-color: #aaa;
+}
+
+.color-mode-option[data-mode="light"] {
+    color: #b23a48;
+    background: #fff;
+}
+
+.color-mode-option[data-mode="dark"] {
+    color: #c800a1;
+    background: #232d3b;
+}
+
+.color-mode-option[data-mode="blue"] {
+    color: #185adb;
+    background: #11235a;
+}
+
+.color-mode-option[data-mode="green"] {
+    color: #046307;
+    background: #E8F4E5;
+}
+
+.color-mode-option[data-mode="auto"] {
+    color: #222;
+    background: #f3f3f3;
+}
+
+.color-mode-option:hover {
+    background: #e6e6e6 !important;
+    color: #111 !important;
+}
+
+/* =======================
+   Mode Clair - Index spécifique
+   ======================= */
+
+/* Variables pour l'index en mode clair */
+.index-body {
+    --primary-color: #3b0f0f !important;
+    --accent-color: #e74c3c !important;
+    --title-color: #b23a48 !important;
+    --chapter-title-color: #e74c3c !important;
+    --btn-gradient: linear-gradient(to bottom, #c81717 0%, #cd2c59 100%) !important;
+    --btn-gradient-hover: linear-gradient(to bottom, #cd2c59 0%, #c81717 100%) !important;
+    --home-btn-gradient: linear-gradient(90deg, #fff6f0 0%, #ffcece 60%, #fff6f0 100%) !important;
+    --home-btn-gradient-hover: linear-gradient(90deg, #ffe4e4 0%, #fff6f0 100%) !important;
+    --border-main: #c81717 !important;
+    --shadow-main: rgba(200,23,23,0.10) !important;
+    --shadow-main-2: rgba(200,23,23,0.18) !important;
+    --shadow-inset: #cd2c59 !important;
+    --italic-main: #c81717 !important;
+}
+
+/* Fond du site index en mode clair */
+.index-body {
+    background: linear-gradient(135deg, #e8f4f8 0%, #f8e8f0 40%, #ffd89b 100%) fixed !important;
+}
+
+/* Éléments spécifiques à l'index en mode clair */
+.index-body .home-btn, 
+.index-body .nav-link {
+    border-color: var(--border-main) !important;
+    color: var(--accent-color) !important;
+    background: var(--home-btn-gradient) !important;
+}
+
+.index-body .home-btn:hover,
+.index-body .nav-link:hover {
+    background: var(--home-btn-gradient-hover) !important;
+}
+
+.index-body #subtitle-span {
+    color: var(--title-color) !important;
+}
+
+.index-body #subtitle-author {
+    color: var(--accent-color) !important;
+}
+
+.index-body #main-scene {
+    border-color: var(--border-main) !important;
+    box-shadow: 0 2px 12px 0 var(--shadow-main) !important;
+}
+
+.index-body #raime-img-container {
+    border-color: var(--border-main) !important;
+    box-shadow: 0 4px 24px 0 var(--shadow-main-2) !important;
+}
+
+.index-body #musicBtn {
+    color: var(--accent-color) !important;
+    border-color: var(--border-main) !important;
+}
+
+/* Correction pour les SVG en mode clair */
+.index-body #home-svg rect {
+    fill: #fff6f0 !important;
+    stroke: var(--border-main) !important;
+}
+
+.index-body #home-svg path {
+    stroke: var(--border-main) !important;
+}
+
+/* Mode Clair - WNS Site */
+
+:root {
+    /* Couleurs principales - version Rouge/Rose */
+    --primary-color: #c71818; /* Rouge principal */
+    --accent-color: #e74c3c; /* Rouge accent */
+    --bg-color: #fff; /* Blanc */
+    --text-color: #2c3e50; /* Texte sombre */
+    --dialog-bg: #fff; /* Blanc pour dialogues */
+
+    /* Boutons et titres */
+    --title-color: #b23a48; /* Rouge titre */
+    --chapter-title-color: #d684b6; /* Rose chapitre */
+    --btn-gradient: linear-gradient(to bottom, #c81717 0%, #cd2c59 100%); /* Rouge dégradé */
+    --btn-gradient-hover: linear-gradient(to bottom, #cd2c59 0%, #c81717 100%); /* Rouge hover */
+    --home-btn-gradient: linear-gradient(90deg, #ff6161 2%, #ffffff 80%, #ff6161 100%); /* Rouge/blanc */
+    --home-btn-gradient-hover: linear-gradient(90deg, #ffe4e4 0%, #fff6f0 100%); /* Rose hover */
+    --discord-gradient: linear-gradient(90deg,#116cb5 0%,#4dafff 100%);
+    --discord-border: #0d47a1;
+
+    /* Colonnes */
+    --col-gradient: linear-gradient(to bottom, #c81717 0%, #cd2c59 100%); /* Rouge dégradé */
+
+    /* Divers */
+    --border-main: #c81717; /* Rouge bordures */
+    --shadow-main: rgba(200,23,23,0.10); /* Ombre rouge */
+    --shadow-main-2: rgba(200,23,23,0.18); /* Ombre rouge 2 */
+    --shadow-inset: #cd2c59; /* Rouge inset */
+    --italic-main: #c81717; /* Rouge italique */
+    --search-bg: #fff; /* Blanc recherche */
+    --autocomplete-bg: #fff; /* Blanc autocomplétion */
+    --autocomplete-bg-hover: #ffe4e4; /* Rose hover */
+}
+
+/* Force le fond clair pour toutes les pages */
+body {
+    background: linear-gradient(0deg, #ff8888 0%, #ffbcbc 60%, #fff8f7 100%) fixed !important;
+    color: var(--text-color) !important;
+}
+
+.novel-container {
+    background: transparent !important;
+}
+
+.scene {
+    background: #fff !important;
+    border: 2px solid var(--border-main);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
+}
+
+.dialogue {
+    background: #fff !important;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.novel-title {
+    color: var(--title-color) !important;
+    background: var(--home-btn-gradient) !important;
+    border: 2.5px solid var(--border-main) !important;
+    box-shadow: 0 4px 18px 0 var(--shadow-main), 0 1.5px 0 var(--shadow-inset) inset !important;
+}
+
+.chapter-title {
+    color: var(--chapter-title-color) !important;
+}
+
+.scene-header {
+    color: var(--primary-color) !important;
+    border-bottom: 2px solid var(--accent-color) !important;
+}
+
+.dialogue,
+.narration {
+    color: var(--text-color) !important;
+}
+
+.asterisk {
+    color: #ff9999 !important;
+}
+
+.back-index-btn,
+.home-btn {
+    background: var(--btn-gradient) !important;
+    color: #fff !important;
+    border: 2px solid var(--border-main) !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
+}
+
+.back-index-btn:hover,
+.home-btn:hover {
+    background: var(--btn-gradient-hover) !important;
+}
+
+.discord-btn {
+    background: var(--discord-gradient) !important;
+    border: 2.5px solid var(--discord-border) !important;
+    color: #fff !important;
+}
+
+/* Styles pour la barre de recherche - Mode Clair */
+#searchInput {
+    padding: 0.5em 1em;
+    border: 2px solid var(--border-main);
+    border-radius: 12px;
+    font-size: 1rem;
+    width: 200px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--search-bg) !important;
+    color: var(--text-color) !important;
+}
+
+#searchInput:focus {
+    border-color: var(--shadow-inset);
+}
+
+#searchInput::placeholder {
+    color: #999;
+}
+
+#autocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--autocomplete-bg) !important;
+    border: 2px solid var(--border-main);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    color: var(--text-color) !important;
+}
+
+#autocomplete-list div:hover {
+    background: var(--autocomplete-bg-hover) !important;
+}
+
+/* Sélecteur de couleur en mode clair */
+#colorModeBtn {
+    background: #e0e0e0;
+    border: 2px solid #aaa;
+    color: #222;
+}
+
+#colorModeBtn:hover {
+    background: #d0d0d0;
+}
+
+#colorModeList {
+    background: #fff;
+    border-color: #aaa;
+}
+
+.color-mode-option[data-mode="light"] {
+    color: #b23a48;
+    background: #fff;
+}
+
+.color-mode-option[data-mode="dark"] {
+    color: #c800a1;
+    background: #232d3b;
+}
+
+.color-mode-option[data-mode="blue"] {
+    color: #185adb;
+    background: #11235a;
+}
+
+.color-mode-option[data-mode="green"] {
+    color: #046307;
+    background: #E8F4E5;
+}
+
+.color-mode-option[data-mode="auto"] {
+    color: #222;
+    background: #f3f3f3;
+}
+
+.color-mode-option:hover {
+    background: #e6e6e6 !important;
+    color: #111 !important;
+}
+
+/* Variables pour l'éditeur - Mode Clair */
+:root {
+    --editor-bg: #fff;
+    --editor-text: #333;
+    --editor-accent: #c81717;
+    --editor-border: #c81717;
+    --editor-panel-bg: #fff;
+    --editor-header-bg: #fff;
+    --editor-modal-bg: #fff;
+    --editor-input-bg: #fff;
+    --editor-preview-bg: #fff;
+    --editor-status-bg: #fff;
+    --editor-btn-bg: #c81717;
+    --editor-btn-text: #fff;
+    --editor-select-bg: #fff;
+    --editor-select-text: #333;
+    --editor-placeholder: #999;
+}
+
+/* Personnages - ajustements spécifiques mode clair */
+.akuen { color: #1a237e; font-weight: 600; }
+.ainia { color: #c06da4; font-weight: 600; }
+.chyuuji { color: #1b5e20; font-weight: 600; }
+.directeur { color: #f57c00; font-weight: 600; }
+.imperatrice { color: #7b1fa2; font-weight: 600; }
+.professeure { color: #8b4513; font-weight: 600; }
+.infirmiere { color: #ad1457; font-weight: 600; }
+.sbire { color: #1976d2; font-weight: 600; }
+.monstre { color: #4a148c; font-weight: 700; }
+.kutai { color: #4527a0; font-weight: 600; }
+.ataki { color: #2e7d32; font-weight: 600; }
+.haruto { color: #5d4037; font-weight: 600; }
+.zanko { color: #c2185b; font-weight: 700; }
+.generic { color: var(--primary-color); }
+.docteur { color: #f57f17; font-weight: 700; }
+.myst1 { color: #512da8; font-weight: 600; }
+.myst2 { color: #d84315; font-weight: 600; }
+.chimei { color: #dc143c; font-weight: 700; }
+.chimeimera { color: #dc143c; font-weight: 700; font-family: "Tempus Sans ITC", serif; }
+.rin { color: #cf121b; font-weight: 600; }
+.chizuru { color: #ea3636; font-weight: 600; }
+.saito { color: #33251b; font-weight: 600; }
+.konjido { color: #2c5f2d; font-weight: 600; }
+.mayuki { color: #d2691e; font-weight: 600; }
+.narration { color: #046307; font-style: italic; }
+.asterisk { color: #046307; font-style: italic; }
+.autre { color: #666; font-weight: 600; }
+
+/* Styles pour les pages d'éléments en mode clair */
+.perso-list-container {
+  border-color: #c81717 !important;
+  background-color: #fff !important;
+}
+
+.perso-list-title {
+  color: #c81717 !important;
+  border-bottom-color: #c81717 !important;
+}
+
+.perso-link {
+  color: #c81717 !important;
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(200, 23, 23, 0.3) !important;
+}
+
+.perso-link:hover {
+  background-color: #c81717 !important;
+  color: white !important;
+}
+
+.back-btn {
+  background: #fff !important;
+  border-color: #c81717 !important;
+  color: #c81717 !important;
+}
+
+.back-btn:hover {
+  background: #c81717 !important;
+  color: #fff !important;
+}
+
+@media (max-width: 768px) {
+    #searchInput {
+        width: 150px;
+    }
+}
+
+/* Mode clair par défaut - utilise les variables CSS de styles.css */
+
+/* Ce fichier peut être vide car le mode clair utilise les styles par défaut */
+/* définis dans styles.css avec les variables CSS */

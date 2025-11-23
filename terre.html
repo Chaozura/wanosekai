@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abilités de Terre - WNS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="clair.css" id="clair-css">
+    <link rel="stylesheet" href="darkmode.css" id="darkmode-css" disabled>
+    <link rel="stylesheet" href="bluemode.css" id="bluemode-css" disabled>
+    <link rel="stylesheet" href="greenmode.css" id="greenmode-css" disabled>
+</head>
+<body>
+    <!-- Header with search and color mode -->
+    <div class="top-header">
+        <form id="searchForm" class="search-container">
+            <input type="text" id="searchInput" placeholder="Rechercher un chapitre ou personnage..." autocomplete="off">
+            <div id="autocomplete-list" class="autocomplete-list"></div>
+        </form>
+        
+        <div class="color-mode-container">
+            <button id="colorModeBtn" class="color-mode-btn">Mode</button>
+            <div id="colorModeList" class="color-mode-list">
+                <div class="color-mode-option" data-mode="light">Clair</div>
+                <div class="color-mode-option" data-mode="dark">Sombre</div>
+                <div class="color-mode-option" data-mode="blue">Bleu</div>
+                <div class="color-mode-option" data-mode="green">Vert</div>
+                <div class="color-mode-option" data-mode="auto">Auto</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="page-header">
+            <h1 class="main-title">🌍 Abilités de Terre</h1>
+        </header>
+        
+        <div class="abilities-list">
+            <a href="stone-energy.html" class="ability-item earth">
+                <span class="ability-name">Stone Energy</span>
+            </a>
+        </div>
+        
+        <div class="back-nav">
+            <a href="abilities.html" class="nav-link">← Retour aux éléments</a>
+            <a href="index.html" class="nav-link">Retour à l'accueil</a>
+        </div>
+    </div>
+
+    <style>
+    /* Top header styles - matching other pages */
+    .top-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+        background: var(--bg-color, #fff);
+        border-bottom: 1px solid var(--border-color, #e0e0e0);
+        gap: 2rem;
+    }
+    
+    .search-container {
+        position: relative;
+        flex: 1;
+        max-width: 400px;
+    }
+    
+    #searchInput {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--accent-color, #8b4513);
+        border-radius: 25px;
+        font-size: 1rem;
+        outline: none;
+        background: var(--input-bg, #fff);
+        color: var(--text-color, #333);
+        transition: all 0.3s ease;
+    }
+    
+    #searchInput:focus {
+        box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        border-color: #734038;
+    }
+    
+    .autocomplete-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-color, #fff);
+        border: 1px solid var(--border-color, #ddd);
+        border-radius: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 1001;
+        display: none;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .autocomplete-list div {
+        padding: 0.4em 1em;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        color: var(--text-color, #333);
+    }
+    
+    .autocomplete-list div:hover {
+        background: var(--hover-bg, #f5f5f5);
+    }
+    
+    .color-mode-container {
+        position: relative;
+    }
+    
+    .color-mode-btn {
+        background: var(--accent-color, #8b4513);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        min-width: 80px;
+    }
+    
+    .color-mode-btn:hover {
+        background: #734038;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .color-mode-list {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--bg-color, #fff);
+        border: 1px solid var(--border-color, #ddd);
+        border-radius: 8px;
+        min-width: 120px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        z-index: 1001;
+        display: none;
+        margin-top: 0.5rem;
+    }
+    
+    .color-mode-option {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        color: var(--text-color, #333);
+    }
+    
+    .color-mode-option:hover {
+        background: var(--hover-bg, #f5f5f5);
+    }
+    
+    .color-mode-option:first-child {
+        border-radius: 8px 8px 0 0;
+    }
+    
+    .color-mode-option:last-child {
+        border-radius: 0 0 8px 8px;
+    }
+    
+    /* Page content */
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 6rem 2rem 2rem;
+    }
+    
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+        color: #8b4513;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .abilities-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .ability-item {
+        display: flex;
+        align-items: center;
+        background: var(--bg-color, #fff);
+        border: 2px solid #8b4513;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .ability-item:hover {
+        transform: translateX(10px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        border-color: #734038;
+    }
+    
+    .ability-name {
+        color: var(--text-color, #333);
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+    
+    .back-nav {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .nav-link {
+        background: var(--accent-color, #8b4513);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        border: 2px solid var(--accent-color, #8b4513);
+    }
+    
+    .nav-link:hover {
+        background: #734038;
+        border-color: #734038;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    /* ...existing code... (same dark/blue/green mode adaptations as other pages) */
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .top-header {
+            flex-direction: column;
+            gap: 1rem;
+            padding: 0.75rem;
+        }
+        
+        .search-container {
+            max-width: 100%;
+        }
+        
+        .container {
+            padding-top: 8rem;
+        }
+        
+        .main-title {
+            font-size: 2rem;
+        }
+        
+        .abilities-list {
+            max-width: 100%;
+        }
+        
+        .ability-item {
+            padding: 0.6rem 0.8rem;
+        }
+        
+        .ability-name {
+            font-size: 1rem;
+        }
+        
+        .back-nav {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .top-header {
+            gap: 0.75rem;
+            padding: 0.5rem;
+        }
+        
+        .container {
+            padding-top: 9rem;
+        }
+    }
+    </style>
+
+    <!-- Scripts -->
+    <script src="search.js"></script>
+    <script>
+    // ...existing code... (copy color mode script from feu.html)
+    </script>
+    <script src="color-shortcut.js"></script>
+    <script src="global.js"></script>
+</body>
+</html>
