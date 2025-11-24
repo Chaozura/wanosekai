@@ -28,6 +28,8 @@
                 <div class="color-mode-option" data-mode="auto">Auto</div>
             </div>
         </div>
+
+        <button id="themesBtn" class="home-btn" title="Changer le thème (ou appuyez sur M)" type="button" style="cursor: pointer;">🎨 Thèmes</button>
     </div>
 
     <div class="container">
@@ -612,100 +614,6 @@
 
     <!-- Scripts -->
     <script src="search.js"></script>
-    <script>
-    // Color mode selector
-    const clairModeCss = document.getElementById('clair-css');
-    const darkModeCss = document.getElementById('darkmode-css');
-    const blueModeCss = document.getElementById('bluemode-css');
-    const greenModeCss = document.getElementById('greenmode-css');
-    const colorModeBtn = document.getElementById('colorModeBtn');
-    const colorModeList = document.getElementById('colorModeList');
-    
-    function setColorMode(mode) {
-      if (mode === 'dark') {
-        clairModeCss && clairModeCss.setAttribute('disabled', 'disabled');
-        darkModeCss && darkModeCss.removeAttribute('disabled');
-        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
-        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
-        document.body.classList.add('dark-mode');
-        document.body.classList.remove('bluemode', 'greenmode');
-        localStorage.setItem('wns-colormode', 'dark');
-      } else if (mode === 'blue') {
-        clairModeCss && clairModeCss.setAttribute('disabled', 'disabled');
-        blueModeCss && blueModeCss.removeAttribute('disabled');
-        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
-        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
-        document.body.classList.remove('dark-mode', 'greenmode');
-        document.body.classList.add('bluemode');
-        localStorage.setItem('wns-colormode', 'blue');
-      } else if (mode === 'green') {
-        clairModeCss && clairModeCss.setAttribute('disabled', 'disabled');
-        greenModeCss && greenModeCss.removeAttribute('disabled');
-        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
-        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
-        document.body.classList.remove('dark-mode', 'bluemode');
-        document.body.classList.add('greenmode');
-        localStorage.setItem('wns-colormode', 'green');
-      } else if (mode === 'light') {
-        clairModeCss && clairModeCss.removeAttribute('disabled');
-        darkModeCss && darkModeCss.setAttribute('disabled', 'disabled');
-        blueModeCss && blueModeCss.setAttribute('disabled', 'disabled');
-        greenModeCss && greenModeCss.setAttribute('disabled', 'disabled');
-        document.body.classList.remove('dark-mode', 'bluemode', 'greenmode');
-        localStorage.setItem('wns-colormode', 'light');
-      } else if (mode === 'auto') {
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          setColorMode('dark');
-        } else {
-          setColorMode('light');
-        }
-        localStorage.setItem('wns-colormode', 'auto');
-      }
-    }
-    
-    if (colorModeBtn) {
-      colorModeBtn.addEventListener('click', function() {
-        if (colorModeList) {
-          colorModeList.style.display = colorModeList.style.display === 'block' ? 'none' : 'block';
-        }
-      });
-    }
-    
-    document.addEventListener('click', function(e) {
-      if (colorModeBtn && colorModeList && !colorModeBtn.contains(e.target) && !colorModeList.contains(e.target)) {
-        colorModeList.style.display = 'none';
-      }
-    });
-    
-    if (colorModeList) {
-      colorModeList.querySelectorAll('.color-mode-option').forEach(function(opt) {
-        opt.addEventListener('click', function() {
-          setColorMode(this.getAttribute('data-mode'));
-          colorModeList.style.display = 'none';
-        });
-      });
-    }
-    
-    // Initialiser le mode au chargement
-    (function() {
-      let mode = localStorage.getItem('wns-colormode');
-      if (!mode || mode === 'auto') {
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          setColorMode('dark');
-        } else {
-          setColorMode('light');
-        }
-      } else {
-        setColorMode(mode);
-      }
-    })();
-    
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (localStorage.getItem('wns-colormode') === 'auto') {
-        setColorMode('auto');
-      }
-    });
-    </script>
     <script src="color-shortcut.js"></script>
     <script src="global.js"></script>
 </body>

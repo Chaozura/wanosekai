@@ -72,209 +72,29 @@
 
 /* Mode Vert - WNS Site */
 
-:root {
-    /* Couleurs principales - version Green Poison, Emerald et Green Ash */
-    --primary-color: #408a7b; /* Green Poison vif */
-    --accent-color: #2ecc71; /* Emerald classique */
-    --bg-color: #E8F4E5; /* Green Ash clair */
-    --text-color: #046307; /* Emerald foncé pour texte */
-    --dialog-bg: #B8D8BE; /* Green Ash moyen */
-
-    /* Boutons et titres */
-    --title-color: #046307; /* Emerald foncé */
-    --chapter-title-color: #1ED2A5; /* Green Poison medium */
-    --btn-gradient: linear-gradient(90deg, #2ecc71 60%, #50C878 100%); /* Emerald */
-    --btn-gradient-hover: linear-gradient(90deg, #27ae60 60%, #2ecc71 100%); /* Emerald hover */
-    --home-btn-gradient: linear-gradient(90deg, #E8F4E5 0%, #B8D8BE 60%, #2ecc71 100%); /* Ash to Emerald */
-    --home-btn-gradient-hover: linear-gradient(90deg, #B8D8BE 0%, #36F1CD 100%); /* Ash to Poison */
+.greenmode {
+    --primary-color: #2ecc71;
+    --accent-color: #2ecc71;
+    --bg-color: #E8F4E5;
+    --text-color: #046307;
+    --dialog-bg: #B8D8BE;
+    --border-main: #2ecc71;
+    --shadow-main: rgba(46,204,113,0.15);
+    --shadow-main-2: rgba(46,204,113,0.25);
+    --shadow-inset: #27ae60;
+    --title-color: #046307;
+    --chapter-title-color: #2ecc71;
+    --btn-gradient: linear-gradient(90deg, #2ecc71 60%, #27ae60 100%);
+    --btn-gradient-hover: linear-gradient(90deg, #27ae60 60%, #2ecc71 100%);
+    --home-btn-gradient: linear-gradient(90deg, #E8F4E5 0%, #B8D8BE 60%, #2ecc71 100%);
+    --home-btn-gradient-hover: linear-gradient(90deg, #B8D8BE 0%, #2ecc71 100%);
     --discord-gradient: linear-gradient(90deg,#116cb5 0%,#4dafff 100%);
     --discord-border: #0d47a1;
+    --col-gradient: linear-gradient(to bottom, #27ae60 0%, #A0DAA9 100%);
+    --search-bg: #E8F4E5;
+    --autocomplete-bg: #E8F4E5;
+    --autocomplete-bg-hover: #B8D8BE;
 
-    /* Colonnes */
-    --col-gradient: linear-gradient(to bottom, #27ae60 0%, #A0DAA9 100%); /* Emerald to Ash */
-
-    /* Divers */
-    --border-main: #2ecc71; /* Emerald */
-    --shadow-main: rgba(46,204,113,0.15); /* Emerald shadow */
-    --shadow-main-2: rgba(46,204,113,0.25); /* Emerald shadow 2 */
-    --shadow-inset: #27ae60; /* Emerald darker */
-    --italic-main: #046307; /* Emerald foncé */
-    --search-bg: #E8F4E5; /* Green Ash light */
-    --autocomplete-bg: #E8F4E5; /* Green Ash light */
-    --autocomplete-bg-hover: #B8D8BE; /* Green Ash medium */
-}
-
-/* Force le fond vert pour toutes les pages */
-body {
-    background: var(--bg-color) !important;
-    color: var(--text-color) !important;
-}
-
-.novel-container {
-    background: var(--dialog-bg) !important;
-    box-shadow: 0 2px 8px var(--shadow-main) !important;
-}
-
-.scene {
-    background-color: var(--dialog-bg) !important;
-    box-shadow: 0 2px 4px var(--shadow-main) !important;
-}
-
-.novel-title,
-.dark-novel-title {
-    color: var(--title-color) !important;
-    background: var(--home-btn-gradient) !important;
-    border: 2.5px solid var(--border-main) !important;
-    box-shadow: 0 4px 18px 0 var(--shadow-main), 0 1.5px 0 var(--shadow-inset) inset !important;
-}
-
-.chapter-title {
-    color: var(--chapter-title-color) !important;
-}
-
-.scene-header {
-    color: var(--primary-color) !important;
-    border-bottom: 2px solid var(--accent-color) !important;
-}
-
-.dialogue,
-.narration {
-    color: var(--text-color) !important;
-}
-
-.asterisk {
-    color: #a5d6a7 !important;
-}
-
-.back-index-btn,
-.home-btn {
-    background: var(--btn-gradient) !important;
-    color: #fff !important;
-    border: 2px solid var(--border-main) !important;
-    box-shadow: 0 2px 8px var(--shadow-main) !important;
-}
-
-.back-index-btn:hover,
-.home-btn:hover {
-    background: var(--btn-gradient-hover) !important;
-}
-
-.discord-btn {
-    background: var(--discord-gradient) !important;
-    border: 2.5px solid var(--discord-border) !important;
-    color: #fff !important;
-}
-
-#searchInput,
-#autocomplete-list {
-    background: var(--search-bg) !important;
-    color: var(--text-color) !important;
-    border-color: var(--border-main) !important;
-}
-
-#autocomplete-list div {
-    background: var(--autocomplete-bg) !important;
-    color: var(--text-color) !important;
-}
-
-#autocomplete-list div:hover {
-    background: var(--autocomplete-bg-hover) !important;
-}
-
-/* Styles pour la barre de recherche - Mode Vert */
-.greenmode #searchInput {
-    background: var(--search-bg) !important;
-    color: var(--text-color) !important;
-    border-color: var(--border-main) !important;
-}
-
-.greenmode #autocomplete-list {
-    background: var(--autocomplete-bg) !important;
-    border-color: var(--border-main) !important;
-    color: var(--text-color) !important;
-}
-
-.greenmode #autocomplete-list div:hover {
-    background: var(--autocomplete-bg-hover) !important;
-}
-
-/* Adaptations pour lecteur de musique */
-.greenmode #musicPlayer {
-    background: #E8F4E5 !important; /* Green Ash light */
-    border-color: #2ecc71 !important; /* Emerald */
-    color: #046307 !important; /* Emerald dark */
-}
-
-.greenmode #trackTitle {
-    color: #1ED2A5 !important; /* Green Poison medium */
-}
-
-.greenmode #prevBtn,
-.greenmode #nextBtn {
-    color: #27ae60 !important; /* Emerald darker */
-}
-
-.greenmode #progressBar,
-.greenmode #volumeBar {
-    accent-color: #2ecc71 !important; /* Emerald */
-}
-
-/* Mode couleur */
-.greenmode #colorModeBtn {
-    background: #E8F4E5; /* Green Ash light */
-    border-color: #2ecc71; /* Emerald */
-    color: #046307; /* Emerald dark */
-}
-
-.greenmode #colorModeBtn:hover {
-    background: #B8D8BE; /* Green Ash medium */
-}
-
-.greenmode #colorModeList {
-    background: #E8F4E5; /* Green Ash light */
-    border-color: #2ecc71; /* Emerald */
-}
-
-/* Contours verts foncés pour les boutons des chapitres */
-.greenmode .home-btn,
-.greenmode .chapter-nav-btn,
-.greenmode .back-index-btn {
-    border: 2.5px solid #1b5e20 !important;
-    box-shadow: 0 2px 8px rgba(27, 94, 32, 0.15) !important;
-}
-
-.greenmode .home-btn:hover,
-.greenmode .chapter-nav-btn:hover,
-.greenmode .back-index-btn:hover {
-    border: 2.5px solid #2e7d32 !important;
-    box-shadow: 0 4px 12px rgba(27, 94, 32, 0.25) !important;
-}
-
-/* Bouton de mode couleur en mode vert */
-.greenmode #colorModeBtn {
-    border: 2px solid #1b5e20 !important;
-    background: #E8F4E5 !important;
-    color: #1b5e20 !important;
-}
-
-.greenmode #colorModeBtn:hover {
-    background: #d4edda !important;
-    border-color: #2e7d32 !important;
-}
-
-/* Liste déroulante des modes en mode vert */
-.greenmode #colorModeList {
-    border: 1.5px solid #1b5e20 !important;
-    background: #E8F4E5 !important;
-}
-
-.greenmode .color-mode-option:hover {
-    background: #d4edda !important;
-}
-
-/* Variables pour l'éditeur - Mode Vert */
-.greenmode {
-    /* Variables spécifiques à l'éditeur */
     --editor-bg: #E8F4E5;
     --editor-text: #046307;
     --editor-accent: #2ecc71;
@@ -292,12 +112,132 @@ body {
     --editor-placeholder: #666;
 }
 
-/* Personnages - ajustements spécifiques */
-.greenmode .docteur {
-    color: #f57f17; /* orange-jaune qui contraste avec vert */
+/* Force le fond vert pour toutes les pages */
+body.greenmode {
+    background: linear-gradient(135deg, #e0f2f1 0%, #fff 60%, #a5d6a7 100%) fixed !important;
+    color: var(--text-color) !important;
 }
 
-/* Ajout de classes pour colorer correctement les textes des personnages sur fond vert */
+.greenmode .novel-container {
+    background: var(--dialog-bg) !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
+}
+
+.greenmode .scene {
+    background-color: var(--dialog-bg) !important;
+    box-shadow: 0 2px 4px var(--shadow-main) !important;
+}
+
+.greenmode .novel-title {
+    color: var(--title-color) !important;
+    background: var(--home-btn-gradient) !important;
+    border: 2.5px solid var(--border-main) !important;
+    box-shadow: 0 4px 18px 0 var(--shadow-main) !important;
+}
+
+.greenmode .chapter-title {
+    color: var(--chapter-title-color) !important;
+}
+
+.greenmode .scene-header {
+    color: var(--primary-color) !important;
+    border-bottom: 2px solid var(--accent-color) !important;
+}
+
+.greenmode .dialogue,
+.greenmode .narration {
+    color: var(--text-color) !important;
+}
+
+.greenmode .back-index-btn,
+.greenmode .home-btn {
+    background: var(--btn-gradient) !important;
+    color: #fff !important;
+    border: 2px solid var(--border-main) !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
+}
+
+.greenmode .back-index-btn:hover,
+.greenmode .home-btn:hover {
+    background: var(--btn-gradient-hover) !important;
+}
+
+.greenmode #searchInput {
+    background: var(--search-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-main) !important;
+}
+
+.greenmode #autocomplete-list {
+    background: var(--autocomplete-bg) !important;
+    border-color: var(--border-main) !important;
+    color: var(--text-color) !important;
+}
+
+.greenmode #autocomplete-list div:hover {
+    background: var(--autocomplete-bg-hover) !important;
+}
+
+.greenmode #colorModeBtn {
+    background: var(--btn-gradient) !important;
+    border-color: var(--border-main) !important;
+    color: var(--text-color) !important;
+}
+
+.greenmode #colorModeList {
+    background: var(--dialog-bg) !important;
+    border-color: var(--border-main) !important;
+}
+
+.greenmode .color-mode-option {
+    color: var(--text-color) !important;
+}
+
+.greenmode .color-mode-option:hover {
+    background: var(--accent-color) !important;
+    color: #fff !important;
+}
+
+/* Styles pour les boutons de l'index en mode vert */
+.greenmode #themesBtn {
+    background: var(--btn-gradient) !important;
+    color: white !important;
+    border: 2px solid var(--border-main) !important;
+    padding: 0.75rem 1.5rem !important;
+    border-radius: 25px !important;
+    cursor: pointer !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    min-width: 80px !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
+}
+
+.greenmode #themesBtn:hover {
+    background: var(--btn-gradient-hover) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px var(--shadow-main-2) !important;
+}
+
+.greenmode .nav-link {
+    background: var(--btn-gradient) !important;
+    color: white !important;
+    padding: 1rem 2rem !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    font-size: 1.2rem !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid var(--border-main) !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
+}
+
+.greenmode .nav-link:hover {
+    background: var(--btn-gradient-hover) !important;
+    transform: translateY(-2px) scale(1.04) !important;
+    box-shadow: 0 4px 12px var(--shadow-main-2) !important;
+}
+
+/* Personnages colors */
 .greenmode .akuen { color: #1a237e; font-weight: 600; }
 .greenmode .ainia { color: #c06da4; font-weight: 600; }
 .greenmode .chyuuji { color: #1b5e20; font-weight: 600; }
@@ -311,19 +251,17 @@ body {
 .greenmode .ataki { color: #2e7d32; font-weight: 600; }
 .greenmode .haruto { color: #5d4037; font-weight: 600; }
 .greenmode .zanko { color: #c2185b; font-weight: 700; }
-.greenmode .generic { color: var(--primary-color); }
 .greenmode .docteur { color: #f57f17; font-weight: 700; }
 .greenmode .myst1 { color: #512da8; font-weight: 600; }
 .greenmode .myst2 { color: #d84315; font-weight: 600; }
 .greenmode .chimei { color: #dc143c; font-weight: 700; }
-.greenmode .chimeimera { color: #dc143c; font-weight: 700; font-family: "Tempus Sans ITC", serif; }
 .greenmode .rin { color: #cf121b; font-weight: 600; }
 .greenmode .chizuru { color: #ea3636; font-weight: 600; }
 .greenmode .saito { color: #33251b; font-weight: 600; }
 .greenmode .konjido { color: #2c5f2d; font-weight: 600; }
 .greenmode .mayuki { color: #d2691e; font-weight: 600; }
-.greenmode .narration { color: #046307; font-style: italic; }
-.greenmode .asterisk { color: #046307; font-style: italic; }
+.greenmode .narration { color: var(--text-color); font-style: italic; }
+.greenmode .asterisk { color: var(--text-color); font-style: italic; }
 
 /* Styles pour les pages d'éléments en mode vert */
 .greenmode .perso-list-container {

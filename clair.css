@@ -2,20 +2,15 @@
    Mode Clair
    ======================= */
 :root {
-     /* Couleurs principales */
+    /* Couleurs principales */
     --primary-color: #c71818;
-    --accent-color: #ff3434;
-    --bg-color: #ff8888;
+    --accent-color: #e74c3c;
+    --bg-color: #fff;
     --text-color: #2c3e50;
-    --dialog-bg: linear-gradient(90deg, #f5c5b6 50%, #fff6f0 100%, #f5b6ce 50%);
-    --dialog-border: linear-gradient(to bottom, #c81717 0%, #cd2c59 100%);
-
-    /* Warning spoiler */
-    --warning-bg: #fff6f0;
+    --dialog-bg: #fff;
 
     /* Dropdown */
-    --dropdown-bg: #940303;
-    --dropdown-border: #ccc;
+    --dropdown-bg: #eb9494;
     --option-color: #b23a48;
 
     /* Boutons et titres */
@@ -36,13 +31,11 @@
     --shadow-main: rgba(200,23,23,0.10);
     --shadow-main-2: rgba(200,23,23,0.18);
     --shadow-inset: #cd2c59;
-    --italic-main: #c81717;
     --search-bg: #fff;
     --autocomplete-bg: #fff;
     --autocomplete-bg-hover: #ffe4e4;
 
-
-    /* Variables pour l'éditeur - Mode Clair */
+    /* Éditeur */
     --editor-bg: #fff;
     --editor-text: #333;
     --editor-accent: #c81717;
@@ -66,7 +59,6 @@ body {
     color: var(--text-color) !important;
 }
 
-/* Page d'accueil index */
 .index-body {
     background: linear-gradient(0deg, #ff8888 0%, #ffbcbc 60%, #fff8f7 100%) fixed !important;
 }
@@ -464,6 +456,45 @@ body {
     #searchInput {
         width: 150px;
     }
+}
+
+/* Styles pour les boutons de l'index en mode clair */
+#themesBtn {
+    background: var(--btn-gradient) !important;
+    color: white !important;
+    border: 2px solid var(--border-main) !important;
+    padding: 0.75rem 1.5rem !important;
+    border-radius: 25px !important;
+    cursor: pointer !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    min-width: 80px !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
+}
+
+#themesBtn:hover {
+    background: var(--btn-gradient-hover) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px var(--shadow-main-2) !important;
+}
+
+.nav-link {
+    background: var(--btn-gradient) !important;
+    color: white !important;
+    padding: 1rem 2rem !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    font-size: 1.2rem !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid var(--border-main) !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
+}
+
+.nav-link:hover {
+    background: var(--btn-gradient-hover) !important;
+    transform: translateY(-2px) scale(1.04) !important;
+    box-shadow: 0 4px 12px var(--shadow-main-2) !important;
 }
 
 /* Mode clair par défaut - utilise les variables CSS de styles.css */

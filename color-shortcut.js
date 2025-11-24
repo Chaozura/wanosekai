@@ -260,6 +260,7 @@ class ColorModeManager {
         button.style.cursor = 'pointer';
 
         button.addEventListener('click', (e) => {
+            e.preventDefault();
             e.stopPropagation();
             this.toggleKeyboardMenu();
         });

@@ -1,499 +1,96 @@
 /* Mode bleu foncé pour WaNoSekai */
 
-/* Force le fond bleu pour toutes les pages de chapitres */
-body.chapter-body,
-.bluemode body.chapter-body,
-body.chapter-body.bluemode {
-    background: linear-gradient(to bottom, #0a1a30 0%, #122347 100%) fixed !important;
-    color: #eaf6fb !important;
-    min-height: 100vh !important;
+.bluemode {
+    --primary-color: #185adb;
+    --accent-color: #185adb;
+    --bg-color: #0c1a45;
+    --text-color: #eaf6fb;
+    --dialog-bg: #11235a;
+    --border-main: #185adb;
+    --shadow-main: rgba(24,90,219,0.10);
+    --shadow-main-2: rgba(24,90,219,0.18);
+    --shadow-inset: #0a1931;
+    --title-color: #eaf6fb;
+    --chapter-title-color: #185adb;
+    --btn-gradient: linear-gradient(to bottom, #185adb 60%, #0a1931 100%);
+    --btn-gradient-hover: linear-gradient(to bottom, #0a1931 60%, #185adb 100%);
+    --home-btn-gradient: linear-gradient(to bottom, #132654 0%, #185adb 60%, #0a1931 100%);
+    --home-btn-gradient-hover: linear-gradient(to bottom, #185adb 0%, #0a1931 100%);
+    --discord-gradient: linear-gradient(90deg,#116cb5 0%,#4dafff 100%);
+    --discord-border: #0d47a1;
+    --col-gradient: linear-gradient(to bottom, #185adb 0%, #0a1931 100%);
+    --search-bg: #11235a;
+    --autocomplete-bg: #11235a;
+    --autocomplete-bg-hover: #185adb;
+
+    --editor-bg: #132654;
+    --editor-text: #eaf6fb;
+    --editor-accent: #185adb;
+    --editor-border: #185adb;
+    --editor-panel-bg: #132654;
+    --editor-header-bg: #132654;
+    --editor-modal-bg: #132654;
+    --editor-input-bg: #132654;
+    --editor-preview-bg: #132654;
+    --editor-status-bg: #132654;
+    --editor-btn-bg: #185adb;
+    --editor-btn-text: #fff;
+    --editor-select-bg: #132654;
+    --editor-select-text: #eaf6fb;
+    --editor-placeholder: #888;
 }
 
-body {
-    background: linear-gradient(to bottom, #0a1a30 0%, #122347 100%) !important;
-    color: #eaf6fb !important;
-}
-.novel-container,
-.chapter-list-container,
-.perso-list-container,
-.perso-wiki-container {
-    background: linear-gradient(to bottom, #132654 0%, #0a1a30 100%) !important;
-    box-shadow: 0 2px 8px rgba(30,120,255,0.10) !important;
-}
-.scene {
-    background: rgba(13, 29, 56, 0.85) !important;
-    box-shadow: 0 2px 4px rgba(30,120,255,0.07) !important;
-    border: 3px solid #1e78ff !important;
-}
-.novel-title,
-.chapter-list-title,
-.perso-list-title,
-.perso-wiki-title {
-    color: #eaf6fb !important;
-    background: linear-gradient(to bottom, #132654 0%, #1e78ff 60%, #0a1a30 100%) !important;
-    border: 2.5px solid #1e78ff !important;
-    box-shadow: 0 4px 18px 0 rgba(30,120,255,0.10), 0 1.5px 0 #0a1a30 inset !important;
-}
-.chapter-title {
-    color: #1e78ff !important;
-}
-.scene-header {
-    color: #eaf6fb !important;
-    border-bottom: 2px solid #1e78ff !important;
-}
-.dialogue,
-.narration {
-    color: #eaf6fb !important;
-}
-.asterisk {
-    color: #7d7e8a !important;
-}
-.back-index-btn,
-.home-btn {
-    background: linear-gradient(to bottom, #1e78ff 60%, #0a1a30 100%) !important;
-    color: #fff !important;
-    border: 2.5px solid #1e78ff !important;
-    box-shadow: 0 2px 8px rgba(30,120,255,0.08) !important;
-}
-.back-index-btn:hover,
-.home-btn:hover {
-    background: linear-gradient(to bottom, #0a1a30 60%, #1e78ff 100%) !important;
-}
-.discord-btn {
-    background: linear-gradient(90deg,#116cb5 0%,#4dafff 100%) !important;
-    border: 2.5px solid #0d47a1 !important;
-    color: #fff !important;
-}
-#searchInput,
-#autocomplete-list {
-    background: #132654 !important;
-    color: #eaf6fb !important;
-    border-color: #1e78ff !important;
-}
-#autocomplete-list {
-    border: 1.5px solid #1e78ff !important;
-}
-#autocomplete-list div {
-    background: #132654 !important;
-    color: #eaf6fb !important;
-}
-#autocomplete-list div:hover {
-    background: #1e78ff !important;
-}
-body::before,
-body::after {
-    background: linear-gradient(to bottom, #1e78ff 0%, #0a1a30 100%) !important;
-}
-.perso-link {
-    color: #1e78ff !important;
-}
-.perso-link:hover {
-    background: #1e78ff !important;
-    color: #fff !important;
-}
-.perso-wiki-imgbox,
-.perso-wiki-stats {
-    background: #132654 !important;
-    border-color: #1e78ff !important;
-}
-.perso-wiki-infobox {
-    background: #132654 !important;
-    border-color: #0a1a30 !important;
-    color: #eaf6fb !important;
-}
-.perso-wiki-infobox th {
-    color: #1e78ff !important;
-}
-.perso-wiki-section-content {
-    color: #eaf6fb !important;
-}
-.perso-wiki-bar-bg {
-    background: #1e78ff !important;
-}
-.perso-wiki-bar-fill {
-    background: linear-gradient(to bottom, #1e78ff 60%, #0a1a30 100%) !important;
-}
-#raime-img-container {
-    background: transparent !important;
-    border: 3px solid #1e78ff !important;
-}
-/* Remplacement des tons orange/blanc par bleu foncé */
-:root {
-    --accent-color: #1e78ff;
-    --btn-gradient: linear-gradient(to bottom, #1e78ff 60%, #0a1a30 100%);
-    --btn-gradient-hover: linear-gradient(to bottom, #0a1a30 60%, #1e78ff 100%);
-    --home-btn-gradient: linear-gradient(to bottom, #132654 0%, #1e78ff 60%, #0a1a30 100%);
-    --home-btn-gradient-hover: linear-gradient(to bottom, #1e78ff 0%, #0a1a30 100%);
-    --border-main: #1e78ff;
-    --shadow-main: rgba(30,120,255,0.10);
-    --shadow-main-2: rgba(30,120,255,0.18);
-    --shadow-inset: #0a1a30;
-    --search-bg: #132654;
-    --autocomplete-bg: #132654;
-    --autocomplete-bg-hover: #1e78ff;
-}
-
-/* Top bar et navigation en mode bleu */
-.bluemode #colorModeBtn {
-    background: #0a1a30 !important;
-    border-color: #1e78ff !important;
-    color: #eaf6fb !important;
-}
-
-.bluemode #colorModeList {
-    background: #132654 !important;
-    border-color: #1e78ff !important;
-}
-
-.bluemode .home-btn svg rect {
-    fill: #132654 !important;
-    stroke: #fff !important;
-}
-
-.bluemode .home-btn svg path {
-    stroke: #fff !important;
-}
-
-/* Styles spécifiques aux chapitres en mode bleu */
-.bluemode .chapter-body {
-    background: linear-gradient(to bottom, #0a1a30 0%, #122347 100%) fixed !important;
-    color: #eaf6fb !important;
-}
-
-.bluemode .chapter-nav-btn #ch2-link {
-    color: #fff !important;
-}
-
-.bluemode .chapter-nav-btn #ch1-link {
-    color: #fff !important;
-}
-
-/* Mode bleu pour l'index */
-.bluemode body,
-.bluemode.index-body,
+/* Force le fond bleu pour toutes les pages */
 body.bluemode {
     background: linear-gradient(to bottom, #0a1a30 0%, #122347 100%) fixed !important;
-    color: #eaf6fb !important;
+    color: var(--text-color) !important;
 }
 
-.bluemode .index-search-input,
-.bluemode .index-autocomplete-list {
-    background: #132654 !important;
-    color: #eaf6fb !important;
-    border-color: #1e78ff !important;
-}
-
-.bluemode .index-autocomplete-list div {
-    background: #132654 !important;
-    color: #eaf6fb !important;
-}
-
-.bluemode .index-autocomplete-list div:hover {
-    background: #1e78ff !important;
-}
-
-.bluemode .index-raime-container {
-    background: #132654 !important;
-    border-color: #1e78ff !important;
-}
-
-/* Styles spécifiques pour les pages de chapitres */
-/* Gradient par défaut pour mode clair */
-body.chapter-body {
-    background: linear-gradient(135deg, #ffb5b5 0%, #ffffff 50%, #f0ff9d 100%) fixed !important;
-    color: #333 !important;
-    min-height: 100vh !important;
-}
-
-/* Mode bleu override le gradient par défaut */
-.bluemode body.chapter-body,
-body.chapter-body.bluemode {
-    background: linear-gradient(to bottom, #0a1a30 0%, #122347 100%) fixed !important;
-    color: #eaf6fb !important;
-}
-
-/* Rendre le novel-container transparent en mode bleu */
 .bluemode .novel-container {
-    background: transparent !important;
+    background: var(--dialog-bg) !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
 }
 
-.bluemode body.chapter-body .novel-container {
-    background: transparent !important;
+.bluemode .scene {
+    background: var(--dialog-bg) !important;
+    box-shadow: 0 2px 4px var(--shadow-main) !important;
+    border: 3px solid var(--border-main) !important;
 }
 
-/* Rendre les scènes transparentes en mode bleu */
-.bluemode body.chapter-body .scene {
-    background: rgba(13, 29, 56, 0.85) !important;
-    box-shadow: 0 2px 4px rgba(30,120,255,0.07) !important;
-    border: 3px solid #1e78ff !important;
+.bluemode .novel-title {
+    color: var(--title-color) !important;
+    background: var(--home-btn-gradient) !important;
+    border: 2.5px solid var(--border-main) !important;
+    box-shadow: 0 4px 18px 0 var(--shadow-main) !important;
 }
 
-body.chapter-body .chapter-top-bar {
-    background: transparent !important;
-    border-bottom: none !important;
+.bluemode .chapter-title {
+    color: var(--chapter-title-color) !important;
 }
 
-/* Contour de raime.png en mode bleu */
-.bluemode #raime-img-container {
-    border-color: #1e78ff !important;
+.bluemode .scene-header {
+    color: var(--text-color) !important;
+    border-bottom: 2px solid var(--border-main) !important;
 }
 
-/* Styles pour la page liste des chapitres en mode bleu */
-.bluemode body {
-    background: linear-gradient(to bottom, #0a1a30 0%, #122347 100%) fixed !important;
+.bluemode .dialogue,
+.bluemode .narration {
+    color: var(--text-color) !important;
 }
 
-.bluemode .chapter-list-container {
-    background: transparent !important;
-    border-color: #1e78ff !important;
-}
-
-.bluemode .chapter-list-title {
-    color: #eaf6fb !important;
-    background: linear-gradient(to bottom, #132654 0%, #1e78ff 60%, #0a1a30 100%) !important;
-    border-color: #1e78ff !important;
-}
-
-.bluemode .chapter-btn {
-    background: linear-gradient(to bottom, #1e78ff 60%, #0a1a30 100%) !important;
+.bluemode .back-index-btn,
+.bluemode .home-btn {
+    background: var(--btn-gradient) !important;
     color: #fff !important;
-    border: 2px solid #1e78ff !important;
+    border: 2.5px solid var(--border-main) !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
 }
 
-.bluemode .chapter-btn:hover {
-    background: linear-gradient(to bottom, #0a1a30 60%, #1e78ff 100%) !important;
-    color: #fff !important;
+.bluemode .back-index-btn:hover,
+.bluemode .home-btn:hover {
+    background: var(--btn-gradient-hover) !important;
 }
 
-.bluemode .back-index-btn {
-    background: linear-gradient(to bottom, #1e78ff 60%, #0a1a30 100%) !important;
-    color: #fff !important;
-    border-color: #1e78ff !important;
-}
-
-.bluemode .back-index-btn:hover {
-    background: linear-gradient(to bottom, #0a1a30 60%, #1e78ff 100%) !important;
-}
-
-.bluemode .chapter-list-btn {
-    background: linear-gradient(to bottom, #1e78ff 60%, #0a1a30 100%) !important;
-    color: #fff !important;
-    border: 2px solid #1e78ff !important;
-    box-shadow: 0 2px 8px rgba(30,120,255,0.08) !important;
-}
-
-.bluemode .chapter-list-btn:hover {
-    background: linear-gradient(to bottom, #0a1a30 60%, #1e78ff 100%) !important;
-    box-shadow: 0 4px 12px rgba(30,120,255,0.18) !important;
-}
-
-/* Mode clair pour les pages de chapitres - gradient de fond */
-body.chapter-body {
-    background: linear-gradient(135deg, #ffb5b5 0%, #ffffff 50%, #f0ff9d 100%) fixed !important;
-    color: #333 !important;
-    min-height: 100vh !important;
-}
-
-/* Mode clair pour la liste des chapitres - gradient de fond */
-body {
-    background: linear-gradient(135deg, #ffb5b5 0%, #ffffff 50%, #f0ff9d 100%) fixed !important;
-    color: #333 !important;
-}
-
-/* Forcer le gradient bleu sur toutes les pages en mode bleu */
-.bluemode body,
-.bluemode body.index-body,
-.bluemode body.chapter-body {
-    background: linear-gradient(to bottom, #0a1a30 0%, #122347 100%) fixed !important;
-    color: #eaf6fb !important;
-}
-
-/* Styles pour la page personnage */
-body.bluemode .perso-wiki-container {
-  background: #132654 !important;
-  border-left: 6px solid #1e78ff !important; /* bleu vif */
-  border-right: 1.5px solid #0a1a30 !important;
-  box-shadow: 0 4px 24px 0 rgba(30,120,255,0.10) !important;
-}
-
-body.bluemode .perso-wiki-title {
-  background: linear-gradient(to bottom, #132654 0%, #1e78ff 60%, #0a1a30 100%) !important;
-  color: #eaf6fb !important;
-  border-color: #1e78ff !important; /* bleu vif */
-  box-shadow: 0 2px 8px 0 rgba(30,120,255,0.08) !important;
-}
-
-body.bluemode .perso-wiki-imgbox {
-  background: #132654 !important;
-  border-color: #1e78ff !important; /* bleu vif */
-}
-
-body.bluemode .perso-wiki-infobox {
-  background: #132654 !important;
-  border-color: #0a1a30 !important;
-  color: #eaf6fb !important;
-}
-
-body.bluemode .perso-wiki-infobox th {
-  color: #1e78ff !important; /* bleu vif */
-}
-
-body.bluemode .perso-link {
-  color: #1e78ff !important; /* bleu vif */
-  background: none !important;
-  text-decoration-color: #1e78ff !important;
-}
-
-body.bluemode .perso-link:hover {
-  color: #fff !important;
-  background: #1e78ff !important;
-  text-decoration-color: #fff !important;
-}
-
-body.bluemode .perso-wiki-section {
-  border-left: 5px solid #1e78ff !important; /* bleu vif */
-  background: none !important;
-}
-
-body.bluemode .perso-wiki-section-title {
-  color:#1e78ff !important; /* bleu vif */
-}
-
-/* Styles pour le mode bleu */
-body.bluemode {
-  background-color: #0a1a30;
-  color: #e6f1ff;
-}
-
-body.bluemode .abilities-container {
-  background: #132654;
-  border-left-color: #64ffda;
-  border-right-color: #0a1a30;
-  box-shadow: 0 4px 24px 0 rgba(2,12,27,0.25);
-}
-
-body.bluemode .abilities-title {
-  background: linear-gradient(to bottom, #132654 0%, #1d3557 60%, #132654 100%);
-  color: #64ffda;
-  border-color: #64ffda;
-}
-
-body.bluemode .music-player {
-  background: #1d3557;
-  border-color: #64ffda;
-}
-
-body.bluemode .music-player h3 {
-  color: #64ffda;
-}
-
-body.bluemode .music-btn {
-  background: #132654;
-  border-color: #64ffda;
-}
-
-body.bluemode .music-btn:hover {
-  background: #0a1a30;
-}
-
-body.bluemode .music-progress {
-  background: #0a1a30;
-}
-
-body.bluemode .music-progress-bar {
-  background: #64ffda;
-}
-
-body.bluemode .music-info {
-  color: #64ffda;
-}
-
-body.bluemode #colorModeBtn {
-  background: #0a1a30;
-  border-color: #346891;
-  color: #e6f1ff;
-}
-
-body.bluemode #colorModeList {
-  background: #132654;
-  border-color: #0a1a30;
-}
-
-body.bluemode .color-mode-option {
-  color: #e6f1ff;
-}
-
-body.bluemode .color-mode-option:hover {
-  background: #233554;
-}
-
-body.bluemode .home-btn {
-  background: #132654;
-  border-color: #64ffda;
-}
-
-/* Les boutons d'éléments en mode bleu - conserve les couleurs d'icônes */
-body.bluemode .element-btn {
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-}
-
-body.bluemode .element-feu {
-  background: #0a1a30;
-}
-body.bluemode .element-feu:hover {
-  background: #122347;
-}
-
-body.bluemode .element-eau {
-  background: #0a1a30;
-}
-body.bluemode .element-eau:hover {
-  background: #122347;
-}
-
-body.bluemode .element-nature {
-  background: #0a1a30;
-}
-body.bluemode .element-nature:hover {
-  background: #122347;
-}
-
-body.bluemode .element-electricite {
-  background: #0a1a30;
-}
-body.bluemode .element-electricite:hover {
-  background: #122347;
-}
-
-body.bluemode .element-glace {
-  background: #0a1a30;
-}
-body.bluemode .element-glace:hover {
-  background: #122347;
-}
-
-body.bluemode .element-terre {
-  background: #0a1a30;
-}
-body.bluemode .element-terre:hover {
-  background: #122347;
-}
-
-body.bluemode .element-air {
-  background: #0a1a30;
-}
-body.bluemode .element-air:hover {
-  background: #122347;
-}
-
-body.bluemode .element-tenebres {
-  background: #0a1a30;
-}
-body.bluemode .element-tenebres:hover {
-  background: #122347;
-}
-
-/* Styles pour la barre de recherche - Mode Bleu */
 .bluemode #searchInput {
     background: var(--search-bg) !important;
     color: var(--text-color) !important;
@@ -503,112 +100,72 @@ body.bluemode .element-tenebres:hover {
 .bluemode #autocomplete-list {
     background: var(--autocomplete-bg) !important;
     border-color: var(--border-main) !important;
-    color: var(--text-color) !important;
 }
 
 .bluemode #autocomplete-list div:hover {
     background: var(--autocomplete-bg-hover) !important;
 }
 
-.search-container {
-    position: relative;
-    display: inline-block;
+.bluemode #colorModeBtn {
+    background: var(--btn-gradient) !important;
+    border-color: var(--border-main) !important;
+    color: #fff !important;
 }
 
-#searchInput {
-    padding: 0.5em 1em;
-    border: 2px solid #1e78ff;
-    border-radius: 12px;
-    font-size: 1rem;
-    width: 200px;
-    outline: none;
-    transition: border-color 0.2s;
-    background: #132654;
-    color: #eaf6fb;
+.bluemode #colorModeList {
+    background: var(--dialog-bg) !important;
+    border-color: var(--border-main) !important;
 }
 
-#searchInput:focus {
-    border-color: #1448a0;
+.bluemode .color-mode-option {
+    color: var(--text-color) !important;
 }
 
-#searchInput::placeholder {
-    color: #888;
+.bluemode .color-mode-option:hover {
+    background: var(--accent-color) !important;
+    color: #fff !important;
 }
 
-#autocomplete-list {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #132654;
-    border: 2px solid #1e78ff;
-    border-top: none;
-    border-radius: 0 0 12px 12px;
-    max-height: 200px;
-    overflow-y: auto;
-    z-index: 1000;
-    display: none;
-    color: #eaf6fb;
+/* Styles pour les boutons de l'index en mode bleu */
+.bluemode #themesBtn {
+    background: var(--btn-gradient) !important;
+    color: white !important;
+    border: 2px solid var(--border-main) !important;
+    padding: 0.75rem 1.5rem !important;
+    border-radius: 25px !important;
+    cursor: pointer !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    min-width: 80px !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
 }
 
-#autocomplete-list div:hover {
-    background: #0a1a30;
+.bluemode #themesBtn:hover {
+    background: var(--btn-gradient-hover) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px var(--shadow-main-2) !important;
 }
 
-/* Variables pour l'éditeur - Mode Bleu */
-.bluemode {
-    /* Variables spécifiques à l'éditeur */
-    --editor-bg: #132654;
-    --editor-text: #eaf6fb;
-    --editor-accent: #1e78ff;
-    --editor-border: #1e78ff;
-    --editor-panel-bg: #132654;
-    --editor-header-bg: #132654;
-    --editor-modal-bg: #132654;
-    --editor-input-bg: #132654;
-    --editor-preview-bg: #132654;
-    --editor-status-bg: #132654;
-    --editor-btn-bg: #1e78ff;
-    --editor-btn-text: #fff;
-    --editor-select-bg: #132654;
-    --editor-select-text: #eaf6fb;
-    --editor-placeholder: #888;
+.bluemode .nav-link {
+    background: var(--btn-gradient) !important;
+    color: white !important;
+    padding: 1rem 2rem !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    font-size: 1.2rem !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid var(--border-main) !important;
+    box-shadow: 0 2px 8px var(--shadow-main) !important;
 }
 
-/* Styles pour les pages d'éléments en mode bleu */
-.bluemode .perso-list-container {
-  border-color: #1e78ff !important;
-  background-color: #132654 !important;
+.bluemode .nav-link:hover {
+    background: var(--btn-gradient-hover) !important;
+    transform: translateY(-2px) scale(1.04) !important;
+    box-shadow: 0 4px 12px var(--shadow-main-2) !important;
 }
 
-.bluemode .perso-list-title {
-  color: #1e78ff !important;
-  border-bottom-color: #1e78ff !important;
-}
-
-.bluemode .perso-link {
-  color: #1e78ff !important;
-  background-color: rgba(19, 38, 84, 0.7) !important;
-  border-color: rgba(30, 120, 255, 0.3) !important;
-}
-
-.bluemode .perso-link:hover {
-  background-color: #1e78ff !important;
-  color: white !important;
-}
-
-.bluemode .back-btn {
-  background: #132654 !important;
-  border-color: #1e78ff !important;
-  color: #1e78ff !important;
-}
-
-.bluemode .back-btn:hover {
-  background: #1e78ff !important;
-  color: #132654 !important;
-}
-
-/* Couleurs des personnages en mode bleu */
+/* Personnages colors */
 .bluemode .akuen { color: #3f51b5; font-weight: 600; }
 .bluemode .ainia { color: #e91e63; font-weight: 600; }
 .bluemode .chyuuji { color: #4caf50; font-weight: 600; }
@@ -622,18 +179,16 @@ body.bluemode .element-tenebres:hover {
 .bluemode .ataki { color: #4caf50; font-weight: 600; }
 .bluemode .haruto { color: #795548; font-weight: 600; }
 .bluemode .zanko { color: #e91e63; font-weight: 700; }
-.bluemode .generic { color: var(--primary-color); }
 .bluemode .docteur { color: #ffc107; font-weight: 700; }
 .bluemode .myst1 { color: #9c27b0; font-weight: 600; }
 .bluemode .myst2 { color: #ff5722; font-weight: 600; }
 .bluemode .chimei { color: #f44336; font-weight: 700; }
-.bluemode .chimeimera { color: #f44336; font-weight: 700; font-family: "Tempus Sans ITC", serif; }
 .bluemode .rin { color: #f44336; font-weight: 600; }
 .bluemode .chizuru { color: #ff5722; font-weight: 600; }
 .bluemode .saito { color: #795548; font-weight: 600; }
 .bluemode .konjido { color: #4caf50; font-weight: 600; }
 .bluemode .mayuki { color: #ff9800; font-weight: 600; }
-.bluemode .narration { color: #eaf6fb; font-style: italic; }
+.bluemode .narration { color: var(--text-color); font-style: italic; }
 .bluemode .asterisk { color: #7d7e8a; font-style: italic; }
 /* Blur effects for blue mode */
 .bluemode.blur-active .character-dialogue {
